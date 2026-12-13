@@ -25,7 +25,7 @@
 .profile-feedback{min-height:15px;color:#9fe2bd;font-size:9px;line-height:1.5}
 .profile-save{width:100%;padding:13px;border:0;border-radius:6px;background:linear-gradient(100deg,#8b45df,#c32c66);color:white;font-size:10px;font-weight:800;cursor:pointer}.profile-save:disabled{opacity:.6}
 .profile-password{padding:22px 30px 27px;border-top:1px solid #ffffff16;background:#ffffff04}.profile-password h3{margin:0;font:700 16px "Space Grotesk"}.profile-password p{margin:7px 0 15px}.profile-password form{display:flex;align-items:flex-end;gap:10px}.profile-password label{flex:1}.profile-password button{padding:12px 14px;border:1px solid #ffffff2b;border-radius:6px;background:#ffffff0c;color:#eee;font-size:9px;font-weight:800;cursor:pointer;white-space:nowrap}
-.workspace-sidebar .profile-dock{margin-top:auto}
+.workspace-sidebar .profile-dock{margin-top:12px}
 .member-sidebar{position:fixed;z-index:30;inset:0 auto 0 0;width:238px;padding:24px 16px 18px;display:flex;flex-direction:column;background:#0c0d16;border-right:1px solid #ffffff16}
 .member-brand{display:flex;flex-direction:column;gap:7px;padding:0 10px 34px;text-decoration:none;color:white}.member-brand img{width:125px;height:42px;object-fit:contain;object-position:left}.member-brand span,.member-nav-caption{font-size:8px;letter-spacing:1.4px;font-weight:800;color:#858398}
 .member-nav-caption{padding:0 10px 12px}.member-nav{display:grid;gap:5px}.member-nav a{display:flex;align-items:center;gap:12px;padding:13px 11px;border:1px solid transparent;border-radius:7px;text-decoration:none;color:#aaaabc;font-size:15px}.member-nav a span{font-size:11px;font-weight:700}.member-nav a:hover{color:white;background:#a56aff16;border-color:#a56aff44}
@@ -40,3 +40,5 @@
  .member-shell .dash-nav,.member-shell main,.member-shell footer{margin-left:0;width:100%}
  .member-shell .dash-nav{padding-left:14px}.member-shell .member-menu-toggle{display:block;border:1px solid #ffffff22;border-radius:5px;background:#ffffff0b;color:white;padding:7px 9px;font-size:13px}
 }
+
+#signout[hidden],#publisher-signout[hidden],#admin-signout[hidden]{display:none!important}
