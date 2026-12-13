@@ -191,5 +191,6 @@ supabase.auth.onAuthStateChange((event) => {
   }
 });
 
-setMode(mode);\nif (publisherInvite) setMode("signup");
+setMode(mode);
+if (publisherInvite) setMode("signup");
 
