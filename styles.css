@@ -1,103 +1,42 @@
 
-/* OAFLIX premium homepage polish */
-:root{--bg:#070810;--panel:#101321;--purple:#a33cff;--cyan:#20d9ed;--text:#f8f8fc;--muted:#aeb1c2}
-body{background:var(--bg);font-family:"DM Sans",sans-serif;letter-spacing:.01em}
-.topbar{height:76px;background:rgba(6,7,13,.94);border-bottom:1px solid rgba(170,130,255,.13);box-shadow:0 8px 35px #0005}
-.brand-logo{width:184px;height:62px;filter:drop-shadow(0 0 12px #9e37ff28)}
-.signin,.signup{font-size:12px;padding:11px 19px;border-radius:7px}
-.signin{background:#11121c;border-color:#ffffff35}
-.signup{background:linear-gradient(110deg,#a13cff,#653bff 55%,#16cbe7);box-shadow:0 6px 24px #7c35ff45}
-.signin:hover,.signup:hover{transform:translateY(-3px);box-shadow:0 10px 28px #8b43ff55}
-.hero{height:min(760px,calc(100svh - 76px));min-height:570px;background-image:linear-gradient(180deg,rgba(2,3,8,.52),rgba(2,3,8,.57) 48%,rgba(2,3,8,.82)),url("assets/brand/oaflix-hero-collage.jpg");background-position:center;background-size:cover}
-.hero-shade{background:radial-gradient(ellipse at center,rgba(5,6,14,.05),rgba(3,4,9,.35) 78%)}
-.hero-content{max-width:900px}
-.hero-content .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#fff;margin-bottom:22px}
-.hero-pretitle{font-size:10px;letter-spacing:3px;font-weight:700;color:#d6a8ff;margin:0 0 18px}
-.hero-content h1{font:700 clamp(40px,6vw,78px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-3px;text-shadow:0 4px 30px #000}
-.hero-content .hero-copy{font-size:clamp(14px,1.35vw,17px);max-width:670px;color:#f2eff7;text-shadow:0 2px 12px #000}
-.button{border-radius:7px;letter-spacing:.02em}
-.button-primary{background:linear-gradient(105deg,#9c36ff,#633eff 58%,#10c9e7);box-shadow:0 9px 32px #8d3cff52}
-.button-primary:hover{box-shadow:0 12px 36px #13cbe755,0 0 0 1px #ffffff40}
-.free-note{letter-spacing:.04em}
-.gallery-section{padding-top:38px;padding-bottom:70px}
-.gallery-intro{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px}
-.gallery-intro p{margin:0;color:#b9bbca;font:500 13px "Space Grotesk",sans-serif;letter-spacing:.04em}
-.gallery-section .movie-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.gallery-section .poster{height:clamp(190px,25vw,310px);border:1px solid #ffffff16;border-radius:9px;box-shadow:0 12px 28px #0006;overflow:hidden}
-.gallery-section .movie-card{transition:transform .28s,filter .28s}
-.gallery-section .movie-card:hover{transform:translateY(-8px);filter:brightness(1.12)}
-.gallery-section .poster-art{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
-.gallery-section .movie-card:hover .poster-art{transform:scale(1.075);filter:saturate(1.15)}
-.gallery-section .movie-card:focus-visible .poster{outline:2px solid var(--cyan);outline-offset:4px}
-.manifesto{margin:0 5.2% 75px;padding:65px 7%;border:1px solid #a04aff35;border-radius:18px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 80% 50%,#34205b 0%,#171329 36%,#10111c 78%);box-shadow:0 24px 65px #0005;overflow:hidden}
-.manifesto-copy h2,.closing-banner h2{font:700 clamp(34px,4.2vw,52px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-2px;margin:12px 0 20px}
-.manifesto-copy h2 span,.closing-banner h2 span{background:linear-gradient(90deg,#c18aff,#28d9ed);color:transparent;background-clip:text}
-.manifesto-copy>p:not(.section-kicker){max-width:530px;color:#b8b8c8;font-size:14px;line-height:1.85}
-.text-link{display:inline-block;margin-top:10px;color:#e1caff;font-weight:700}
-.text-link span{color:var(--cyan)}
-.manifesto-visual{height:250px;display:grid;place-items:center;position:relative}
-.manifesto-emblem{width:125px;height:125px;border:1px solid #c06aff;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#282044,#090a14);font:700 39px "Space Grotesk";box-shadow:0 0 55px #9b42ff66,inset 0 0 35px #20d9ed22}
-.manifesto-emblem span{color:var(--cyan)}
-.manifesto-visual small{position:absolute;bottom:12px;color:#9a8cb4;font-size:8px;letter-spacing:3px}
-.manifesto-orbit{position:absolute;width:250px;height:100px;border:1px solid #b35bff99;border-radius:50%;transform:rotate(-28deg)}
-.manifesto-orbit.orbit-b{width:270px;transform:rotate(30deg);border-color:#1bd8e788}
-.discover-section{padding-top:20px;padding-bottom:75px}
-.section-heading{margin-bottom:26px}
-.section-heading h2{font:700 clamp(27px,3vw,36px) "Space Grotesk",sans-serif;letter-spacing:-1.4px}
-.section-heading h2 span{background:linear-gradient(90deg,#b86aff,#23d4e9);color:transparent;background-clip:text}
-.section-subtitle{margin:10px 0 0;color:#9699aa;font-size:13px}
-.genre-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.genre-feature{min-height:230px;border:1px solid #ffffff1a;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;background:#141525;isolation:isolate;transition:transform .28s,border-color .28s,box-shadow .28s}
-.genre-feature:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;transition:transform .5s}
-.genre-feature:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 0%,rgba(5,6,13,.92) 90%)}
-.genre-feature:hover{transform:translateY(-6px);border-color:#b66aff88;box-shadow:0 18px 40px #0007}
-.genre-feature:hover:before{transform:scale(1.08)}
-.genre-feature>span{font-size:8px;letter-spacing:2px;color:#e0c5ff;margin-bottom:9px}
-.genre-feature h3{font:700 20px "Space Grotesk";margin:0 0 8px}
-.genre-feature p{font-size:11px;line-height:1.65;color:#c0c0cc;margin:0}
-.genre-action:before{background:radial-gradient(circle at 55% 20%,#e16a3b,#42214d 55%,#111321)}
-.genre-fantasy:before{background:radial-gradient(circle at 55% 20%,#2b9ab0,#30215f 55%,#111321)}
-.genre-animation:before{background:radial-gradient(circle at 55% 20%,#d74ba4,#59318c 55%,#111321)}
-.genre-thriller:before{background:radial-gradient(circle at 55% 20%,#d23b57,#3d1b46 55%,#111321)}
-.spotlight{margin:0 5.2% 75px;padding:58px 7%;border:1px solid #a04aff35;border-radius:17px;background:radial-gradient(ellipse at 78% 45%,#322052 0%,#151326 42%,#10111c 80%);box-shadow:0 20px 60px #0005}
-.spotlight h2{font:700 clamp(34px,4vw,48px)/1.08 "Space Grotesk";letter-spacing:-1.8px}
-.spotlight p:not(.section-kicker){font-size:13px;line-height:1.85;color:#b8bac8}
-.spotlight-art{height:230px}
-.spotlight-core{width:125px;height:125px;font:700 38px "Space Grotesk"}
-.faq-section{padding-top:0;padding-bottom:85px}
-.faq-list{max-width:900px;margin:0 auto;display:grid;gap:10px}
-.faq-item{border:1px solid #ffffff16;border-radius:9px;background:linear-gradient(110deg,#121421,#171426);overflow:hidden;transition:border-color .2s,background .2s}
-.faq-item[open]{border-color:#9c51e977;background:linear-gradient(110deg,#171526,#1c1730)}
-.faq-item summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;font:600 14px "Space Grotesk";color:#f4f2fb}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary span{font-size:22px;font-weight:400;color:#c18aff;transition:transform .2s}
-.faq-item[open] summary span{transform:rotate(45deg);color:var(--cyan)}
-.faq-item p{padding:0 22px 21px;margin:0;max-width:780px;color:#b5b6c5;font-size:13px;line-height:1.8}
-.closing-banner{margin:0 5.2% 75px;padding:65px 20px;text-align:center;border-radius:17px;border:1px solid #8d52da44;background:radial-gradient(ellipse at 50% 0%,#352052,#121321 65%);box-shadow:0 20px 55px #0005}
-.closing-banner h2{margin:13px 0}
-.closing-banner>p:not(.section-kicker){color:#b9bac8;font-size:13px;margin:0 0 25px}
-footer{background:#06070d;padding:35px 5.2%;border-top:1px solid #ffffff12}
-.footer-links{display:flex;gap:20px;margin-left:auto}
-.footer-links a{font-size:11px;color:#b6b7c4}
-.footer-links a:hover{color:#c78aff}
-footer small{margin-left:0}
-.detail-dialog{border:1px solid #a65aff70;box-shadow:0 30px 100px #000d}
-.dialog-body h2{font:700 32px "Space Grotesk"}
-@media(max-width:900px){.gallery-section .movie-row{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery-section .poster{height:260px}.genre-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.manifesto{padding:48px 6%}}
-@media(max-width:640px){
- .topbar{height:65px}.brand-logo{width:145px;height:52px}.signin,.signup{padding:9px 12px;font-size:10px}
- .hero{height:560px;min-height:500px;background-position:center center;padding:35px 5%}
- .hero-content .eyebrow{font-size:9px;letter-spacing:1.8px;margin-bottom:18px}.hero-pretitle{font-size:8px;letter-spacing:2px}
- .hero-content h1{font-size:clamp(36px,9vw,49px);letter-spacing:-1.8px}
- .hero-content .hero-copy{font-size:13px;line-height:1.7}
- .gallery-section{padding:32px 5% 48px}.gallery-intro{align-items:flex-start;flex-direction:column;gap:6px}.gallery-intro p{font-size:12px}
- .gallery-section .movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-section .poster{height:235px}
- .manifesto{margin:0 5% 55px;padding:34px 7%;grid-template-columns:1fr;gap:5px}.manifesto-copy h2{font-size:37px}.manifesto-copy>p:not(.section-kicker){font-size:12px}.manifesto-visual{height:205px}
- .discover-section{padding:0 5% 55px}.section-heading h2{font-size:27px}.section-subtitle{font-size:12px}
- .genre-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.genre-feature{min-height:190px;padding:15px}.genre-feature h3{font-size:16px}.genre-feature p{font-size:10px}
- .spotlight{margin:0 5% 55px;padding:34px 7%;grid-template-columns:1fr}.spotlight h2{font-size:37px}.spotlight-art{height:195px}
- .faq-section{padding:0 5% 60px}.faq-item summary{padding:17px 15px;font-size:12px}.faq-item p{padding:0 15px 17px;font-size:11px}
- .closing-banner{margin:0 5% 55px;padding:48px 18px}.closing-banner h2{font-size:39px}
- footer{padding:28px 5%;gap:14px}.footer-links{margin-left:0;width:100%;order:3}footer small{width:100%;font-size:9px}
-}
-@media(max-width:380px){.gallery-section .poster{height:205px}.genre-feature{min-height:175px}.genre-feature h3{font-size:14px}}
+/* OAFLIX dedicated account access */
+.auth-page{min-height:100vh;background:#080910}
+.auth-topbar{position:relative}
+.auth-back{font-size:11px;color:#c6c4d2;border:1px solid #ffffff22;border-radius:7px;padding:10px 14px}
+.auth-back:hover{border-color:#a956ff;color:#fff}
+.auth-layout{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1fr 1fr}
+.auth-art-panel{position:relative;min-height:690px;display:flex;align-items:end;padding:7%;overflow:hidden;background:linear-gradient(180deg,rgba(5,6,13,.12),rgba(5,6,13,.92)),url("assets/brand/oaflix-hero-collage.jpg") center/cover no-repeat}
+.auth-art-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,13,.25),rgba(5,6,13,.3)),radial-gradient(ellipse at 30% 70%,#7828bd44,transparent 60%)}
+.auth-art-copy{position:relative;max-width:560px}
+.auth-art-copy h1{font:700 clamp(38px,5vw,65px)/1.06 "Space Grotesk";letter-spacing:-2.6px;margin:20px 0}
+.auth-art-copy h1 span{background:linear-gradient(90deg,#c28aff,#26d9ed);color:transparent;background-clip:text}
+.auth-art-copy>p:not(.eyebrow){max-width:430px;color:#d1cfdb;font-size:14px;line-height:1.8}
+.auth-art-foot{display:flex;gap:20px;flex-wrap:wrap;margin-top:65px;color:#b8a2d3;font-size:8px;letter-spacing:2px}
+.auth-form-side{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:45px 7%;background:radial-gradient(ellipse at 50% 0%,#1d1733,#0b0c14 65%)}
+.auth-card{width:min(440px,100%);padding:34px;border:1px solid #ffffff19;border-radius:17px;background:linear-gradient(145deg,#171827,#10111c 75%);box-shadow:0 25px 80px #0008,0 0 45px #8c3cff0c}
+.auth-card-logo{display:none}
+.auth-card>.section-kicker{margin:4px 0 9px}
+.auth-card h2{font:700 31px "Space Grotesk";letter-spacing:-1px;margin:0 0 7px}
+.auth-subheading{color:#aeb0c0;font-size:12px;margin:0 0 23px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid #ffffff14;border-radius:8px;background:#090a12;margin-bottom:24px}
+.auth-tab{border:0;background:transparent;color:#9fa1b2;padding:11px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
+.auth-tab.active{background:linear-gradient(100deg,#8034d8,#4d3ad3);color:white;box-shadow:0 5px 18px #8034d844}
+.auth-card form>label,.password-label label{display:block;color:#e2e0e9;font-size:11px;font-weight:600;margin:0 0 8px}
+.auth-card input[type=email],.auth-card input[type=password],.auth-card input[type=text]{width:100%;height:48px;padding:0 14px;margin-bottom:18px;border:1px solid #ffffff20;border-radius:7px;background:#090a13;color:white;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.auth-card input:focus{border-color:#a75aff;box-shadow:0 0 0 3px #a75aff20}
+.auth-card input::placeholder{color:#66697b}
+.password-label{display:flex;justify-content:space-between;align-items:center}
+.password-label button,.auth-extra a{border:0;background:none;color:#c38aff;font-size:10px;cursor:pointer;text-decoration:none}
+.auth-extra{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}
+.remember-option{display:flex;align-items:center;gap:7px;color:#aeb0c0;font-size:10px}
+.remember-option input{accent-color:#a348ff}
+.auth-submit{width:100%;height:48px;border:0;cursor:pointer;font-size:12px}
+.auth-submit span{margin-left:8px}
+.auth-feedback{min-height:42px;margin:15px 0 0;padding:10px 11px;border:1px solid #a34cff30;border-radius:6px;background:#a34cff0b;color:#aaa9bc;font-size:10px;line-height:1.6}
+.auth-legal{font-size:9px;line-height:1.7;color:#7f8294;margin:20px 0 0}
+.auth-legal a{color:#c28aff}
+.auth-free-note{margin:22px 0 0;color:#a6a7b5;font-size:10px}
+.auth-free-note span{color:#21d9ed;margin-right:5px}
+.auth-card.is-signup .auth-extra{display:none}
+@media(max-width:800px){.auth-layout{grid-template-columns:1fr}.auth-art-panel{min-height:300px;padding:8% 7%}.auth-art-copy h1{font-size:42px;margin:12px 0}.auth-art-copy>p:not(.eyebrow){font-size:12px}.auth-art-foot{margin-top:28px}.auth-form-side{padding:35px 6% 50px}.auth-card{max-width:480px}}
+@media(max-width:480px){.auth-back{font-size:10px;padding:9px 10px}.auth-art-panel{min-height:260px}.auth-art-copy h1{font-size:36px}.auth-art-copy .eyebrow{font-size:8px}.auth-art-foot{font-size:7px;gap:10px}.auth-card{padding:25px 20px}.auth-card h2{font-size:27px}}
