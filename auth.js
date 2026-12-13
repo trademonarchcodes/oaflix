@@ -175,6 +175,7 @@ form.addEventListener("submit", async event => {
       beginOaflixIntro(destination);
     }
   } catch (error) {
+    cancelOaflixAudio();
     showMessage(error.message || "We couldn't complete that request. Please try again.", "error");
   } finally {
     setBusy(false);
