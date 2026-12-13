@@ -19,7 +19,7 @@ function wireCommon(){
 }
 function wirePage(){if($("#review-filter")){$("#review-filter").addEventListener("change",renderQueue);$("#review-search").addEventListener("input",renderQueue);$("#approve-submission").addEventListener("click",()=>review("approved"));$("#reject-submission").addEventListener("click",()=>review("rejected"));}
 if($("#film-filter")){$("#film-filter").addEventListener("change",renderMovies);$("#film-search").addEventListener("input",renderMovies);}
-$("#role-form")?.addEventListener("submit",assignRole);$("#account-search")?.addEventListener("input",renderAccounts);$("#movie-edit-form")?.addEventListener("submit",saveMovie);}
+$("#role-form")?.addEventListener("submit",assignRole);$("#account-search")?.addEventListener("input",renderAccounts);$("#movie-edit-form")?.addEventListener("submit",saveMovie);$("#create-publisher-invite")?.addEventListener("click",createPublisherInvite);$("#refresh-publisher-invites")?.addEventListener("click",loadPublisherInvites);}
 async function refresh(){
  const banner=ensureLoadBanner();banner.hidden=true;
  const [s,m,a,analytics]=await Promise.all([
@@ -43,7 +43,7 @@ async function refresh(){
  setText("role-admin-count",roles.filter(x=>x.role==="admin").length);
  setText("role-publisher-count",roles.filter(x=>x.role==="publisher").length);
  setText("role-viewer-count",accounts.filter(x=>x.role==="viewer").length);
- renderQueue();renderMovies();renderAccounts();renderAnalytics(analytics.data);
+ renderQueue();renderMovies();renderAccounts();renderAnalytics(analytics.data);if($("#publisher-invite-list"))await loadPublisherInvites();
 }
 function renderAnalytics(data){
  if(!data)return;
@@ -61,7 +61,29 @@ function renderMovies(){const table=$("#film-table"),grid=$("#film-grid"),filter
 async function toggleFeatured(id){const m=movies.find(x=>x.id===id);if(!m)return;const {error}=await supabase.from("movies").update({is_featured:!m.is_featured}).eq("id",id);if(error)alert(error.message);else await refresh();}
 function renderAccounts(){const table=$("#account-table");if(!table)return;const q=($("#account-search")?.value||"").toLowerCase(),list=accounts.filter(a=>String(a.email||"").toLowerCase().includes(q));table.innerHTML=list.length?list.map(a=>'<tr><td><div class="table-title">'+esc(a.email||"Unverified account")+'</div><div class="table-sub">'+esc(a.user_id)+'</div></td><td><span class="role-label">'+esc(a.role.toUpperCase())+'</span></td><td>'+dateText(a.created_at)+'</td><td><select class="role-select" data-account-role="'+a.user_id+'"><option value="viewer" '+(a.role==="viewer"?"selected":"")+'>Member</option><option value="publisher" '+(a.role==="publisher"?"selected":"")+'>Publisher</option><option value="admin" '+(a.role==="admin"?"selected":"")+'>Admin</option></select></td></tr>').join(""):'<tr><td colspan="4" class="empty-cell">No accounts found.</td></tr>';table.querySelectorAll("[data-account-role]").forEach(sel=>sel.addEventListener("change",async()=>{const account=accounts.find(a=>a.user_id===sel.dataset.accountRole);if(!account?.email)return;const {error}=await supabase.rpc("admin_assign_role",{target_email:account.email,target_role:sel.value});if(error){alert(error.message);renderAccounts();}else await refresh();}));}
 async function assignRole(e){e.preventDefault();const btn=$("#role-submit"),feedback=$("#role-feedback");btn.disabled=true;feedback.textContent="Assigning access…";const {error}=await supabase.rpc("admin_assign_role",{target_email:$("#role-email").value.trim(),target_role:$("#role-value").value});btn.disabled=false;if(error){feedback.style.color="#ff9da5";feedback.textContent=error.message;}else{feedback.style.color="#9de5bd";feedback.textContent="Role assigned. The account will enter its workspace at next sign-in.";$("#role-email").value="";await refresh();}}
-async function signedPoster(path){if(!path)return null;const {data}=await supabase.storage.from("oaflix-media").createSignedUrl(path,1800);return data?.signedUrl||null;}
+
+async function createPublisherInvite(){
+ const btn=$("#create-publisher-invite"),feedback=$("#publisher-invite-feedback"),output=$("#publisher-invite-result");
+ btn.disabled=true;feedback.textContent="Generating secure one-time link…";output.hidden=true;
+ const {data,error}=await supabase.rpc("admin_create_publisher_invitation");
+ btn.disabled=false;
+ if(error){feedback.textContent=error.message;feedback.dataset.state="error";return;}
+ const invite=data?.[0];if(!invite?.invitation_token){feedback.textContent="The invitation was not returned. Please try again.";feedback.dataset.state="error";return;}
+ const url=new URL("auth.html?mode=signup&publisher_invite="+encodeURIComponent(invite.invitation_token),location.href).toString();
+ $("#publisher-invite-url").value=url;output.hidden=false;
+ feedback.textContent="Invitation created. It expires in 24 hours and can be redeemed once.";feedback.dataset.state="success";
+ await loadPublisherInvites();
+}
+async function loadPublisherInvites(){
+ const node=$("#publisher-invite-list");if(!node)return;
+ node.innerHTML='<tr><td colspan="5" class="empty-cell">Loading invitations…</td></tr>';
+ const {data,error}=await supabase.rpc("admin_list_publisher_invitations");
+ if(error){node.innerHTML='<tr><td colspan="5" class="empty-cell">'+esc(error.message)+'</td></tr>';return;}
+ if(!data?.length){node.innerHTML='<tr><td colspan="5" class="empty-cell">No publisher invitations generated yet.</td></tr>';return;}
+ node.innerHTML=data.map(i=>{const state=i.status||"pending";return '<tr><td>'+dateText(i.created_at)+'</td><td>'+dateText(i.expires_at)+'</td><td>'+esc(state.toUpperCase())+'</td><td>'+esc(i.redeemed_email||"—")+'</td><td>'+(state==="pending?"" : "")+(state==="pending"?'<button class="table-action" data-revoke-invite="'+i.id+'">Revoke</button>':'—')+'</td></tr>';}).join("");
+ node.querySelectorAll("[data-revoke-invite]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const {data,error}=await supabase.rpc("admin_revoke_publisher_invitation",{p_invitation_id:b.dataset.revokeInvite});if(error)alert(error.message);else if(!data)alert("This invitation can no longer be revoked.");await loadPublisherInvites();}));
+}
+\nasync function signedPoster(path){if(!path)return null;const {data}=await supabase.storage.from("oaflix-media").createSignedUrl(path,1800);return data?.signedUrl||null;}
 async function openReview(id){const s=submissions.find(x=>x.id===id);if(!s)return;activeSubmission=s;$("#review-title").textContent=s.title;$("#review-meta").textContent=[s.producer,s.director?"Directed by "+s.director:"",s.runtime_minutes?s.runtime_minutes+" min":"",s.content_rating||"",dateText(s.created_at)].filter(Boolean).join(" · ");$("#review-synopsis").textContent=s.synopsis||s.description||"No synopsis supplied.";$("#review-warnings").textContent=(s.content_warnings||[]).length?"Content advisories: "+s.content_warnings.join(", "):"No content advisories supplied.";const poster=await signedPoster(s.poster_path);$("#review-poster").hidden=!poster;if(poster)$("#review-poster").src=poster;$("#review-release").value=s.requested_release_at?dateTimeInput(s.requested_release_at):"";$("#review-notes").value=s.admin_notes||"";$("#review-feedback").textContent="";$("#review-dialog").showModal();}
 async function review(decision){if(!activeSubmission)return;let release=null;if(decision==="approved"){const v=$("#review-release").value;if(v)release=new Date(v).toISOString();if(release&&new Date(release).getTime()<Date.now()+7*86400000){$("#review-feedback").textContent="Choose a release at least seven days ahead.";return;}}const buttons=[$("#approve-submission"),$("#reject-submission")];buttons.forEach(b=>b.disabled=true);$("#review-feedback").textContent="Saving your decision…";const {error}=await supabase.rpc("admin_review_movie_submission",{p_submission_id:activeSubmission.id,p_decision:decision,p_release_at:release,p_admin_notes:$("#review-notes").value.trim()});buttons.forEach(b=>b.disabled=false);if(error){$("#review-feedback").textContent=error.message;return;}$("#review-feedback").textContent=decision==="approved"?"Approved and scheduled.":"Returned to publisher for changes.";await refresh();setTimeout(()=>$("#review-dialog").close(),700);}
 function openMovieEdit(id){activeMovie=movies.find(x=>x.id===id);if(!activeMovie)return;$("#edit-title").value=activeMovie.title||"";$("#edit-producer").value=activeMovie.producer||"";$("#edit-synopsis").value=activeMovie.synopsis||"";$("#edit-release").value=activeMovie.release_date?dateTimeInput(activeMovie.release_date):"";$("#edit-featured").checked=!!activeMovie.is_featured;$("#edit-feedback").textContent="";$("#edit-dialog").showModal();}
