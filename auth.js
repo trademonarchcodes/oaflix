@@ -1,3 +1,5 @@
+import { supabase } from "./supabase-client.js";
+
 const form = document.querySelector("#auth-form");
 const signInTab = document.querySelector("#signin-tab");
 const signUpTab = document.querySelector("#signup-tab");
@@ -6,44 +8,121 @@ const subheading = document.querySelector("#auth-subheading");
 const submit = document.querySelector("#auth-submit");
 const extra = document.querySelector("#auth-extra");
 const password = document.querySelector("#auth-password");
+const email = document.querySelector("#auth-email");
 const feedback = document.querySelector("#auth-feedback");
 const authCard = document.querySelector(".auth-card");
 let mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin";
+let busy = false;
+
+function showMessage(message, type = "success") {
+  feedback.hidden = false;
+  feedback.textContent = message;
+  feedback.classList.add("is-visible");
+  feedback.dataset.state = type;
+}
 
 function setMode(nextMode) {
   mode = nextMode;
   const signingUp = mode === "signup";
-  signInTab.classList.toggle("active", !signingUp);
+  const resetting = mode === "reset";
+  signInTab.hidden = resetting;
+  signUpTab.hidden = resetting;
+  signInTab.classList.toggle("active", mode === "signin");
   signUpTab.classList.toggle("active", signingUp);
-  signInTab.setAttribute("aria-selected", String(!signingUp));
+  signInTab.setAttribute("aria-selected", String(mode === "signin"));
   signUpTab.setAttribute("aria-selected", String(signingUp));
-  heading.textContent = signingUp ? "Create your account." : "Welcome back.";
-  subheading.textContent = signingUp ? "Your next world is just around the corner." : "Sign in to continue your journey.";
-  submit.innerHTML = signingUp ? "Create free account <span>↗</span>" : "Sign in <span>↗</span>";
-  password.autocomplete = signingUp ? "new-password" : "current-password";
-  password.placeholder = signingUp ? "Create a password (8+ characters)" : "Enter your password";
-  extra.hidden = signingUp;
+  heading.textContent = resetting ? "Choose a new password." : signingUp ? "Create your account." : "Welcome back.";
+  subheading.textContent = resetting ? "Make it strong. Your next chapter starts here." : signingUp ? "Your next world is just around the corner." : "Sign in to continue your journey.";
+  submit.innerHTML = resetting ? "Update password <span>↗</span>" : signingUp ? "Create free account <span>↗</span>" : "Sign in <span>↗</span>";
+  password.autocomplete = signingUp || resetting ? "new-password" : "current-password";
+  password.placeholder = resetting ? "Enter your new password (8+ characters)" : signingUp ? "Create a password (8+ characters)" : "Enter your password";
+  extra.hidden = signingUp || resetting;
   authCard.classList.toggle("is-signup", signingUp);
   feedback.hidden = true;
+  feedback.classList.remove("is-visible");
 }
 signInTab.addEventListener("click", () => setMode("signin"));
 signUpTab.addEventListener("click", () => setMode("signup"));
+
 document.querySelector("#toggle-password").addEventListener("click", event => {
   const reveal = password.type === "password";
   password.type = reveal ? "text" : "password";
   event.currentTarget.textContent = reveal ? "Hide" : "Show";
 });
-document.querySelector("#forgot-password").addEventListener("click", event => {
+
+document.querySelector("#forgot-password").addEventListener("click", async event => {
   event.preventDefault();
-  feedback.hidden = false;
-  feedback.textContent = "Password reset is not available yet. Please check back soon.";
-  feedback.classList.add("is-visible");
+  const address = email.value.trim();
+  if (!address) {
+    email.focus();
+    showMessage("Enter your email address first, then choose Forgot password.", "error");
+    return;
+  }
+  setBusy(true);
+  const redirectTo = new URL("auth.html?mode=signin", location.href).toString();
+  const { error } = await supabase.auth.resetPasswordForEmail(address, { redirectTo });
+  setBusy(false);
+  if (error) showMessage(error.message, "error");
+  else showMessage("Password reset email sent. Open the link in your email to choose a new password.");
 });
-form.addEventListener("submit", event => {
+
+function setBusy(value) {
+  busy = value;
+  submit.disabled = value;
+  submit.setAttribute("aria-busy", String(value));
+  submit.innerHTML = value ? "Please wait…" : mode === "reset" ? "Update password <span>↗</span>" : mode === "signup" ? "Create free account <span>↗</span>" : "Sign in <span>↗</span>";
+}
+
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
-  feedback.hidden = false;
-  feedback.textContent = "Account access is not available just yet. You can still explore OAFLIX for free without signing in.";
-  feedback.classList.add("is-visible");
+  if (busy || !form.reportValidity()) return;
+  const address = email.value.trim();
+  const secret = password.value;
+  if (secret.length < 8) {
+    showMessage("Please use a password with at least 8 characters.", "error");
+    return;
+  }
+  setBusy(true);
+  try {
+    if (mode === "signup") {
+      const redirectTo = new URL("auth.html?mode=signin", location.href).toString();
+      const { data, error } = await supabase.auth.signUp({
+        email: address,
+        password: secret,
+        options: { emailRedirectTo: redirectTo }
+      });
+      if (error) throw error;
+      if (data.session) {
+        showMessage("Your OAFLIX account is ready. Taking you in…");
+        setTimeout(() => location.assign("index.html"), 900);
+      } else {
+        showMessage("You're nearly there! Check your inbox and confirm your email address to activate your OAFLIX account.");
+        form.reset();
+      }
+    } else if (mode === "reset") {
+      const { error } = await supabase.auth.updateUser({ password: secret });
+      if (error) throw error;
+      password.value = "";
+      setMode("signin");
+      showMessage("Your password has been updated. You can now sign in.");
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({ email: address, password: secret });
+      if (error) throw error;
+      showMessage("Welcome back. Opening OAFLIX…");
+      setTimeout(() => location.assign("index.html"), 700);
+    }
+  } catch (error) {
+    showMessage(error.message || "We couldn't complete that request. Please try again.", "error");
+  } finally {
+    setBusy(false);
+  }
 });
+
+supabase.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    setMode("reset");
+    showMessage("Email verified. Set your new password below.");
+  }
+});
+
 setMode(mode);
