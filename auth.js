@@ -24,7 +24,7 @@ function setMode(nextMode) {
   password.placeholder = signingUp ? "Create a password (8+ characters)" : "Enter your password";
   extra.hidden = signingUp;
   authCard.classList.toggle("is-signup", signingUp);
-  feedback.textContent = "OAFLIX is free to explore. Secure account access will be activated when the backend is connected.";
+  feedback.hidden = true;
 }
 signInTab.addEventListener("click", () => setMode("signin"));
 signUpTab.addEventListener("click", () => setMode("signup"));
@@ -35,13 +35,15 @@ document.querySelector("#toggle-password").addEventListener("click", event => {
 });
 document.querySelector("#forgot-password").addEventListener("click", event => {
   event.preventDefault();
-  feedback.textContent = "Password recovery will be available after secure OAFLIX authentication is connected.";
+  feedback.hidden = false;
+  feedback.textContent = "Password reset is not available yet. Please check back soon.";
+  feedback.classList.add("is-visible");
 });
 form.addEventListener("submit", event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
-  feedback.textContent = mode === "signup"
-    ? "Your details look valid. Account creation is not live yet — the Supabase authentication connection is the next backend milestone."
-    : "Your details look valid. Sign-in is not live yet — the Supabase authentication connection is the next backend milestone.";
+  feedback.hidden = false;
+  feedback.textContent = "Account access is not available just yet. You can still explore OAFLIX for free without signing in.";
+  feedback.classList.add("is-visible");
 });
 setMode(mode);
