@@ -268,3 +268,15 @@ h1,h2,h3,.gallery-intro p,.genre-feature h3{font-family:"Syne","Space Grotesk",s
  .button{border-radius:999px}
 }
 @media(prefers-reduced-motion:reduce){.poster,.poster-art,.editorial-cta,.button{transition:none!important}}
+
+
+/* Performance and graceful image recovery */
+img{color:transparent}
+.brand-logo{width:142px;height:52px;object-fit:contain;max-width:100%;font-size:0}
+.poster-art{background:linear-gradient(145deg,#18243a,#171126 58%,#08232d);}
+.image-fallback{display:none!important}
+.poster.image-unavailable{display:grid;place-items:end start;padding:14px;background:radial-gradient(ellipse at 70% 25%,#23506a,#15152b 55%,#090b13)}
+.image-fallback-label{position:absolute;z-index:2;left:13px;bottom:14px;color:#c9b7ee;font:800 8px "DM Sans",sans-serif;letter-spacing:1.8px}
+.hero{background-color:#090b15;background-image:linear-gradient(145deg,#101226,#080a12 65%,#11102a),url("assets/brand/oaflix-hero-collage.jpg");}
+.content-section,.editorial-feature,.spotlight,.faq-section,.closing-banner{content-visibility:auto;contain-intrinsic-size:1px 650px}
+@media(prefers-reduced-data:reduce){.hero{background-image:linear-gradient(145deg,#101226,#080a12 65%,#11102a)}}
