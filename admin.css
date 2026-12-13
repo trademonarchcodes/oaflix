@@ -6,3 +6,21 @@
 
 /* Navigation reliability and clearer loading states */
 .workspace-sidebar{pointer-events:auto}.workspace-nav{position:relative;z-index:2}.workspace-nav a{cursor:pointer;min-height:44px}.sidebar-scrim{cursor:pointer;touch-action:manipulation}@media(max-width:680px){.workspace.sidebar-open .workspace-sidebar{transform:translateX(0);visibility:visible}.workspace.sidebar-open .sidebar-scrim{pointer-events:auto}.workspace-sidebar{visibility:hidden}.workspace-topbar{position:sticky;top:0;z-index:12}}
+
+/* Control-room visual refinement */
+.admin-workspace{background:radial-gradient(ellipse at 78% 0%,#321d4922,transparent 38%),#090a11}
+.workspace-sidebar{background:linear-gradient(180deg,#11111c 0%,#0b0c14 75%)}
+.workspace-brand{padding-bottom:30px}
+.workspace-nav a{min-height:45px;transition:background .2s,border-color .2s,transform .2s}
+.workspace-nav a:hover{transform:translateX(2px)}
+.page-intro{position:relative;overflow:hidden;padding:28px 30px;border:1px solid #a56aff30;border-radius:12px;background:radial-gradient(ellipse at 85% 0%,#a05bea22,transparent 45%),linear-gradient(120deg,#171321,#10111b 70%);box-shadow:0 18px 60px #0002}
+.page-intro:after{content:"OAFLIX";position:absolute;right:24px;bottom:-27px;font:800 clamp(54px,10vw,130px)/1 "Space Grotesk";letter-spacing:-8px;color:#ffffff06;pointer-events:none}
+.page-intro h1,.page-intro p{position:relative;z-index:1}
+.queue-card,.team-metric,.admin-stats article{transition:transform .2s,border-color .2s,background .2s}
+.queue-card:hover,.team-metric:hover,.admin-stats article:hover{transform:translateY(-3px);border-color:#a56aff55;background:linear-gradient(145deg,#1b1929,#11131d)}
+.admin-table-wrap{box-shadow:0 14px 40px #0002}
+.admin-table-wrap tbody tr{transition:background .18s}
+.admin-table-wrap tbody tr:hover{background:#ffffff06}
+.quick-link,.overview-hero,.page-panel,.film-tile{box-shadow:0 14px 42px #0002}
+.page-panel{padding:22px;border:1px solid #a56aff2e;border-radius:10px;background:linear-gradient(145deg,#171522,#10111a)}
+@media(max-width:680px){.page-intro{padding:22px 18px}.page-intro h1{font-size:36px}.page-intro:after{right:10px;bottom:-10px;font-size:65px;letter-spacing:-5px}}
