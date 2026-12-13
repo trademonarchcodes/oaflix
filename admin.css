@@ -41,3 +41,6 @@
 .analytics-card .admin-table-wrap{border:0}#analytics-top-movies{min-width:0}#analytics-top-movies td{padding:10px 8px}#analytics-top-movies td:first-child strong,#analytics-top-movies td:first-child small{display:block}#analytics-top-movies td:first-child small{margin-top:4px;color:#89899d;font-size:8px}
 @media(max-width:900px){.analytics-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.engagement-panel{padding:15px}.engagement-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.engagement-stats article strong{font-size:22px}.analytics-card{padding:12px}.engagement-chart{gap:4px}}
+
+/* Snappier responsive admin sidebar */
+@media(max-width:760px){.workspace-sidebar{transition:transform .16s cubic-bezier(.2,.8,.2,1)!important}.sidebar-scrim{transition:opacity .12s ease,visibility .12s ease!important}}
