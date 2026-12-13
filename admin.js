@@ -81,7 +81,7 @@ async function loadPublisherInvites(){
  const {data,error}=await supabase.rpc("admin_list_publisher_invitations");
  if(error){node.innerHTML='<tr><td colspan="5" class="empty-cell">'+esc(error.message)+'</td></tr>';return;}
  if(!data?.length){node.innerHTML='<tr><td colspan="5" class="empty-cell">No publisher invitations generated yet.</td></tr>';return;}
- node.innerHTML=data.map(i=>{const state=i.status||"pending";return '<tr><td>'+dateText(i.created_at)+'</td><td>'+dateText(i.expires_at)+'</td><td>'+esc(state.toUpperCase())+'</td><td>'+esc(i.redeemed_email||"—")+'</td><td>'+(state==="pending?"" : "")+(state==="pending"?'<button class="table-action" data-revoke-invite="'+i.id+'">Revoke</button>':'—')+'</td></tr>';}).join("");
+ node.innerHTML=data.map(i=>{const state=i.status||"pending";return '<tr><td>'+dateText(i.created_at)+'</td><td>'+dateText(i.expires_at)+'</td><td>'+esc(state.toUpperCase())+'</td><td>'+esc(i.redeemed_email||"—")+'</td><td>'+(state==="pending"?'<button class="table-action" data-revoke-invite="'+i.id+'">Revoke</button>':'—')+'</td></tr>';}).join("");
  node.querySelectorAll("[data-revoke-invite]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const {data,error}=await supabase.rpc("admin_revoke_publisher_invitation",{p_invitation_id:b.dataset.revokeInvite});if(error)alert(error.message);else if(!data)alert("This invitation can no longer be revoked.");await loadPublisherInvites();}));
 }
 
