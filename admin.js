@@ -22,16 +22,15 @@ if($("#film-filter")){$("#film-filter").addEventListener("change",renderMovies);
 $("#role-form")?.addEventListener("submit",assignRole);$("#account-search")?.addEventListener("input",renderAccounts);$("#movie-edit-form")?.addEventListener("submit",saveMovie);}
 async function refresh(){
  const banner=ensureLoadBanner();banner.hidden=true;
- const [s,m,r,a]=await Promise.all([
+ const [s,m,a]=await Promise.all([
   supabase.from("movie_submissions").select("*").order("created_at",{ascending:false}),
   supabase.from("movies").select("*").order("created_at",{ascending:false}),
-  supabase.from("user_roles").select("role"),
   supabase.rpc("admin_list_accounts")
  ]);
  submissions=s.data||[];movies=m.data||[];accounts=a.data||[];
- const failures=[s.error&&("Submissions: "+s.error.message),m.error&&("Film library: "+m.error.message),r.error&&("Role totals: "+r.error.message),a.error&&("Account directory: "+a.error.message)].filter(Boolean);
+ const failures=[s.error&&("Submissions: "+s.error.message),m.error&&("Film library: "+m.error.message),a.error&&("Account directory: "+a.error.message)].filter(Boolean);
  if(failures.length){banner.hidden=false;banner.textContent="Some workspace data could not load. "+failures.join(" · ");}
- const roles=r.data||[],pending=submissions.filter(x=>x.status==="pending");
+ const roles=accounts,pending=submissions.filter(x=>x.status==="pending");
  setText("stat-published",movies.filter(x=>x.is_published).length);setText("stat-pending",pending.length);
  setText("stat-upcoming",movies.filter(x=>x.is_published&&x.release_date&&new Date(x.release_date)>new Date()).length);
  setText("stat-publishers",roles.filter(x=>x.role==="publisher").length);
