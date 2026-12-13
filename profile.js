@@ -48,10 +48,10 @@ function buildSidebar(){
     document.body.prepend(aside);
     const scrim=document.createElement("button");scrim.type="button";scrim.className="member-scrim";scrim.setAttribute("aria-label","Close navigation");document.body.append(scrim);
     const menu=document.createElement("button");menu.type="button";menu.className="member-menu-toggle";menu.textContent="☰";menu.setAttribute("aria-label","Open navigation");$(".dash-nav")?.prepend(menu);
-    menu.addEventListener("click",()=>document.body.classList.add("member-nav-open"));
-    scrim.addEventListener("click",()=>document.body.classList.remove("member-nav-open"));
+    menu.setAttribute("aria-expanded","false");menu.addEventListener("click",()=>{const open=!document.body.classList.contains("member-nav-open");document.body.classList.toggle("member-nav-open",open);menu.setAttribute("aria-expanded",String(open));});
+    scrim.addEventListener("click",()=>{document.body.classList.remove("member-nav-open");menu.setAttribute("aria-expanded","false");});
     const currentMemberPage=document.body.dataset.memberPage||"home";
-    document.querySelectorAll(".member-nav a").forEach(a=>{a.classList.toggle("active",a.dataset.memberLink===currentMemberPage);a.addEventListener("click",()=>document.body.classList.remove("member-nav-open"));});
+    document.querySelectorAll(".member-nav a").forEach(a=>{a.classList.toggle("active",a.dataset.memberLink===currentMemberPage);a.addEventListener("click",()=>{document.body.classList.remove("member-nav-open");menu.setAttribute("aria-expanded","false");});});
     const memberSignout=$(".dash-account #signout");if(memberSignout)memberSignout.hidden=true;
     $(".dash-account #user-email")?.remove();
     $(".dash-account .account-avatar")?.remove();
@@ -65,7 +65,7 @@ function buildSidebar(){
     sidebar.append(dock);
     const oldSignout=$("#admin-signout")||$("#publisher-signout");if(oldSignout)oldSignout.hidden=true;
   }
-  document.querySelectorAll(".profile-open").forEach(b=>b.addEventListener("click",openProfile));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.body.classList.remove("member-nav-open");document.querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");}});\n  document.querySelectorAll(".profile-open").forEach(b=>b.addEventListener("click",openProfile));
   document.querySelectorAll(".profile-signout").forEach(b=>b.addEventListener("click",signOut));
 }
 
