@@ -280,3 +280,19 @@ img{color:transparent}
 .hero{background-color:#090b15;background-image:linear-gradient(145deg,#101226,#080a12 65%,#11102a),url("assets/brand/oaflix-hero-collage.jpg");}
 .content-section,.editorial-feature,.spotlight,.faq-section,.closing-banner{content-visibility:auto;contain-intrinsic-size:1px 650px}
 @media(prefers-reduced-data:reduce){.hero{background-image:linear-gradient(145deg,#101226,#080a12 65%,#11102a)}}
+
+
+/* Cinematic artwork for the four discovery genre panels */
+.genre-feature{background-color:#101321}
+.genre-feature:before{background-size:cover;background-position:center;opacity:.92;transform:scale(1.001)}
+.genre-action:before{background-image:linear-gradient(180deg,rgba(5,6,12,.05) 0%,rgba(5,6,12,.2) 38%,rgba(5,6,12,.96) 100%),url("assets/brand/04_warrior.jpg")}
+.genre-fantasy:before{background-image:linear-gradient(180deg,rgba(5,6,12,.05) 0%,rgba(5,6,12,.2) 38%,rgba(5,6,12,.96) 100%),url("assets/brand/05_futuristic_city.jpg")}
+.genre-animation:before{background-image:linear-gradient(180deg,rgba(5,6,12,.05) 0%,rgba(5,6,12,.18) 38%,rgba(5,6,12,.96) 100%),url("assets/brand/03_girl.jpg")}
+.genre-thriller:before{background-image:linear-gradient(180deg,rgba(5,6,12,.05) 0%,rgba(5,6,12,.2) 38%,rgba(5,6,12,.96) 100%),url("assets/brand/06_hooded_figure.jpg")}
+.genre-feature:hover:before{transform:scale(1.055)}
+@media(max-width:760px){
+  .genre-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .genre-feature{min-height:205px;padding:18px 15px}
+  .genre-feature h3{font-size:17px}
+  .genre-feature p{font-size:10px}
+}
