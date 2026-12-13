@@ -24,3 +24,20 @@
 .quick-link,.overview-hero,.page-panel,.film-tile{box-shadow:0 14px 42px #0002}
 .page-panel{padding:22px;border:1px solid #a56aff2e;border-radius:10px;background:linear-gradient(145deg,#171522,#10111a)}
 @media(max-width:680px){.page-intro{padding:22px 18px}.page-intro h1{font-size:36px}.page-intro:after{right:10px;bottom:-10px;font-size:65px;letter-spacing:-5px}}
+
+.engagement-panel{margin-top:48px;padding:23px;border:1px solid #a56aff32;border-radius:12px;background:linear-gradient(145deg,#171522,#10111a);box-shadow:0 18px 50px #0003}
+.engagement-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.engagement-stats article{padding:15px;border:1px solid #ffffff15;border-radius:8px;background:#ffffff04}
+.engagement-stats article span{display:block;color:#9998aa;font-size:8px;letter-spacing:1.1px;font-weight:800}
+.engagement-stats article strong{display:block;margin-top:9px;font:700 26px "Space Grotesk";color:#f5efff}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.analytics-card{min-width:0;padding:17px;border:1px solid #ffffff16;border-radius:9px;background:#0d0e17}
+.analytics-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.analytics-card-head h3{margin:0;font:700 14px "Space Grotesk"}.analytics-card-head span{font-size:8px;letter-spacing:1px;color:#bda0ed}
+.engagement-chart{height:190px;display:flex;align-items:flex-end;gap:7px;padding:12px 2px 0;overflow-x:auto}
+.engagement-bar{height:100%;min-width:22px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.engagement-bar strong{font-size:8px;color:#c8b2ee}.engagement-bar span{display:block;width:100%;max-width:28px;min-height:3px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#c59aff,#7041bd)}
+.engagement-bar small{font-size:7px;color:#88899c}
+.analytics-card .admin-table-wrap{border:0}#analytics-top-movies{min-width:0}#analytics-top-movies td{padding:10px 8px}#analytics-top-movies td:first-child strong,#analytics-top-movies td:first-child small{display:block}#analytics-top-movies td:first-child small{margin-top:4px;color:#89899d;font-size:8px}
+@media(max-width:900px){.analytics-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.engagement-panel{padding:15px}.engagement-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.engagement-stats article strong{font-size:22px}.analytics-card{padding:12px}.engagement-chart{gap:4px}}
