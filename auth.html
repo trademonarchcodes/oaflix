@@ -53,6 +53,22 @@
           <button class="button button-primary auth-submit" id="auth-submit" type="submit">Sign in <span>↗</span></button>
           <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
         </form>
+        <section class="email-verify-panel" id="email-verify-panel" hidden aria-labelledby="verify-title">
+          <div class="verify-icon" aria-hidden="true"><span>✉</span><i>✓</i></div>
+          <p class="verify-kicker">ONE QUICK STEP LEFT</p>
+          <h2 id="verify-title">CHECK YOUR EMAIL!</h2>
+          <p class="verify-lead">You're almost in.</p>
+          <p class="verify-copy">We've sent a verification link to <strong id="verify-email-address"></strong>. Open your inbox and click the link to activate your OAFLIX account.</p>
+          <div class="verify-checklist">
+            <p><span>01</span> Open the email from OAFLIX.</p>
+            <p><span>02</span> Tap <strong>Confirm your email</strong>.</p>
+            <p><span>03</span> Return to OAFLIX and sign in.</p>
+          </div>
+          <p class="verify-help"><strong>Can't find it?</strong> Check your Spam or Junk folder, and Gmail's Promotions tab too.</p>
+          <button class="button button-primary verify-resend" id="resend-verification" type="button">Resend verification email <span>↗</span></button>
+          <p class="verify-status" id="verify-status" role="status" aria-live="polite"></p>
+          <button class="verify-change-email" id="verify-change-email" type="button">Use a different email address</button>
+        </section>
         <p class="auth-legal">Your account is free. Your stories are waiting.</p>
       </div>
       <p class="auth-free-note"><span>✦</span> Free to explore. No subscription required.</p>
