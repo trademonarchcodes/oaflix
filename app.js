@@ -1,4 +1,24 @@
-document.querySelector("#year").textContent = new Date().getFullYear();
+document.querySelector("#year").textContent = new Date().getFullYear();\n
+// Image resilience: replace failed remote/local artwork with a branded visual tile.
+document.querySelectorAll("img").forEach(img => {
+  const markFailed = () => {
+    img.classList.add("image-fallback");
+    img.setAttribute("aria-hidden", "true");
+    const host = img.closest(".poster") || img.parentElement;
+    if (host) {
+      host.classList.add("image-unavailable");
+      if (!host.querySelector(".image-fallback-label")) {
+        const label = document.createElement("span");
+        label.className = "image-fallback-label";
+        label.textContent = "OAFLIX · ORIGINAL WORLDS";
+        host.appendChild(label);
+      }
+    }
+  };
+  img.addEventListener("error", markFailed, { once: true });
+  if (img.complete && img.naturalWidth === 0) markFailed();
+});
+
 
 const cards = [...document.querySelectorAll(".movie-card")];
 const details = {
