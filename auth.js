@@ -144,7 +144,6 @@ form.addEventListener("submit", async event => {
   if (mode === "signin" || mode === "signup") primeOaflixAudio();
   try {
     if (mode === "signup") {
-      if (publisherInvite) { const { data: validInvite, error: inviteError } = await supabase.rpc("validate_publisher_invitation", { p_token: publisherInvite }); if (inviteError || validInvite !== true) throw new Error("This publisher invitation is invalid, expired, revoked, or already used. Ask an OAFLIX administrator for a new link."); }
       const redirectTo = new URL("auth.html?mode=signin", location.href).toString();
       const { data, error } = await supabase.auth.signUp({
         email: address,
