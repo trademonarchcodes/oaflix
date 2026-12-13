@@ -124,6 +124,9 @@ form.addEventListener("submit", async event => {
       if (roleRecord?.role === "admin") {
         sessionStorage.removeItem("oaflix-login-intro");
         setTimeout(() => location.assign("admin.html"), 350);
+      } else if (roleRecord?.role === "publisher") {
+        sessionStorage.removeItem("oaflix-login-intro");
+        setTimeout(() => location.assign("publisher.html"), 350);
       } else {
         sessionStorage.setItem("oaflix-login-intro", "1");
         setTimeout(() => location.assign("dashboard.html"), 450);
