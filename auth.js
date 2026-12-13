@@ -9,6 +9,7 @@ const submit = document.querySelector("#auth-submit");
 const extra = document.querySelector("#auth-extra");
 const password = document.querySelector("#auth-password");
 const email = document.querySelector("#auth-email");
+const emailLabel = document.querySelector("#auth-email-label");
 const feedback = document.querySelector("#auth-feedback");
 const authCard = document.querySelector(".auth-card");
 let mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin";
@@ -37,6 +38,9 @@ function setMode(nextMode) {
   password.autocomplete = signingUp || resetting ? "new-password" : "current-password";
   password.placeholder = resetting ? "Enter your new password (8+ characters)" : signingUp ? "Create a password (8+ characters)" : "Enter your password";
   extra.hidden = signingUp || resetting;
+  email.disabled = resetting;
+  email.required = !resetting;
+  if (emailLabel) emailLabel.hidden = resetting;
   authCard.classList.toggle("is-signup", signingUp);
   feedback.hidden = true;
   feedback.classList.remove("is-visible");
