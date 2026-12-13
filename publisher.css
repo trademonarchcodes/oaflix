@@ -33,3 +33,13 @@
 .analytics-footnote{margin:13px 0 0;color:#838397;font-size:9px;line-height:1.7}
 @media(max-width:900px){.publisher-engagement-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.publisher-insights-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.publisher-engagement-stats article strong{font-size:23px}.publisher-insight-card{padding:12px}.publisher-performance-row{gap:7px;padding:9px}.publisher-performance-row>strong{font-size:9px}.publisher-performance-row b{font-size:10px}}
+
+/* Dedicated Publisher Studio destinations */
+.publisher-workspace .workspace-nav a.active{color:#fff;background:linear-gradient(100deg,#9c59ff25,#e5091410);border-color:#a56aff55}
+@media(max-width:680px){.publisher-workspace .workspace-sidebar{transition:transform .16s cubic-bezier(.2,.8,.2,1)}.publisher-workspace .sidebar-scrim{transition:opacity .12s ease,visibility .12s ease}}
+body[data-publisher-page="overview"] #new-submission,body[data-publisher-page="overview"] #my-submissions,body[data-publisher-page="overview"] #studio-analytics,body[data-publisher-page="overview"] #guidelines{display:none!important}
+body[data-publisher-page="new-submission"] .publisher-welcome,body[data-publisher-page="new-submission"] .publisher-stats,body[data-publisher-page="new-submission"] #studio-analytics,body[data-publisher-page="new-submission"] #my-submissions,body[data-publisher-page="new-submission"] #guidelines{display:none!important}
+body[data-publisher-page="my-submissions"] .publisher-welcome,body[data-publisher-page="my-submissions"] .publisher-stats,body[data-publisher-page="my-submissions"] #studio-analytics,body[data-publisher-page="my-submissions"] #new-submission,body[data-publisher-page="my-submissions"] #guidelines{display:none!important}
+body[data-publisher-page="studio-analytics"] .publisher-welcome,body[data-publisher-page="studio-analytics"] .publisher-stats,body[data-publisher-page="studio-analytics"] #new-submission,body[data-publisher-page="studio-analytics"] #my-submissions,body[data-publisher-page="studio-analytics"] #guidelines{display:none!important}
+body[data-publisher-page="guidelines"] .publisher-welcome,body[data-publisher-page="guidelines"] .publisher-stats,body[data-publisher-page="guidelines"] #studio-analytics,body[data-publisher-page="guidelines"] #new-submission,body[data-publisher-page="guidelines"] #my-submissions{display:none!important}
+body[data-publisher-page] .workspace-content{min-height:calc(100vh - 120px)}
