@@ -65,7 +65,8 @@ function buildSidebar(){
     sidebar.append(dock);
     const oldSignout=$("#admin-signout")||$("#publisher-signout");if(oldSignout)oldSignout.hidden=true;
   }
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.body.classList.remove("member-nav-open");document.querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");}});\n  document.querySelectorAll(".profile-open").forEach(b=>b.addEventListener("click",openProfile));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.body.classList.remove("member-nav-open");document.querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");}});
+  document.querySelectorAll(".profile-open").forEach(b=>b.addEventListener("click",openProfile));
   document.querySelectorAll(".profile-signout").forEach(b=>b.addEventListener("click",signOut));
 }
 
