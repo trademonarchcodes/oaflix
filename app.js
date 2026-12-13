@@ -1,4 +1,5 @@
-document.querySelector("#year").textContent = new Date().getFullYear();\n
+document.querySelector("#year").textContent = new Date().getFullYear();
+
 // Image resilience: replace failed remote/local artwork with a branded visual tile.
 document.querySelectorAll("img").forEach(img => {
   const markFailed = () => {
