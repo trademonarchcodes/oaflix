@@ -40,11 +40,12 @@ let activeFilter = "all";
 
 function applyDiscoveryFilters() {
   const query = (searchInput?.value || "").trim().toLocaleLowerCase();
+  const selectedGenres = activeFilter === "all" ? null : activeFilter.split("|");
   let visible = 0;
   cards.forEach(card => {
     const title = (card.dataset.title || "").toLocaleLowerCase();
     const genre = (card.dataset.genre || "").toLocaleLowerCase();
-    const matchesFilter = activeFilter === "all" || genre === activeFilter;
+    const matchesFilter = !selectedGenres || selectedGenres.includes(genre);
     const matchesQuery = !query || title.includes(query) || genre.includes(query);
     const show = matchesFilter && matchesQuery;
     card.hidden = !show;
@@ -71,27 +72,7 @@ filterButtons.forEach(button => button.addEventListener("click", () => chooseFil
 searchInput?.addEventListener("input", applyDiscoveryFilters);
 
 document.querySelectorAll(".genre-feature[data-filter-values]").forEach(tile => {
-  const activate = () => {
-    const values = tile.dataset.filterValues.split("|");
-    chooseFilter(values[0], true);
-    if (values.length > 1) {
-      // For combined genre tiles, show all matching genres through the search field's
-      // genre text while keeping the filter controls in a clear, predictable state.
-      activeFilter = "all";
-      cards.forEach(card => {
-        const genre = (card.dataset.genre || "").toLocaleLowerCase();
-        card.hidden = !values.includes(genre);
-      });
-      const visible = cards.filter(card => !card.hidden).length;
-      if (resultCount) resultCount.textContent = `Showing ${visible} matching artwork previews`;
-      if (emptyResults) emptyResults.hidden = visible !== 0;
-      filterButtons.forEach(button => {
-        const selected = button.dataset.filter === "all";
-        button.classList.toggle("active", selected);
-        button.setAttribute("aria-pressed", String(selected));
-      });
-    }
-  };
+  const activate = () => chooseFilter(tile.dataset.filterValues, true);
   tile.addEventListener("click", activate);
   tile.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
