@@ -42,3 +42,6 @@
 }
 
 #signout[hidden],#publisher-signout[hidden],#admin-signout[hidden]{display:none!important}
+
+/* Member drawer opens promptly on touch devices */
+@media(max-width:700px){.member-sidebar{transition:transform .16s cubic-bezier(.2,.8,.2,1)}.member-scrim{transition:opacity .12s ease,visibility .12s ease}}
