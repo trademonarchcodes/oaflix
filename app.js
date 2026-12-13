@@ -1,13 +1,12 @@
-const menuToggle=document.querySelector("#menu-toggle");
-const nav=document.querySelector(".main-nav");
-menuToggle?.addEventListener("click",()=>nav.classList.toggle("open"));
-nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>nav.classList.remove("open")));
-document.querySelector("#search-toggle")?.addEventListener("click",()=>{
-  const panel=document.querySelector("#search-panel");
-  panel.hidden=!panel.hidden;
-  if(!panel.hidden) document.querySelector("#movie-search").focus();
-});
 document.querySelector("#year").textContent=new Date().getFullYear();
+const authDialog=document.querySelector("#auth-dialog");
+document.querySelectorAll("[data-auth-action]").forEach(link=>link.addEventListener("click",event=>{
+  event.preventDefault();
+  document.querySelector("#auth-title").textContent=link.dataset.authAction==="Sign in"?"Welcome back.":"Your next world awaits.";
+  authDialog?.showModal();
+}));
+document.querySelector("#auth-close")?.addEventListener("click",()=>authDialog?.close());
+authDialog?.addEventListener("click",event=>{if(event.target===authDialog)authDialog.close()});
 
 const cards=[...document.querySelectorAll(".movie-card")];
 const search=document.querySelector("#movie-search");
