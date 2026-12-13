@@ -8,7 +8,7 @@ document.querySelectorAll("[data-auth-action]").forEach(link=>link.addEventListe
 document.querySelector("#auth-close")?.addEventListener("click",()=>authDialog?.close());
 authDialog?.addEventListener("click",event=>{if(event.target===authDialog)authDialog.close()});
 
-const cards=[...document.querySelectorAll(".movie-card")];
+const cards=[...document.querySelectorAll(".movie-card, .hero-gallery-card")];
 const search=document.querySelector("#movie-search");
 const chips=[...document.querySelectorAll(".genre-chip")];
 let activeGenre="All";
@@ -37,7 +37,8 @@ const titleDetails={
   "Kingdom of Ash":{genre:"Fantasy",type:"Demo movie concept",year:"Coming soon",description:"A sample fantasy concept set in a kingdom rebuilding after a mysterious celestial fire. This is placeholder content, not a released film.",art:"poster-kingdom"},
   "Neon Horizon":{genre:"Thriller",type:"Demo short-film concept",year:"Coming soon",description:"A sample near-future thriller concept where one late-night transmission changes a city's fate. This is placeholder content, not a released film.",art:"poster-neon"},
   "The Last Guardian":{genre:"Adventure",type:"Demo movie concept",year:"Coming soon",description:"A sample adventure concept following the keeper of an ancient sanctuary on a final journey. This is placeholder content, not a released film.",art:"poster-guardian"},
-  "Little Big Worlds":{genre:"Animation",type:"Demo series concept",year:"Coming soon",description:"A sample animated-series concept exploring extraordinary miniature worlds hidden in everyday places. This is placeholder content, not a released series.",art:"poster-animation"}
+  "Little Big Worlds":{genre:"Animation",type:"Demo series concept",year:"Coming soon",description:"A sample animated-series concept exploring extraordinary miniature worlds hidden in everyday places. This is placeholder content, not a released series.",art:"poster-animation"},
+  "The Shadow Signal":{genre:"Science Fiction",type:"Demo movie concept",year:"Coming soon",description:"A mysterious signal begins appearing on devices across a neon-lit city, leading one investigator toward a hidden intelligence. This is placeholder content, not a released film.",art:"poster-shadow"}
 };
 const dialog=document.querySelector("#movie-dialog");
 const saveButton=document.querySelector("#watchlist-toggle");
@@ -59,6 +60,8 @@ function openDetails(card){
   const art=document.querySelector("#dialog-art");
   art.className="dialog-art";
   art.classList.add(detail.art);
+  const sourceCard=document.querySelector(`.movie-card[data-title="${CSS.escape(activeTitle)}"] .poster-art`);
+  if(sourceCard){art.style.backgroundImage=`linear-gradient(0deg,#10111d,transparent 70%),url("${sourceCard.src}")`;art.style.backgroundSize="cover";art.style.backgroundPosition="center";}
   updateSaveButton();
   dialog.showModal();
 }
