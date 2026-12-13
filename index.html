@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/brand/oaflix-logo.png">
-  <link rel="stylesheet" href="styles.css?v=20261213auth">
+  <link rel="stylesheet" href="styles.css?v=20261213-final">
 </head>
 <body>
   <header class="topbar">
@@ -38,6 +38,20 @@
 
     <section class="content-section gallery-section" id="movies" aria-label="Featured cinematic worlds">
       <div class="gallery-intro"><span class="section-kicker">STEP INTO THE STORY</span><p>Six worlds. Infinite possibilities.</p></div>
+      <div class="discovery-tools" role="search" aria-label="Find featured artwork">
+        <label class="sr-only" for="movie-search">Search featured worlds</label>
+        <input id="movie-search" type="search" placeholder="Search titles or genres…" autocomplete="off">
+        <div class="filter-list" role="group" aria-label="Filter featured worlds">
+          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" type="button" data-filter="science fiction" aria-pressed="false">Sci-Fi</button>
+          <button class="filter-chip" type="button" data-filter="fantasy" aria-pressed="false">Fantasy</button>
+          <button class="filter-chip" type="button" data-filter="animation" aria-pressed="false">Animation</button>
+          <button class="filter-chip" type="button" data-filter="adventure" aria-pressed="false">Adventure</button>
+          <button class="filter-chip" type="button" data-filter="thriller" aria-pressed="false">Thriller</button>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite">Showing all 6 artwork previews</p>
+      </div>
+      <p class="empty-results" id="empty-results" hidden>No matching worlds yet. Try another title or genre.</p>
       <div class="movie-row" id="trending-row">
         <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Beyond the Stars" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/01_astronaut.jpg" alt="Astronaut exploring a distant world" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
         <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured fantasy artwork" data-title="Kingdom of Ash" data-genre="Fantasy"><div class="poster"><img class="poster-art" src="assets/brand/02_lion.jpg" alt="Majestic lion in a cinematic portrait" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
@@ -68,10 +82,10 @@
     <section class="content-section discover-section" id="discover">
       <div class="section-heading"><div><p class="section-kicker">MADE FOR EVERY KIND OF IMAGINATION</p><h2>Find your <span>next universe.</span></h2><p class="section-subtitle">A little wonder, a little suspense, and a whole lot of imagination.</p></div></div>
       <div class="genre-grid">
-        <article class="genre-feature genre-action"><span>01 / ADRENALINE</span><h3>Action & Adventure</h3><p>Big journeys. Impossible odds. Heroes in the making.</p></article>
-        <article class="genre-feature genre-fantasy"><span>02 / OTHER WORLDS</span><h3>Fantasy & Sci-Fi</h3><p>Travel beyond the familiar and into the extraordinary.</p></article>
-        <article class="genre-feature genre-animation"><span>03 / PURE WONDER</span><h3>Animation</h3><p>Colourful characters and worlds without boundaries.</p></article>
-        <article class="genre-feature genre-thriller"><span>04 / EDGE OF YOUR SEAT</span><h3>Thriller & Horror</h3><p>Strange mysteries, dark secrets and unexpected turns.</p></article>
+        <article class="genre-feature genre-action" tabindex="0" role="button" aria-label="Filter by adventure" data-filter-values="adventure"><span>01 / ADRENALINE</span><h3>Action & Adventure</h3><p>Big journeys. Impossible odds. Heroes in the making.</p></article>
+        <article class="genre-feature genre-fantasy" tabindex="0" role="button" aria-label="Filter by fantasy and science fiction" data-filter-values="fantasy|science fiction"><span>02 / OTHER WORLDS</span><h3>Fantasy & Sci-Fi</h3><p>Travel beyond the familiar and into the extraordinary.</p></article>
+        <article class="genre-feature genre-animation" tabindex="0" role="button" aria-label="Filter by animation" data-filter-values="animation"><span>03 / PURE WONDER</span><h3>Animation</h3><p>Colourful characters and worlds without boundaries.</p></article>
+        <article class="genre-feature genre-thriller" tabindex="0" role="button" aria-label="Filter by thriller" data-filter-values="thriller"><span>04 / EDGE OF YOUR SEAT</span><h3>Thriller & Horror</h3><p>Strange mysteries, dark secrets and unexpected turns.</p></article>
       </div>
     </section>
 
@@ -104,7 +118,7 @@
   <dialog class="detail-dialog" id="movie-dialog" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" aria-label="Close details">×</button><div class="dialog-art" id="dialog-art"></div><div class="dialog-body"><p class="section-kicker" id="dialog-type">OAFLIX FEATURED ART</p><h2 id="dialog-title">Featured artwork</h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><div class="dialog-actions"><span class="playback-note">Illustrative artwork — film details and streaming will arrive with our first releases.</span></div></div></dialog>
 
   <footer id="about"><a class="brand footer-brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo footer-logo" src="assets/brand/oaflix-logo.png" alt="OAFLIX"></a><p>AI STORIES. INFINITE WORLDS.</p><div class="footer-links"><a href="#discover">Discover</a><a href="#faq">FAQs</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="auth.html?mode=signin">Sign in</a></div><small>© <span id="year"></span> OAFLIX. A new world of cinema.</small></footer>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261213-discovery"></script>
   <script type="module" src="account.js?v=20261213-auth"></script>
 </body>
 </html>
