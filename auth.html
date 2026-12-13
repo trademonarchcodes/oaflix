@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/brand/oaflix-logo.png">
-  <link rel="stylesheet" href="styles.css?v=20261213-terms">
+  <link rel="stylesheet" href="styles.css?v=20261213-consent">
 </head>
 <body class="auth-page">
   <header class="topbar auth-topbar">
@@ -42,12 +42,6 @@
           <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           <div class="password-label"><label for="auth-password">Password</label><button type="button" id="toggle-password">Show</button></div>
           <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required>
-          <div class="auth-terms" id="auth-terms" hidden>
-            <label class="auth-terms-label" for="accept-terms">
-              <input type="checkbox" id="accept-terms" name="acceptTerms" required>
-              <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-            </label>
-          </div>
           <div class="auth-extra" id="auth-extra"><label class="remember-option"><input type="checkbox" id="remember-me"> <span>Remember me</span></label><a href="#" id="forgot-password">Forgot password?</a></div>
           <div class="consent-row" id="consent-row" hidden>
             <label class="consent-option" for="terms-consent">
