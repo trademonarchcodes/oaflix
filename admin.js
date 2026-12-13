@@ -22,13 +22,14 @@ if($("#film-filter")){$("#film-filter").addEventListener("change",renderMovies);
 $("#role-form")?.addEventListener("submit",assignRole);$("#account-search")?.addEventListener("input",renderAccounts);$("#movie-edit-form")?.addEventListener("submit",saveMovie);}
 async function refresh(){
  const banner=ensureLoadBanner();banner.hidden=true;
- const [s,m,a]=await Promise.all([
+ const [s,m,a,analytics]=await Promise.all([
   supabase.from("movie_submissions").select("*").order("created_at",{ascending:false}),
   supabase.from("movies").select("*").order("created_at",{ascending:false}),
-  supabase.rpc("admin_list_accounts")
+  supabase.rpc("admin_list_accounts"),
+  supabase.rpc("admin_dashboard_analytics")
  ]);
  submissions=s.data||[];movies=m.data||[];accounts=a.data||[];
- const failures=[s.error&&("Submissions: "+s.error.message),m.error&&("Film library: "+m.error.message),a.error&&("Account directory: "+a.error.message)].filter(Boolean);
+ const failures=[s.error&&("Submissions: "+s.error.message),m.error&&("Film library: "+m.error.message),a.error&&("Account directory: "+a.error.message),analytics.error&&("Engagement analytics: "+analytics.error.message)].filter(Boolean);
  if(failures.length){banner.hidden=false;banner.textContent="Some workspace data could not load. "+failures.join(" · ");}
  const roles=accounts,pending=submissions.filter(x=>x.status==="pending");
  setText("stat-published",movies.filter(x=>x.is_published).length);setText("stat-pending",pending.length);
@@ -42,7 +43,16 @@ async function refresh(){
  setText("role-admin-count",roles.filter(x=>x.role==="admin").length);
  setText("role-publisher-count",roles.filter(x=>x.role==="publisher").length);
  setText("role-viewer-count",accounts.filter(x=>x.role==="viewer").length);
- renderQueue();renderMovies();renderAccounts();
+ renderQueue();renderMovies();renderAccounts();renderAnalytics(analytics.data);
+}
+function renderAnalytics(data){
+ if(!data)return;
+ const fmt=n=>Number(n||0).toLocaleString();
+ [["analytics-views",data.total_views],["analytics-likes",data.total_likes],["analytics-reminders",data.total_reminders],["analytics-viewers",data.unique_viewers],["analytics-live-titles",data.published_titles],["analytics-submissions",data.submissions]].forEach(([id,v])=>setText(id,fmt(v)));
+ const chart=$("#analytics-daily-views");
+ if(chart){const days=data.daily_views||[],max=Math.max(1,...days.map(x=>Number(x.views)||0));chart.innerHTML=days.map(x=>'<div class="engagement-bar"><strong>'+fmt(x.views)+'</strong><span style="height:'+Math.max(3,Math.round((Number(x.views)||0)/max*100))+'%"></span><small>'+new Date(x.day+"T00:00:00").toLocaleDateString(undefined,{weekday:"short"})+'</small></div>').join("")||'<p class="empty-cell">No viewing activity recorded yet.</p>';}
+ const table=$("#analytics-top-movies");
+ if(table){const rows=data.top_movies||[];table.innerHTML=rows.length?rows.map(m=>'<tr><td><strong>'+esc(m.title)+'</strong><small>'+esc(m.producer||"OAFLIX")+'</small></td><td>'+fmt(m.views)+'</td><td>'+fmt(m.likes)+'</td><td>'+fmt(m.reminders)+'</td></tr>').join(""):'<tr><td colspan="4" class="empty-cell">No published titles to measure yet.</td></tr>';}
 }
 function ensureLoadBanner(){let n=$("#workspace-load-error");if(!n){n=document.createElement("div");n.id="workspace-load-error";n.setAttribute("role","alert");n.style.cssText="margin:0 0 18px;padding:13px 15px;border:1px solid #ff9da555;border-radius:7px;background:#8d273522;color:#ffc0c5;font:10px/1.6 'DM Sans',sans-serif";const main=$(".workspace-content");main?.prepend(n);}return n;}
 function setText(id,value){const n=$("#"+id);if(n)n.textContent=String(value).padStart(id.startsWith("stat-")?2:1,"0");}
