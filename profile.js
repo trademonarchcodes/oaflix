@@ -51,7 +51,7 @@ function buildSidebar(){
     menu.addEventListener("click",()=>document.body.classList.add("member-nav-open"));
     scrim.addEventListener("click",()=>document.body.classList.remove("member-nav-open"));
     document.querySelectorAll(".member-nav a").forEach(a=>a.addEventListener("click",()=>document.body.classList.remove("member-nav-open")));
-    $(".dash-account #signout")?.remove();
+    const memberSignout=$(".dash-account #signout");if(memberSignout)memberSignout.hidden=true;
     $(".dash-account #user-email")?.remove();
     $(".dash-account .account-avatar")?.remove();
     $(".dash-nav nav")?.remove();
@@ -62,8 +62,7 @@ function buildSidebar(){
     dock.className="profile-dock";
     dock.innerHTML=`<button class="profile-open" type="button"><img class="profile-mini-avatar" alt=""><span><strong class="profile-mini-name">Your profile</strong><small>Account settings</small></span><b>›</b></button><button class="profile-signout" type="button">↗ <span>Sign out</span></button>`;
     sidebar.append(dock);
-    $("#admin-signout")?.remove();
-    $("#publisher-signout")?.remove();
+    const oldSignout=$("#admin-signout")||$("#publisher-signout");if(oldSignout)oldSignout.hidden=true;
   }
   document.querySelectorAll(".profile-open").forEach(b=>b.addEventListener("click",openProfile));
   document.querySelectorAll(".profile-signout").forEach(b=>b.addEventListener("click",signOut));
@@ -73,10 +72,9 @@ function renderIdentity(){
   const name=profile?.display_name || user?.email?.split("@")[0] || "Your profile";
   document.querySelectorAll(".profile-mini-name").forEach(n=>n.textContent=name);
   document.querySelectorAll(".profile-mini-avatar").forEach(img=>{
-    img.src=avatarUrl || "";
     img.alt=name+" profile picture";
     img.classList.toggle("has-avatar",!!avatarUrl);
-    if(!avatarUrl){img.dataset.initial=avatarFallback(name);img.src="";}
+    img.src=avatarUrl || ("data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#30203f"/><text x="40" y="52" font-size="34" text-anchor="middle" fill="#e7d5ff" font-family="Arial" font-weight="700">${esc(avatarFallback(name))}</text></svg>`));
   });
   const topName=$("#user-email");if(topName)topName.textContent=name;
   const topAvatar=$(".dash-account .account-avatar");if(topAvatar){topAvatar.textContent=avatarFallback(name);if(avatarUrl){topAvatar.textContent="";topAvatar.style.backgroundImage="url('"+avatarUrl+"')";}}
