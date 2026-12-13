@@ -1,4 +1,5 @@
 import { supabase } from "./supabase-client.js";
+import { primeOaflixAudio, cancelOaflixAudio, beginOaflixIntro } from "./cinematic-intro.js";
 
 const form = document.querySelector("#auth-form");
 const signInTab = document.querySelector("#signin-tab");
@@ -139,6 +140,7 @@ form.addEventListener("submit", async event => {
     return;
   }
   setBusy(true);
+  if (mode === "signin" || mode === "signup") primeOaflixAudio();
   try {
     if (mode === "signup") {
       const redirectTo = new URL("auth.html?mode=signin", location.href).toString();
@@ -149,10 +151,9 @@ form.addEventListener("submit", async event => {
       });
       if (error) throw error;
       if (data.session) {
-        showMessage("Your OAFLIX account is ready. Welcome to OAFLIX…");
-        sessionStorage.setItem("oaflix-login-intro", "1");
-        setTimeout(() => location.assign("dashboard.html"), 450);
+        beginOaflixIntro("dashboard.html");
       } else {
+        cancelOaflixAudio();
         form.reset();
         email.value = address;
         showVerification(address);
@@ -170,16 +171,8 @@ form.addEventListener("submit", async event => {
       const { data: roleRecord, error: roleError } = await supabase
         .from("user_roles").select("role").eq("user_id", signInData.user.id).maybeSingle();
       if (roleError) throw new Error("We couldn't verify your account access. Please try again.");
-      if (roleRecord?.role === "admin") {
-        sessionStorage.removeItem("oaflix-login-intro");
-        setTimeout(() => location.assign("admin.html"), 350);
-      } else if (roleRecord?.role === "publisher") {
-        sessionStorage.removeItem("oaflix-login-intro");
-        setTimeout(() => location.assign("publisher.html"), 350);
-      } else {
-        sessionStorage.setItem("oaflix-login-intro", "1");
-        setTimeout(() => location.assign("dashboard.html"), 450);
-      }
+      const destination = roleRecord?.role === "admin" ? "admin.html" : roleRecord?.role === "publisher" ? "publisher.html" : "dashboard.html";
+      beginOaflixIntro(destination);
     }
   } catch (error) {
     showMessage(error.message || "We couldn't complete that request. Please try again.", "error");
