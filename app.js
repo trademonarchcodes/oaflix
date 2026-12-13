@@ -31,6 +31,77 @@ const details = {
   "The Shadow Signal": {genre:"Science Fiction", description:"A mysterious presence emerges from the shadows in a world where nothing is quite as it seems.", image:"assets/brand/06_hooded_figure.jpg"}
 };
 
+// Search and genre filters work together and keep the artwork-only cards compact.
+const searchInput = document.querySelector("#movie-search");
+const filterButtons = [...document.querySelectorAll(".filter-chip")];
+const resultCount = document.querySelector("#result-count");
+const emptyResults = document.querySelector("#empty-results");
+let activeFilter = "all";
+
+function applyDiscoveryFilters() {
+  const query = (searchInput?.value || "").trim().toLocaleLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const title = (card.dataset.title || "").toLocaleLowerCase();
+    const genre = (card.dataset.genre || "").toLocaleLowerCase();
+    const matchesFilter = activeFilter === "all" || genre === activeFilter;
+    const matchesQuery = !query || title.includes(query) || genre.includes(query);
+    const show = matchesFilter && matchesQuery;
+    card.hidden = !show;
+    if (show) visible++;
+  });
+  if (resultCount) resultCount.textContent = query || activeFilter !== "all"
+    ? `Showing ${visible} of ${cards.length} artwork previews`
+    : `Showing all ${cards.length} artwork previews`;
+  if (emptyResults) emptyResults.hidden = visible !== 0;
+}
+
+function chooseFilter(filter, scrollToGallery = false) {
+  activeFilter = filter;
+  filterButtons.forEach(button => {
+    const selected = button.dataset.filter === filter;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  applyDiscoveryFilters();
+  if (scrollToGallery) document.querySelector("#movies")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+filterButtons.forEach(button => button.addEventListener("click", () => chooseFilter(button.dataset.filter)));
+searchInput?.addEventListener("input", applyDiscoveryFilters);
+
+document.querySelectorAll(".genre-feature[data-filter-values]").forEach(tile => {
+  const activate = () => {
+    const values = tile.dataset.filterValues.split("|");
+    chooseFilter(values[0], true);
+    if (values.length > 1) {
+      // For combined genre tiles, show all matching genres through the search field's
+      // genre text while keeping the filter controls in a clear, predictable state.
+      activeFilter = "all";
+      cards.forEach(card => {
+        const genre = (card.dataset.genre || "").toLocaleLowerCase();
+        card.hidden = !values.includes(genre);
+      });
+      const visible = cards.filter(card => !card.hidden).length;
+      if (resultCount) resultCount.textContent = `Showing ${visible} matching artwork previews`;
+      if (emptyResults) emptyResults.hidden = visible !== 0;
+      filterButtons.forEach(button => {
+        const selected = button.dataset.filter === "all";
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+  };
+  tile.addEventListener("click", activate);
+  tile.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      activate();
+    }
+  });
+});
+applyDiscoveryFilters();
+
 const dialog = document.querySelector("#movie-dialog");
 function openDetails(card) {
   const title = card.dataset.title;
