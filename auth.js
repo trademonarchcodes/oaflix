@@ -21,7 +21,7 @@ const resendButton = document.querySelector("#resend-verification");
 const verifyStatus = document.querySelector("#verify-status");
 let verificationEmail = "";
 let mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin";
-let busy = false;
+let busy = false;\nconst publisherInvite = new URLSearchParams(location.search).get("publisher_invite") || "";\nlet inviteNotice;\nif (publisherInvite) { inviteNotice = document.createElement("p"); inviteNotice.className = "auth-subheading"; inviteNotice.textContent = "Publisher invitation detected. This link can only be used once and expires after 24 hours."; const consent = document.querySelector("#consent-row"); consent.parentNode.insertBefore(inviteNotice, consent); }
 
 function showMessage(message, type = "success") {
   feedback.hidden = false;
@@ -147,7 +147,7 @@ form.addEventListener("submit", async event => {
       const { data, error } = await supabase.auth.signUp({
         email: address,
         password: secret,
-        options: { emailRedirectTo: redirectTo }
+        options: { emailRedirectTo: redirectTo, data: publisherInvite ? { publisher_invite: publisherInvite } : {} }
       });
       if (error) throw error;
       if (data.session) {
@@ -189,5 +189,5 @@ supabase.auth.onAuthStateChange((event) => {
   }
 });
 
-setMode(mode);
+setMode(mode);\nif (publisherInvite) setMode("signup");
 
