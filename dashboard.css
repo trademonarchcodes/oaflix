@@ -99,3 +99,11 @@ footer{padding:20px 5%;gap:12px;flex-wrap:wrap;font-size:8px}footer small{margin
 }
 @media(max-width:380px){.dash-account #user-email{display:none}.dash-account{gap:6px}.catalog-grid{gap:15px 8px}.card-actions button{font-size:6px;padding:5px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Member navigation and profile presentation */
+.member-shell .dash-account{margin-left:auto}
+.member-shell .dash-account #focus-search{width:38px;height:38px;border:1px solid #ffffff20;border-radius:50%;background:#ffffff08}
+.member-shell .dash-nav{border-bottom-color:#ffffff1c}
+.member-shell .dash-nav .dash-brand{margin-right:auto}
+.member-shell .dash-hero,.member-shell .catalog-section{max-width:100%}
+@media(max-width:700px){.member-shell .dash-account{margin-left:auto}.member-shell .dash-account #focus-search{width:32px;height:32px}}
