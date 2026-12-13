@@ -14,6 +14,11 @@ const feedback = document.querySelector("#auth-feedback");
 const authCard = document.querySelector(".auth-card");
 const consentRow = document.querySelector("#consent-row");
 const consentCheckbox = document.querySelector("#terms-consent");
+const verifyPanel = document.querySelector("#email-verify-panel");
+const authTabs = document.querySelector(".auth-tabs");
+const resendButton = document.querySelector("#resend-verification");
+const verifyStatus = document.querySelector("#verify-status");
+let verificationEmail = "";
 let mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin";
 let busy = false;
 
@@ -24,7 +29,50 @@ function showMessage(message, type = "success") {
   feedback.dataset.state = type;
 }
 
+function showVerification(address) {
+  verificationEmail = address;
+  document.querySelector("#verify-email-address").textContent = address;
+  verifyStatus.textContent = "";
+  form.hidden = true;
+  authTabs.hidden = true;
+  document.querySelector(".auth-card-logo").hidden = true;
+  document.querySelector(".auth-card > .section-kicker").hidden = true;
+  heading.hidden = true;
+  subheading.hidden = true;
+  verifyPanel.hidden = false;
+}
+resendButton.addEventListener("click", async () => {
+  if (busy) return;
+  resendButton.disabled = true;
+  resendButton.textContent = "Sending…";
+  verifyStatus.textContent = "";
+  const { error } = await supabase.auth.resend({ type: "signup", email: verificationEmail });
+  resendButton.disabled = false;
+  resendButton.innerHTML = "Resend verification email <span>↗</span>";
+  verifyStatus.textContent = error ? error.message : "A fresh verification link has been sent. Check your inbox and Spam folder.";
+  verifyStatus.dataset.state = error ? "error" : "success";
+});
+document.querySelector("#verify-change-email").addEventListener("click", () => {
+  verifyPanel.hidden = true;
+  form.hidden = false;
+  authTabs.hidden = false;
+  document.querySelector(".auth-card-logo").hidden = false;
+  document.querySelector(".auth-card > .section-kicker").hidden = false;
+  heading.hidden = false;
+  subheading.hidden = false;
+  setMode("signin");
+  email.value = verificationEmail;
+});
 function setMode(nextMode) {
+  if (verifyPanel && !verifyPanel.hidden) {
+    verifyPanel.hidden = true;
+    form.hidden = false;
+    authTabs.hidden = false;
+    document.querySelector(".auth-card-logo").hidden = false;
+    document.querySelector(".auth-card > .section-kicker").hidden = false;
+    heading.hidden = false;
+    subheading.hidden = false;
+  }
   mode = nextMode;
   const signingUp = mode === "signup";
   const resetting = mode === "reset";
@@ -105,8 +153,9 @@ form.addEventListener("submit", async event => {
         sessionStorage.setItem("oaflix-login-intro", "1");
         setTimeout(() => location.assign("dashboard.html"), 450);
       } else {
-        showMessage("You're nearly there! Check your inbox and confirm your email address to activate your OAFLIX account.");
         form.reset();
+        email.value = address;
+        showVerification(address);
       }
     } else if (mode === "reset") {
       const { error } = await supabase.auth.updateUser({ password: secret });
