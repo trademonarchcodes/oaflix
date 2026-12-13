@@ -107,3 +107,15 @@ footer{padding:20px 5%;gap:12px;flex-wrap:wrap;font-size:8px}footer small{margin
 .member-shell .dash-nav .dash-brand{margin-right:auto}
 .member-shell .dash-hero,.member-shell .catalog-section{max-width:100%}
 @media(max-width:700px){.member-shell .dash-account{margin-left:auto}.member-shell .dash-account #focus-search{width:32px;height:32px}}
+
+/* Dedicated member navigation pages */
+.member-nav a.active{color:#fff;background:linear-gradient(100deg,#9c59ff25,#e5091410);border-color:#a56aff38}
+@media(max-width:700px){.member-sidebar{transition:transform .16s cubic-bezier(.2,.8,.2,1)}.member-scrim{transition:opacity .12s ease,visibility .12s ease}}
+body[data-member-page="home"] #discover,body[data-member-page="home"] #top10,body[data-member-page="home"] #new-releases,body[data-member-page="home"] #coming-soon,body[data-member-page="home"] #my-reminders{display:none!important}
+body[data-member-page="discover"] #featured-film,body[data-member-page="discover"] #top10,body[data-member-page="discover"] #new-releases,body[data-member-page="discover"] #coming-soon,body[data-member-page="discover"] #my-reminders{display:none!important}
+body[data-member-page="top10"] #featured-film,body[data-member-page="top10"] #discover,body[data-member-page="top10"] #new-releases,body[data-member-page="top10"] #coming-soon,body[data-member-page="top10"] #my-reminders{display:none!important}
+body[data-member-page="new-releases"] #featured-film,body[data-member-page="new-releases"] #discover,body[data-member-page="new-releases"] #top10,body[data-member-page="new-releases"] #coming-soon,body[data-member-page="new-releases"] #my-reminders{display:none!important}
+body[data-member-page="coming-soon"] #featured-film,body[data-member-page="coming-soon"] #discover,body[data-member-page="coming-soon"] #top10,body[data-member-page="coming-soon"] #new-releases,body[data-member-page="coming-soon"] #my-reminders{display:none!important}
+body[data-member-page="my-reminders"] #featured-film,body[data-member-page="my-reminders"] #discover,body[data-member-page="my-reminders"] #top10,body[data-member-page="my-reminders"] #new-releases,body[data-member-page="my-reminders"] #coming-soon{display:none!important}
+body[data-member-page]:not([data-member-page="home"]) main{min-height:calc(100vh - 120px);padding-top:20px}
+body[data-member-page]:not([data-member-page="home"]) .catalog-section{min-height:calc(100vh - 190px)}
