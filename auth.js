@@ -134,3 +134,16 @@ supabase.auth.onAuthStateChange((event) => {
 });
 
 setMode(mode);
+
+
+/* Login-page-only OAFLIX cinematic intro */
+const authIntro = document.querySelector("#auth-intro");
+const skipIntro = document.querySelector("#auth-intro-skip");
+if (authIntro) {
+  const finishIntro = () => {
+    authIntro.classList.add("is-done");
+    authIntro.setAttribute("aria-hidden", "true");
+  };
+  skipIntro?.addEventListener("click", finishIntro);
+  window.setTimeout(finishIntro, 3100);
+}
