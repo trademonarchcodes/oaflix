@@ -354,3 +354,22 @@ img{color:transparent}
 .auth-terms-label input{flex:0 0 16px;width:16px;height:16px;margin:2px 0 0;accent-color:#b66cff;cursor:pointer}
 .auth-terms-label a{color:#c28aff;text-decoration:underline;text-underline-offset:2px}
 .auth-terms-label input:focus-visible{outline:2px solid #c28aff;outline-offset:3px}
+
+/* OAFLIX signup email confirmation — prominent post-signup state */
+.email-verify-panel{width:100%;padding:clamp(20px,4vw,34px) 0 8px;text-align:center;animation:verifyEnter .45s ease both}
+.email-verify-panel[hidden]{display:none}
+@keyframes verifyEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.verify-icon{position:relative;width:76px;height:76px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#2c1947,#171b35);border:1px solid #bd83ff55;box-shadow:0 0 42px #9c48ff2b}
+.verify-icon>span{font-size:34px;color:#e3c8ff}.verify-icon i{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#19cfa9;color:#07130f;font-style:normal;font-size:14px;font-weight:900;border:3px solid #10111b}
+.verify-kicker{font-size:9px;font-weight:800;letter-spacing:2.6px;color:#b78aff;margin:0 0 8px}
+.email-verify-panel h2{font:800 clamp(25px,5vw,34px)/1.12 "Space Grotesk",sans-serif;letter-spacing:-1.3px;margin:0;color:#fff}
+.verify-lead{font:700 18px "Space Grotesk",sans-serif;color:#c49aff;margin:8px 0 13px}
+.verify-copy{max-width:420px;margin:0 auto;color:#c2c2d0;font-size:13px;line-height:1.8}.verify-copy strong{display:block;color:#fff;overflow-wrap:anywhere;font-size:14px;margin-top:5px}
+.verify-checklist{margin:22px 0 15px;padding:14px 16px;text-align:left;border:1px solid #ffffff18;border-radius:12px;background:linear-gradient(130deg,#ffffff08,#a34cff0b)}
+.verify-checklist p{display:flex;align-items:center;gap:12px;margin:8px 0;color:#dedbe8;font-size:11px}.verify-checklist p span{color:#bb8aff;font:700 10px "Space Grotesk"}
+.verify-help{margin:0 auto 17px;padding:12px;border-radius:9px;background:#ffffff08;color:#bcbaca;font-size:11px;line-height:1.7}.verify-help strong{color:#fff}
+.verify-resend{width:100%;justify-content:center;min-height:49px}.verify-resend:disabled{opacity:.65;cursor:wait}
+.verify-status{min-height:20px;margin:11px 0 4px;color:#8de7c9;font-size:11px}.verify-status[data-state="error"]{color:#ff8d9d}
+.verify-change-email{border:0;background:none;color:#bfa0ee;text-decoration:underline;text-underline-offset:3px;font-size:11px;padding:9px;cursor:pointer}
+.auth-card:has(.email-verify-panel:not([hidden])){max-width:520px}
+@media(max-width:540px){.email-verify-panel{padding-top:16px}.verify-icon{width:66px;height:66px;border-radius:20px}.verify-checklist{margin-top:17px}}
