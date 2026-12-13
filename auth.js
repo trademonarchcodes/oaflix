@@ -115,11 +115,19 @@ form.addEventListener("submit", async event => {
       setMode("signin");
       showMessage("Your password has been updated. You can now sign in.");
     } else {
-      const { error } = await supabase.auth.signInWithPassword({ email: address, password: secret });
+      const { data: signInData, error } = await supabase.auth.signInWithPassword({ email: address, password: secret });
       if (error) throw error;
-      showMessage("Welcome back. Opening OAFLIX…");
-      sessionStorage.setItem("oaflix-login-intro", "1");
-      setTimeout(() => location.assign("dashboard.html"), 450);
+      showMessage("Welcome back. Opening your OAFLIX workspace…");
+      const { data: roleRecord, error: roleError } = await supabase
+        .from("user_roles").select("role").eq("user_id", signInData.user.id).maybeSingle();
+      if (roleError) throw new Error("We couldn't verify your account access. Please try again.");
+      if (roleRecord?.role === "admin") {
+        sessionStorage.removeItem("oaflix-login-intro");
+        setTimeout(() => location.assign("admin.html"), 350);
+      } else {
+        sessionStorage.setItem("oaflix-login-intro", "1");
+        setTimeout(() => location.assign("dashboard.html"), 450);
+      }
     }
   } catch (error) {
     showMessage(error.message || "We couldn't complete that request. Please try again.", "error");
