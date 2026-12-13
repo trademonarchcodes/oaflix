@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/brand/oaflix-logo.png">
   <link rel="stylesheet" href="styles.css?v=20261213-email-verify">
+  <link rel="stylesheet" href="auth-animation.css?v=20261214-cinematic">
 </head>
 <body class="auth-page">
   <header class="topbar auth-topbar">
@@ -74,6 +75,13 @@
       <p class="auth-free-note"><span>✦</span> Free to explore. No subscription required.</p>
     </section>
   </main>
-  <script type="module" src="auth.js?v=20261213-email-verify"></script>
+  <div class="oaflix-cinematic-intro" id="oaflix-cinematic-intro" hidden aria-hidden="true">
+    <div class="cinema-vignette"></div><div class="cinema-orbit cinema-orbit-one"></div><div class="cinema-orbit cinema-orbit-two"></div>
+    <div class="cinema-light-sweep"></div><div class="cinema-stage">
+      <div class="cinema-logo-frame"><img src="assets/brand/oaflix-logo.png" alt="OAFLIX" width="284" height="104" fetchpriority="high" decoding="async"><span class="cinema-logo-fallback" hidden>OAFLIX</span></div>
+      <div class="cinema-energy-line"></div><p class="cinema-caption">YOUR CINEMA. YOUR WORLD.</p>
+    </div><button class="cinema-skip" id="cinema-skip" type="button">SKIP INTRO <span>↗</span></button>
+  </div>
+  <script type="module" src="auth.js?v=20261214-cinematic"></script>
 </body>
 </html>
