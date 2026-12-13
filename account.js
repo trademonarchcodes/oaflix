@@ -4,6 +4,7 @@ const nav = document.querySelector(".landing-actions");
 if (nav) {
   const renderAccount = async () => {
     const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user) { location.replace("dashboard.html"); return; }
     if (!session?.user) {
       nav.innerHTML = '<a class="signin" href="auth.html?mode=signin">Sign in</a><a class="signup" href="auth.html?mode=signup">Sign up</a>';
       return;
