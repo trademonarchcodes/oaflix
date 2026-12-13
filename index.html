@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#080910">
   <meta name="description" content="OAFLIX — AI stories. Infinite worlds. Discover free AI-generated movies, series, animations and short films.">
   <title>OAFLIX — AI Stories. Infinite Worlds.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" as="image" href="assets/brand/oaflix-hero-collage.jpg" fetchpriority="high">\n  <link rel="preload" as="image" href="assets/brand/oaflix-logo.png" fetchpriority="high">\n  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/brand/oaflix-logo.png">
-  <link rel="stylesheet" href="styles.css?v=20261213d">
+  <link rel="stylesheet" href="styles.css?v=20261213e">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo" src="assets/brand/oaflix-logo.png" alt="OAFLIX"></a>
+    <a class="brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo" src="assets/brand/oaflix-logo.png" alt="OAFLIX" width="284" height="104" fetchpriority="high" decoding="async"></a>
     <nav class="header-actions landing-actions" aria-label="Account">
       <a class="signin" href="auth.html?mode=signin">Sign in</a>
       <a class="signup" href="auth.html?mode=signup">Sign up</a>
@@ -37,12 +37,12 @@
     <section class="content-section gallery-section" id="movies" aria-label="Featured cinematic worlds">
       <div class="gallery-intro"><span class="section-kicker">STEP INTO THE STORY</span><p>Six worlds. Infinite possibilities.</p></div>
       <div class="movie-row" id="trending-row">
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Beyond the Stars" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/01_astronaut.jpg" alt="Astronaut exploring a distant world" loading="lazy"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured fantasy artwork" data-title="Kingdom of Ash" data-genre="Fantasy"><div class="poster"><img class="poster-art" src="assets/brand/02_lion.jpg" alt="Majestic lion in a cinematic portrait" loading="lazy"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured animation artwork" data-title="Little Big Worlds" data-genre="Animation"><div class="poster"><img class="poster-art" src="assets/brand/03_girl.jpg" alt="Animated heroine looking toward a magical sky" loading="lazy"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured adventure artwork" data-title="The Last Guardian" data-genre="Adventure"><div class="poster"><img class="poster-art" src="assets/brand/04_warrior.jpg" alt="Warrior in a dramatic fantasy landscape" loading="lazy"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Neon Horizon" data-genre="Thriller"><div class="poster"><img class="poster-art" src="assets/brand/05_futuristic_city.jpg" alt="Futuristic city beneath a glowing sky" loading="lazy"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="The Shadow Signal" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/06_hooded_figure.jpg" alt="Mysterious hooded figure in a neon world" loading="lazy"></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Beyond the Stars" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/01_astronaut.jpg" alt="Astronaut exploring a distant world" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured fantasy artwork" data-title="Kingdom of Ash" data-genre="Fantasy"><div class="poster"><img class="poster-art" src="assets/brand/02_lion.jpg" alt="Majestic lion in a cinematic portrait" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured animation artwork" data-title="Little Big Worlds" data-genre="Animation"><div class="poster"><img class="poster-art" src="assets/brand/03_girl.jpg" alt="Animated heroine looking toward a magical sky" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured adventure artwork" data-title="The Last Guardian" data-genre="Adventure"><div class="poster"><img class="poster-art" src="assets/brand/04_warrior.jpg" alt="Warrior in a dramatic fantasy landscape" loading="lazy" decoding="async" width="480" height="640"></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Neon Horizon" data-genre="Thriller"><div class="poster"><img class="poster-art" src="assets/brand/05_futuristic_city.jpg" alt="Futuristic city beneath a glowing sky" loading="lazy" decoding="async" width="480" height="640"></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="The Shadow Signal" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/06_hooded_figure.jpg" alt="Mysterious hooded figure in a neon world" loading="lazy" decoding="async" width="480" height="640"></div></article>
       </div>
     </section>
 
