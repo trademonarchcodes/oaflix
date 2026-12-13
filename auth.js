@@ -98,7 +98,7 @@ form.addEventListener("submit", async event => {
       if (error) throw error;
       if (data.session) {
         showMessage("Your OAFLIX account is ready. Taking you in…");
-        setTimeout(() => location.assign("index.html"), 900);
+        setTimeout(() => location.assign("dashboard.html"), 900);
       } else {
         showMessage("You're nearly there! Check your inbox and confirm your email address to activate your OAFLIX account.");
         form.reset();
@@ -113,7 +113,7 @@ form.addEventListener("submit", async event => {
       const { error } = await supabase.auth.signInWithPassword({ email: address, password: secret });
       if (error) throw error;
       showMessage("Welcome back. Opening OAFLIX…");
-      setTimeout(() => location.assign("index.html"), 700);
+      setTimeout(() => location.assign("dashboard.html"), 700);
     }
   } catch (error) {
     showMessage(error.message || "We couldn't complete that request. Please try again.", "error");
