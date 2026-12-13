@@ -1,0 +1,67 @@
+import { supabase } from "./supabase-client.js";
+import * as tus from "https://esm.sh/tus-js-client@4.3.1";
+const $=s=>document.querySelector(s), form=$("#submission-form"), feedback=$("#publisher-feedback");
+const BUCKET="oaflix-media",PROJECT="ucmjkynbsuwvaqtfzrcq";
+let user=null,editing=null,submissions=[],busy=false;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const split=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+const statusText=s=>({draft:"DRAFT",pending:"IN REVIEW",approved:"APPROVED",rejected:"CHANGES REQUESTED"}[s]||s.toUpperCase());
+function say(msg,state=""){feedback.textContent=msg;feedback.dataset.state=state;}
+function dateInputMin(){const d=new Date();d.setDate(d.getDate()+8);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+$("#film-release").min=dateInputMin();
+$("#film-title").addEventListener("input",e=>{const p=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();e.target.setSelectionRange(p,p);});
+for(const [id,name] of [["#film-poster","#poster-name"],["#film-video","#video-name"],["#film-trailer","#trailer-name"]])$(id).addEventListener("change",e=>$(name).textContent=e.target.files[0]?.name||"No file selected");
+function setBusy(v){busy=v;$("#submit-film").disabled=v;$("#save-draft").disabled=v;$("#submit-film").textContent=v?"Working…":"Submit for review ↗";}
+function resetForm(){form.reset();editing=null;$("#form-heading").textContent="Create a film submission";$("#film-release").min=dateInputMin();$("#poster-name").textContent="Choose cover artwork";$("#video-name").textContent="Choose movie file";$("#trailer-name").textContent="Choose trailer";}
+async function uploadVideo(file,path,label){
+ const {data:{session}}=await supabase.auth.getSession();if(!session?.access_token)throw new Error("Your session expired. Sign in again.");
+ $("#upload-progress").hidden=false;$("#progress-label").textContent=label+" · "+file.name;$("#progress-value").textContent="0%";$("#progress-bar").style.width="0%";
+ return new Promise((resolve,reject)=>{
+  const upload=new tus.Upload(file,{endpoint:"https://"+PROJECT+".storage.supabase.co/storage/v1/upload/resumable",retryDelays:[0,3000,5000,10000,20000],headers:{authorization:"Bearer "+session.access_token,apikey:"sb_publishable_M-YFR6WlHVbmPQiq6GY3Yg_-6ec8GOP","x-upsert":"false"},uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,metadata:{bucketName:BUCKET,objectName:path,contentType:file.type||"application/octet-stream",cacheControl:"3600"},chunkSize:6*1024*1024,onError:reject,onProgress:(sent,total)=>{const pct=Math.min(100,Math.round(sent/total*100));$("#progress-value").textContent=pct+"%";$("#progress-bar").style.width=pct+"%";},onSuccess:()=>resolve(path)});
+  upload.findPreviousUploads().then(prev=>{if(prev.length)upload.resumeFromPreviousUpload(prev[0]);upload.start();}).catch(reject);
+ });
+}
+async function uploadImage(file,path){const {error}=await supabase.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});if(error)throw error;return path;}
+async function submit(draft=false){
+ if(busy)return;
+ const title=$("#film-title").value.trim(),producer=$("#film-producer").value.trim();
+ if(!title||!producer){say("Film title and producer are required.","error");return;}
+ const poster=$("#film-poster").files[0],video=$("#film-video").files[0],trailer=$("#film-trailer").files[0];
+ if(!draft&&(!poster&&!editing?.poster_path||!video&&!editing?.video_path)){say("A cover artwork and full movie file are required before review.","error");return;}
+ const release=$("#film-release").value?new Date($("#film-release").value+"T23:59:00").toISOString():null;
+ if(release&&new Date(release).getTime()<Date.now()+7*86400000){say("Choose a release date more than seven days from today, or leave it blank for admin scheduling.","error");return;}
+ setBusy(true);say(draft?"Saving your draft…":"Preparing your secure submission…");
+ try{
+  const payload={publisher_id:user.id,title:title.toUpperCase(),producer,synopsis:$("#film-synopsis").value.trim(),description:$("#film-synopsis").value.trim(),director:$("#film-director").value.trim()||null,genres:split($("#film-genres").value),cast_names:split($("#film-cast").value),runtime_minutes:$("#film-runtime").value?Number($("#film-runtime").value):null,content_rating:$("#film-rating").value||null,content_warnings:split($("#film-warnings").value),requested_release_at:release,status:draft?"draft":"pending"};
+  let id=editing?.id;
+  if(id){const {error}=await supabase.from("movie_submissions").update(payload).eq("id",id);if(error)throw error;}
+  else{const {data,error}=await supabase.from("movie_submissions").insert(payload).select("id").single();if(error)throw error;id=data.id;}
+  const root=user.id+"/"+id+"/",stamp=Date.now();
+  let posterPath=editing?.poster_path||null,videoPath=editing?.video_path||null,trailerPath=editing?.trailer_path||null;
+  if(poster){posterPath=await uploadImage(poster,root+"cover-"+stamp+"-"+poster.name.replace(/[^a-zA-Z0-9._-]/g,"_"));}
+  if(video){videoPath=await uploadVideo(video,root+"film-"+stamp+"-"+video.name.replace(/[^a-zA-Z0-9._-]/g,"_"),"Uploading full film");}
+  if(trailer){trailerPath=await uploadVideo(trailer,root+"trailer-"+stamp+"-"+trailer.name.replace(/[^a-zA-Z0-9._-]/g,"_"),"Uploading trailer");}
+  const update={poster_path:posterPath,video_path:videoPath,trailer_path:trailerPath,status:draft?"draft":"pending",requested_release_at:release};
+  const {error:updateError}=await supabase.from("movie_submissions").update(update).eq("id",id);if(updateError)throw updateError;
+  $("#upload-progress").hidden=true;say(draft?"Draft saved. You can return and finish it later.":"Your film has been submitted securely for administrator review.","success");resetForm();await loadSubmissions();
+ }catch(e){console.error(e);say(e.message||"Upload failed. Your submission is still saved as a draft where possible.","error");}
+ finally{setBusy(false);if($("#progress-value").textContent==="100%")$("#upload-progress").hidden=true;}
+}
+$("#submit-film").addEventListener("click",e=>{e.preventDefault();if(form.reportValidity())submit(false);});
+$("#save-draft").addEventListener("click",()=>submit(true));
+form.addEventListener("submit",e=>e.preventDefault());
+async function editSubmission(id){const s=submissions.find(x=>x.id===id);if(!s||!["draft","rejected"].includes(s.status))return;editing=s;$("#form-heading").textContent=s.status==="rejected"?"Update requested changes":"Continue your draft";$("#film-title").value=s.title||"";$("#film-producer").value=s.producer||"";$("#film-director").value=s.director||"";$("#film-synopsis").value=s.synopsis||s.description||"";$("#film-genres").value=(s.genres||[]).join(", ");$("#film-cast").value=(s.cast_names||[]).join(", ");$("#film-runtime").value=s.runtime_minutes||"";$("#film-rating").value=s.content_rating||"";$("#film-warnings").value=(s.content_warnings||[]).join(", ");$("#film-release").value=s.requested_release_at?new Date(s.requested_release_at).toISOString().slice(0,10):"";$("#film-poster").required=!s.poster_path;$("#film-video").required=!s.video_path;say(s.rejection_reason||s.admin_notes||"Update your details and submit again.");$("#new-submission").scrollIntoView({behavior:"smooth"});}
+async function loadSubmissions(){
+ const {data,error}=await supabase.from("movie_submissions").select("*").eq("publisher_id",user.id).order("created_at",{ascending:false});
+ if(error){$("#submission-list").innerHTML='<div class="empty-state">Unable to load submissions. Please refresh.</div>';console.error(error);return;}
+ submissions=data||[];const count=s=>submissions.filter(x=>x.status===s).length;
+ $("#pub-total").textContent=submissions.length.toString().padStart(2,"0");$("#pub-pending").textContent=count("pending").toString().padStart(2,"0");$("#pub-approved").textContent=count("approved").toString().padStart(2,"0");$("#pub-rejected").textContent=count("rejected").toString().padStart(2,"0");
+ const node=$("#submission-list");if(!submissions.length){node.innerHTML='<div class="empty-state">No submissions yet. Your first film starts here.</div>';return;}
+ node.innerHTML=submissions.map(s=>'<article class="submission-item"><div class="submission-info"><div class="submission-thumb">✦</div><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.producer)+' · '+new Date(s.created_at).toLocaleDateString()+(s.approved_release_at?' · Release '+new Date(s.approved_release_at).toLocaleDateString():"")+'</p><span class="submission-status '+esc(s.status)+'">'+statusText(s.status)+'</span>'+(s.rejection_reason?'<p class="rejection-note">Admin note: '+esc(s.rejection_reason)+'</p>':'')+'</div></div><div class="submission-actions">'+(["draft","rejected"].includes(s.status)?'<button type="button" data-edit="'+s.id+'">Edit & resubmit</button>':'')+'</div></article>').join("");
+ node.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editSubmission(b.dataset.edit)));
+}
+async function boot(){const {data:{session}}=await supabase.auth.getSession();if(!session?.user){location.replace("auth.html?mode=signin");return;}user=session.user;const {data:role,error}=await supabase.from("user_roles").select("role").eq("user_id",user.id).maybeSingle();if(error||role?.role!=="publisher"){location.replace(role?.role==="admin"?"admin.html":"dashboard.html");return;}$("#publisher-email").textContent=user.email||"Publisher";await loadSubmissions();}
+$("#publisher-signout").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error)say(error.message,"error");});
+$("#nav-toggle").addEventListener("click",()=>document.body.classList.toggle("sidebar-open"));$("#sidebar-scrim").addEventListener("click",()=>document.body.classList.remove("sidebar-open"));document.querySelectorAll(".workspace-nav a").forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("sidebar-open");document.querySelectorAll(".workspace-nav a").forEach(x=>x.classList.toggle("active",x===a));}));
+supabase.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||!session?.user)location.replace("auth.html?mode=signin");});
+boot();
