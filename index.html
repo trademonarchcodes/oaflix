@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080910">
+  <meta name="description" content="OAFLIX — AI stories. Infinite worlds. Discover free AI-generated movies, series, animations and short films.">
+  <title>OAFLIX — AI Stories. Infinite Worlds.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="OAFLIX home"><span class="brand-mark">▶</span><span>OA<span class="brand-accent">FLIX</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#animations">Animations</a><a href="#shorts">Short films</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="search-toggle" aria-label="Open search">⌕</button>
+      <a class="signin" href="#account">Sign in</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-label="Featured title">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> THE NEXT ERA OF STORYTELLING</p>
+        <p class="hero-kicker">OAFLIX ORIGINALS · FEATURED PREMIERE</p>
+        <h1>IMAGINATION<br><span>HAS NO LIMITS.</span></h1>
+        <p class="hero-copy">Discover extraordinary worlds, unforgettable characters and bold new stories from the frontier of AI cinema.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#movies">▶ &nbsp; Explore movies</a>
+          <a class="button button-ghost" href="#about">Discover OAFLIX</a>
+        </div>
+        <p class="free-note">A world of stories. Free to explore.</p>
+      </div>
+      <div class="hero-index"><span>01</span><i></i><span>04</span></div>
+    </section>
+
+    <section class="search-panel" id="search-panel" hidden>
+      <label for="movie-search">Find your next story</label>
+      <input id="movie-search" type="search" placeholder="Search movies, genres and stories…">
+    </section>
+
+    <section class="content-section" id="movies">
+      <div class="section-heading"><div><p class="section-kicker">CURATED FOR YOU</p><h2>Trending <span>now</span></h2></div><a href="#catalogue" class="text-link">Explore catalogue <span>→</span></a></div>
+      <div class="movie-row" id="trending-row">
+        <article class="movie-card" data-title="Beyond the Stars" data-genre="Science Fiction"><div class="poster poster-space"><span class="poster-tag">SCI-FI</span><div class="poster-title">BEYOND<br>THE STARS</div></div><div class="movie-meta"><h3>Beyond the Stars</h3><p>Science Fiction <span>·</span> Movie</p></div></article>
+        <article class="movie-card" data-title="Kingdom of Ash" data-genre="Fantasy"><div class="poster poster-kingdom"><span class="poster-tag">FANTASY</span><div class="poster-title">KINGDOM<br>OF ASH</div></div><div class="movie-meta"><h3>Kingdom of Ash</h3><p>Fantasy <span>·</span> Movie</p></div></article>
+        <article class="movie-card" data-title="Neon Horizon" data-genre="Thriller"><div class="poster poster-neon"><span class="poster-tag">THRILLER</span><div class="poster-title">NEON<br>HORIZON</div></div><div class="movie-meta"><h3>Neon Horizon</h3><p>Thriller <span>·</span> Short film</p></div></article>
+        <article class="movie-card" data-title="The Last Guardian" data-genre="Adventure"><div class="poster poster-guardian"><span class="poster-tag">ADVENTURE</span><div class="poster-title">THE LAST<br>GUARDIAN</div></div><div class="movie-meta"><h3>The Last Guardian</h3><p>Adventure <span>·</span> Movie</p></div></article>
+        <article class="movie-card" data-title="Little Big Worlds" data-genre="Animation"><div class="poster poster-animation"><span class="poster-tag">ANIMATION</span><div class="poster-title">LITTLE BIG<br>WORLDS</div></div><div class="movie-meta"><h3>Little Big Worlds</h3><p>Animation <span>·</span> Series</p></div></article>
+      </div>
+    </section>
+
+    <section class="spotlight" id="series">
+      <div><p class="section-kicker">MORE TO DISCOVER</p><h2>Stories worth<br><span>staying for.</span></h2><p>From epic adventures to imaginative animation, explore a growing collection of independent AI-powered storytelling.</p><a class="button button-primary" href="#catalogue">Browse all titles</a></div>
+      <div class="spotlight-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="spotlight-core">OA<span>✦</span></div><p>INFINITE WORLDS</p></div>
+    </section>
+
+    <section class="content-section" id="catalogue">
+      <div class="section-heading"><div><p class="section-kicker">FIND YOUR GENRE</p><h2>Explore <span>universes</span></h2></div></div>
+      <div class="genre-list">
+        <button class="genre-chip selected" data-genre="All">All titles</button><button class="genre-chip" data-genre="Action">Action</button><button class="genre-chip" data-genre="Adventure">Adventure</button><button class="genre-chip" data-genre="Horror">Horror</button><button class="genre-chip" data-genre="Science Fiction">Sci-fi</button><button class="genre-chip" data-genre="Fantasy">Fantasy</button><button class="genre-chip" data-genre="Romance">Romance</button><button class="genre-chip" data-genre="Comedy">Comedy</button><button class="genre-chip" data-genre="Animation">Animation</button><button class="genre-chip" data-genre="Thriller">Thriller</button><button class="genre-chip" data-genre="Drama">Drama</button><button class="genre-chip" data-genre="Documentary">Documentary</button>
+      </div>
+      <div class="empty-catalogue" id="catalogue-note"><span>✦</span><h3>Your next favourite story is coming.</h3><p>We're preparing the first OAFLIX collection. Check back soon for premieres.</p></div>
+    </section>
+  </main>
+
+  <footer id="about"><a class="brand footer-brand" href="#"><span class="brand-mark">▶</span><span>OA<span class="brand-accent">FLIX</span></span></a><p>AI STORIES. INFINITE WORLDS.</p><small>© <span id="year"></span> OAFLIX. A new world of cinema.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
