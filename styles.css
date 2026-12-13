@@ -208,3 +208,63 @@ footer .footer-links{flex-wrap:wrap}
 .legal-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:12px;color:#c8a3ff}
 .legal-nav a:hover{color:var(--cyan)}
 @media(max-width:600px){.legal-wrap{padding:48px 0 70px}.legal-content{border-radius:13px}}
+
+
+/* OAFLIX editorial refinement — premium type, compact artwork grid, tactile controls */
+:root{--display:"Syne","Space Grotesk",sans-serif;--font:"DM Sans",sans-serif}
+h1,h2,h3,.gallery-intro p,.genre-feature h3{font-family:"Syne","Space Grotesk",sans-serif}
+.hero h1{font-weight:800;letter-spacing:-.055em}
+.button,.signin,.signup,.editorial-cta{font-family:"DM Sans",sans-serif;font-weight:800;letter-spacing:.015em}
+.button{border-radius:999px;padding-inline:25px;box-shadow:0 10px 28px #752ce344,inset 0 1px #ffffff35}
+.button-primary{background:linear-gradient(105deg,#9b3dff 0%,#6844f4 54%,#09cfe8 100%);border:1px solid #ffffff28}
+.button-primary:focus-visible,.signin:focus-visible,.signup:focus-visible,.editorial-cta:focus-visible{outline:2px solid #24dff5;outline-offset:4px}
+.movie-row{gap:clamp(9px,1.35vw,17px)}
+.poster{position:relative;height:clamp(165px,22vw,310px);border-radius:13px;overflow:hidden;isolation:isolate;box-shadow:0 12px 28px #0008,0 0 0 1px #ffffff0d}
+.poster:before{content:"";position:absolute;inset:0;z-index:1;border:1px solid #ffffff20;border-radius:inherit;pointer-events:none}
+.poster:after{z-index:1;background:linear-gradient(180deg,#03040a00 55%,#03040a33)}
+.movie-card:hover .poster,.movie-card:focus-visible .poster{transform:translateY(-7px) scale(1.025);box-shadow:0 22px 40px #000a,0 0 26px #853bff35}
+.editorial-feature{width:min(1280px,88%);margin:0 auto 30px;padding:clamp(28px,5.5vw,72px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,76px);align-items:center;position:relative;overflow:hidden;border:1px solid #a45cff32;border-radius:22px;background:radial-gradient(ellipse at 90% 15%,#6330a733,transparent 38%),linear-gradient(120deg,#111321 0%,#151126 58%,#0b1722 100%);box-shadow:inset 0 1px #ffffff12,0 24px 70px #0006}
+.editorial-feature:before{content:"";position:absolute;width:390px;height:390px;right:-190px;bottom:-270px;border:1px solid #17d8ed30;border-radius:50%;box-shadow:0 0 0 24px #9a46ff08,0 0 0 52px #16d9ed06;pointer-events:none}
+.editorial-copy,.editorial-index{position:relative;z-index:1}
+.editorial-kicker{display:flex;align-items:center;gap:10px;color:#c9a3ff;font-size:9px;font-weight:800;letter-spacing:2.7px;margin:0 0 20px}
+.editorial-kicker span{width:7px;height:7px;border-radius:50%;background:#22d9ef;box-shadow:0 0 14px #22d9ef}
+.editorial-copy h2{font:800 clamp(39px,5.4vw,68px)/.99 "Syne",sans-serif;letter-spacing:-.065em;margin:0 0 20px}
+.editorial-copy h2 em{font-style:normal;background:linear-gradient(90deg,#c18aff,#7c91ff 60%,#22d9ef);background-clip:text;-webkit-background-clip:text;color:transparent}
+.editorial-lead{font:700 clamp(15px,1.6vw,19px) "Space Grotesk",sans-serif;color:#f5f1ff;margin:0 0 10px}
+.editorial-body{max-width:510px;color:#b9bbcb;font-size:13px;line-height:1.95;margin:0}
+.editorial-cta{display:inline-flex;align-items:center;gap:25px;margin-top:27px;padding:13px 20px;border:1px solid #b77bff72;border-radius:999px;background:linear-gradient(110deg,#8739dc35,#12cde91a);color:#f5edff;font-size:11px;box-shadow:inset 0 1px #ffffff17,0 8px 25px #0003;transition:transform .25s,border-color .25s,box-shadow .25s}
+.editorial-cta span{font-size:17px;color:#28d9ef;transition:transform .25s}
+.editorial-cta:hover{transform:translateY(-3px);border-color:#2bdcf0;box-shadow:0 12px 28px #6c35bd38}
+.editorial-cta:hover span{transform:translate(3px,-3px)}
+.editorial-index{padding:22px 24px;border:1px solid #ffffff17;border-radius:15px;background:linear-gradient(145deg,#ffffff0b,#ffffff03);backdrop-filter:blur(10px);box-shadow:0 18px 42px #0003}
+.editorial-index-head{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #ffffff20;color:#a8a4ba;font-size:8px;font-weight:800;letter-spacing:2px}
+.editorial-index-head span:last-child{color:#27d8ec}
+.editorial-line{display:grid;grid-template-columns:32px 1fr 22px;gap:13px;align-items:center;padding:19px 0;border-bottom:1px solid #ffffff12}
+.editorial-line>b{font:700 11px "Barlow Condensed",sans-serif;color:#2dd9ee;letter-spacing:1px}
+.editorial-line strong{display:block;font:700 15px "Space Grotesk",sans-serif;color:#f4f1fc}
+.editorial-line small{display:block;margin-top:4px;color:#9295a8;font-size:10px}
+.editorial-line>span{font-size:18px;color:#c18aff;text-align:right}
+.editorial-signature{padding-top:17px;color:#aaa3bd;font-size:8px;font-weight:700;letter-spacing:2px}
+.editorial-signature i{color:#28d9ef;font-style:normal;margin:0 5px}
+@media(max-width:900px){.poster{height:clamp(155px,24vw,245px)}.editorial-feature{grid-template-columns:1fr 1fr;gap:25px}}
+@media(max-width:600px){
+ .gallery-section{padding-top:28px;padding-bottom:42px}
+ .gallery-intro{margin-bottom:14px}
+ .gallery-intro p{font-size:12px}
+ .movie-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .poster{height:auto;aspect-ratio:3/4;border-radius:10px;box-shadow:0 8px 18px #0008}
+ .movie-card:hover .poster,.movie-card:focus-visible .poster{transform:translateY(-4px) scale(1.018)}
+ .editorial-feature{width:89%;margin-bottom:24px;padding:25px 19px;grid-template-columns:1fr;gap:23px;border-radius:17px}
+ .editorial-kicker{font-size:8px;letter-spacing:2px;margin-bottom:14px}
+ .editorial-copy h2{font-size:clamp(39px,11vw,50px);margin-bottom:15px}
+ .editorial-lead{font-size:15px}
+ .editorial-body{font-size:11px;line-height:1.8}
+ .editorial-cta{margin-top:20px;padding:12px 17px;font-size:10px}
+ .editorial-index{padding:16px 15px;border-radius:12px}
+ .editorial-line{padding:14px 0;grid-template-columns:25px 1fr 18px;gap:10px}
+ .editorial-line strong{font-size:13px}
+ .editorial-line small{font-size:9px}
+ .editorial-signature{font-size:7px;letter-spacing:1.5px}
+ .button{border-radius:999px}
+}
+@media(prefers-reduced-motion:reduce){.poster,.poster-art,.editorial-cta,.button{transition:none!important}}
