@@ -43,14 +43,15 @@ function buildSidebar(){
     aside.className="member-sidebar";
     aside.id="member-sidebar";
     aside.innerHTML=`<a class="member-brand" href="dashboard.html"><img src="assets/brand/oaflix-logo.png" alt="OAFLIX"><span>YOUR CINEMA, YOUR WORLD</span></a>
-      <p class="member-nav-caption">DISCOVER</p><nav class="member-nav"><a href="#home">⌂ <span>Home</span></a><a href="#discover">⌕ <span>Discover & search</span></a><a href="#top10">✦ <span>Top 10</span></a><a href="#new-releases">▣ <span>New releases</span></a><a href="#coming-soon">◷ <span>Coming soon</span></a><a href="#my-reminders">♡ <span>My reminders</span></a></nav>
+      <p class="member-nav-caption">YOUR OAFLIX</p><nav class="member-nav"><a href="dashboard.html" data-member-link="home">⌂ <span>Home</span></a><a href="member-discover.html" data-member-link="discover">⌕ <span>Discover & search</span></a><a href="member-top10.html" data-member-link="top10">✦ <span>Top 10</span></a><a href="member-new-releases.html" data-member-link="new-releases">▣ <span>New releases</span></a><a href="member-coming-soon.html" data-member-link="coming-soon">◷ <span>Coming soon</span></a><a href="member-reminders.html" data-member-link="my-reminders">♡ <span>My reminders</span></a></nav>
       <div class="profile-dock"><button class="profile-open" type="button"><img class="profile-mini-avatar" alt=""><span><strong class="profile-mini-name">Your profile</strong><small>Account settings</small></span><b>›</b></button><button class="profile-signout" type="button">↗ <span>Sign out</span></button></div>`;
     document.body.prepend(aside);
     const scrim=document.createElement("button");scrim.type="button";scrim.className="member-scrim";scrim.setAttribute("aria-label","Close navigation");document.body.append(scrim);
     const menu=document.createElement("button");menu.type="button";menu.className="member-menu-toggle";menu.textContent="☰";menu.setAttribute("aria-label","Open navigation");$(".dash-nav")?.prepend(menu);
     menu.addEventListener("click",()=>document.body.classList.add("member-nav-open"));
     scrim.addEventListener("click",()=>document.body.classList.remove("member-nav-open"));
-    document.querySelectorAll(".member-nav a").forEach(a=>a.addEventListener("click",()=>document.body.classList.remove("member-nav-open")));
+    const currentMemberPage=document.body.dataset.memberPage||"home";
+    document.querySelectorAll(".member-nav a").forEach(a=>{a.classList.toggle("active",a.dataset.memberLink===currentMemberPage);a.addEventListener("click",()=>document.body.classList.remove("member-nav-open"));});
     const memberSignout=$(".dash-account #signout");if(memberSignout)memberSignout.hidden=true;
     $(".dash-account #user-email")?.remove();
     $(".dash-account .account-avatar")?.remove();
