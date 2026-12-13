@@ -76,7 +76,7 @@ function renderIdentity(){
     img.classList.toggle("has-avatar",!!avatarUrl);
     img.src=avatarUrl || ("data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#30203f"/><text x="40" y="52" font-size="34" text-anchor="middle" fill="#e7d5ff" font-family="Arial" font-weight="700">${esc(avatarFallback(name))}</text></svg>`));
   });
-  const topName=$("#user-email");if(topName)topName.textContent=name;
+  const topName=$("#user-email")||$("#publisher-email")||$("#admin-email");if(topName)topName.textContent=name;
   const topAvatar=$(".dash-account .account-avatar");if(topAvatar){topAvatar.textContent=avatarFallback(name);if(avatarUrl){topAvatar.textContent="";topAvatar.style.backgroundImage="url('"+avatarUrl+"')";}}
 }
 
