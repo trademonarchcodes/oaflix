@@ -1,6 +1,5 @@
 import { supabase } from "./supabase-client.js";
 const $=s=>document.querySelector(s);
-const loginTransition=$("#login-transition");if(loginTransition&&document.documentElement.classList.contains("oaflix-entering")){try{sessionStorage.removeItem("oaflix-login-intro");}catch(e){}loginTransition.classList.add("is-active");window.setTimeout(()=>{loginTransition.classList.remove("is-active");document.documentElement.classList.remove("oaflix-entering");},3750);}
 const emailNode=$("#user-email"),signout=$("#signout");
 const search=$("#catalog-search"),searchResults=$("#search-results");
 const searchStatus=$("#search-status"),searchEmpty=$("#search-empty");
