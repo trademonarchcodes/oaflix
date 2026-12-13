@@ -7,8 +7,6 @@ const heading = document.querySelector("#auth-heading");
 const subheading = document.querySelector("#auth-subheading");
 const submit = document.querySelector("#auth-submit");
 const extra = document.querySelector("#auth-extra");
-const termsConsent = document.querySelector("#auth-terms");
-const termsCheckbox = document.querySelector("#accept-terms");
 const password = document.querySelector("#auth-password");
 const email = document.querySelector("#auth-email");
 const emailLabel = document.querySelector("#auth-email-label");
@@ -42,8 +40,6 @@ function setMode(nextMode) {
   password.autocomplete = signingUp || resetting ? "new-password" : "current-password";
   password.placeholder = resetting ? "Enter your new password (8+ characters)" : signingUp ? "Create a password (8+ characters)" : "Enter your password";
   extra.hidden = signingUp || resetting;
-  termsConsent.hidden = !signingUp;
-  termsCheckbox.required = signingUp;
   email.disabled = resetting;
   email.required = !resetting;
   if (emailLabel) emailLabel.hidden = resetting;
