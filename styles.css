@@ -55,3 +55,32 @@
 @media(max-width:1100px){.hero{grid-template-columns:minmax(260px,.8fr) minmax(360px,1.2fr);gap:2%}.hero-gallery-card{height:185px}.movie-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:48px 5% 70px}.hero-content{max-width:none}.hero-kicker{margin-top:24px}.hero h1{font-size:clamp(42px,8vw,58px)}.hero-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hero-gallery-card{height:155px}.hero-gallery-card:nth-child(1),.hero-gallery-card:nth-child(6){transform:none}.hero-gallery-card strong{font-size:9px;left:7px;bottom:8px}.hero-gallery-card span{left:7px;top:7px;font-size:7px;padding:4px 5px}.hero-index{bottom:20px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.poster{height:245px}}
 @media(max-width:380px){.hero-gallery-card{height:125px}.hero-gallery-card strong{font-size:8px}.poster{height:210px}}
+
+/* OAFLIX cinematic collage landing hero inspired by the supplied Netflix reference */
+.hero{height:min(720px,calc(100svh - 78px));min-height:570px;position:relative;display:grid;place-items:center;overflow:hidden;padding:50px 5%;background:#05060b}
+.hero:before,.hero:after,.hero-backdrop{display:none!important}
+.hero-wall{position:absolute;inset:-22% -10%;overflow:hidden;transform:rotate(-7deg) scale(1.08);opacity:.82}
+.hero-wall-track{height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:9px}
+.hero-wall-track img{width:100%;height:100%;object-fit:cover;min-height:0;filter:saturate(.9)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,10,.72),rgba(4,5,10,.62) 40%,rgba(4,5,10,.86)),linear-gradient(90deg,rgba(4,5,10,.55),transparent 50%,rgba(4,5,10,.55));z-index:1}
+.hero-content{z-index:2;position:relative;max-width:780px;text-align:center;margin:auto;padding:35px 20px;text-shadow:0 2px 18px #000}
+.hero-content .eyebrow{justify-content:center;margin-bottom:26px}
+.hero-content h1{font:700 clamp(38px,5.5vw,70px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-2.5px;margin:0 auto 20px;text-transform:none;max-width:800px}
+.hero-content h1 span{background:linear-gradient(90deg,#bd83ff,#25d8ed);color:transparent;background-clip:text}
+.hero-content .hero-copy{max-width:650px;margin:0 auto 25px;font-size:16px;line-height:1.65;color:#f0eef6}
+.hero-content .button{font-size:14px;padding:15px 28px}
+.hero-content .free-note{font-size:12px;color:#e0dce8;margin-top:18px}
+.hero-index{display:none}
+.content-section{padding-top:52px}
+.section-heading h2{font-size:29px}
+.movie-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}
+.movie-card{min-width:0;outline:none}
+.poster{height:275px;padding:0;border-radius:8px;overflow:hidden;background:#171321;isolation:isolate;position:relative}
+.poster-art{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}
+.movie-card:hover .poster-art{transform:scale(1.07)}
+.poster:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.16));pointer-events:none}
+.movie-card:focus-visible .poster{outline:2px solid var(--cyan);outline-offset:4px}
+.movie-meta,.poster-tag,.poster-title{display:none!important}
+@media(max-width:1000px){.hero{height:620px;min-height:530px}.movie-row{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:260px}}
+@media(max-width:640px){.hero{height:560px;min-height:500px;padding:38px 5%}.hero-wall{inset:-12% -35%;transform:rotate(-8deg) scale(1.15)}.hero-wall-track{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:6px}.hero-content{padding:20px 8px}.hero-content .eyebrow{font-size:9px;letter-spacing:1.7px;margin-bottom:22px}.hero-content h1{font-size:clamp(35px,9vw,49px);letter-spacing:-1.6px}.hero-content .hero-copy{font-size:13px;max-width:420px}.hero-content .button{padding:14px 23px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.poster{height:245px}.content-section{padding:38px 5%}.section-heading{flex-direction:row;align-items:end}.section-heading h2{font-size:25px}}
+@media(max-width:380px){.hero{height:510px;min-height:480px}.poster{height:215px}.hero-content h1{font-size:34px}}
