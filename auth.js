@@ -101,8 +101,9 @@ form.addEventListener("submit", async event => {
       });
       if (error) throw error;
       if (data.session) {
-        showMessage("Your OAFLIX account is ready. Taking you in…");
-        setTimeout(() => location.assign("dashboard.html"), 900);
+        showMessage("Your OAFLIX account is ready. Welcome to OAFLIX…");
+        sessionStorage.setItem("oaflix-login-intro", "1");
+        setTimeout(() => location.assign("dashboard.html"), 450);
       } else {
         showMessage("You're nearly there! Check your inbox and confirm your email address to activate your OAFLIX account.");
         form.reset();
@@ -117,7 +118,8 @@ form.addEventListener("submit", async event => {
       const { error } = await supabase.auth.signInWithPassword({ email: address, password: secret });
       if (error) throw error;
       showMessage("Welcome back. Opening OAFLIX…");
-      setTimeout(() => location.assign("dashboard.html"), 700);
+      sessionStorage.setItem("oaflix-login-intro", "1");
+      setTimeout(() => location.assign("dashboard.html"), 450);
     }
   } catch (error) {
     showMessage(error.message || "We couldn't complete that request. Please try again.", "error");
@@ -135,15 +137,3 @@ supabase.auth.onAuthStateChange((event) => {
 
 setMode(mode);
 
-
-/* Login-page-only OAFLIX cinematic intro */
-const authIntro = document.querySelector("#auth-intro");
-const skipIntro = document.querySelector("#auth-intro-skip");
-if (authIntro) {
-  const finishIntro = () => {
-    authIntro.classList.add("is-done");
-    authIntro.setAttribute("aria-hidden", "true");
-  };
-  skipIntro?.addEventListener("click", finishIntro);
-  window.setTimeout(finishIntro, 3100);
-}
