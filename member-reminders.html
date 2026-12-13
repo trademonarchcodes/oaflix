@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080910">
+<meta name="description" content="Discover new releases, top ten favourites and upcoming films on OAFLIX.">
+<title>OAFLIX — My Reminders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/brand/oaflix-logo.png"><link rel="stylesheet" href="dashboard.css?v=20261213-member-pages"><link rel="stylesheet" href="profile.css?v=20261213-member-pages">
+<link rel="prefetch" href="member-discover.html"><link rel="prefetch" href="member-top10.html"><link rel="prefetch" href="member-new-releases.html"><link rel="prefetch" href="member-coming-soon.html"><link rel="prefetch" href="member-reminders.html"><link rel="prefetch" href="member-discover.html"><link rel="prefetch" href="member-top10.html"><link rel="prefetch" href="member-new-releases.html"><link rel="prefetch" href="member-coming-soon.html"><link rel="prefetch" href="member-reminders.html"></head>
+<body data-member-page="my-reminders">
+<div class="login-transition" id="login-transition" aria-hidden="true"><div class="login-transition-inner" aria-label="OAFLIX"><span class="intro-letter">O</span><span class="intro-letter">A</span><span class="intro-letter">F</span><span class="intro-letter">L</span><span class="intro-letter">I</span><span class="intro-letter">X</span></div></div>
+<script>try{if(sessionStorage.getItem("oaflix-login-intro")==="1")document.documentElement.classList.add("oaflix-entering");}catch(e){}</script>
+<header class="dash-nav">
+<a class="dash-brand" href="dashboard.html" aria-label="OAFLIX home"><img src="assets/brand/oaflix-logo.png" alt="OAFLIX"></a>
+<nav aria-label="Main navigation"><a class="nav-active" href="#home">Home</a><a href="#top10">Top 10</a><a href="#new-releases">New releases</a><a href="#coming-soon">Coming soon</a></nav>
+<div class="dash-account"><button class="icon-button" id="focus-search" type="button" aria-label="Search">⌕</button><span class="account-avatar" aria-hidden="true">O</span><span id="user-email">My OAFLIX</span><button id="signout" type="button">Sign out</button></div>
+</header>
+<main id="home">
+<section class="dash-hero" id="featured-film" aria-label="Featured film" hidden>
+<div class="hero-image" id="hero-image"></div><div class="hero-gradient"></div>
+<div class="hero-content">
+<p class="eyebrow"><i></i> FEATURED FILM</p><p class="hero-kicker" id="hero-kicker"></p>
+<h1 id="hero-title"></h1>
+<div class="hero-meta" id="hero-meta"></div>
+<p class="hero-description" id="hero-description"></p>
+<div class="hero-actions"><a class="hero-button primary" id="hero-action" href="#new-releases"><span>View film</span><b>↗</b></a><button class="hero-button secondary" id="hero-remind" type="button" hidden>◷ Remind me</button></div>
+<p class="free-note">✦ FREE TO EXPLORE · NO SUBSCRIPTION REQUIRED</p>
+</div>
+<div class="hero-controls"><button id="hero-prev" aria-label="Previous featured film" type="button">←</button><span id="hero-counter">01 / 01</span><button id="hero-next" aria-label="Next featured film" type="button">→</button></div>
+</section>
+
+<section class="catalog-section discovery-search" id="discover">
+<div class="section-heading"><div><p class="section-kicker">FIND YOUR NEXT FAVOURITE</p><h2>Search the <em>whole catalogue.</em></h2><p class="section-subtitle">Titles, genres, producers, directors, cast and more.</p></div></div>
+<label class="search-box global-search"><span>⌕</span><input id="catalog-search" type="search" placeholder="Try a movie title, genre, producer, director or actor…" autocomplete="off"></label>
+<div class="search-filters" id="search-genre-filters"><button class="selected" data-genre="all" type="button">All genres</button><button data-genre="science fiction" type="button">Sci-Fi</button><button data-genre="fantasy" type="button">Fantasy</button><button data-genre="animation" type="button">Animation</button><button data-genre="adventure" type="button">Adventure</button><button data-genre="thriller" type="button">Thriller</button><button data-genre="drama" type="button">Drama</button><button data-genre="comedy" type="button">Comedy</button></div>
+<p class="catalog-status" id="search-status" aria-live="polite">Search across all published OAFLIX titles.</p>
+<div class="catalog-grid search-results-grid" id="search-results"></div><div class="empty-state" id="search-empty" hidden>No matching titles yet. Try a different search.</div>
+</section>
+
+<section class="catalog-section" id="top10">
+<div class="section-heading"><div><p class="section-kicker">WHAT THE WORLD IS WATCHING</p><h2>The OAFLIX <em>Top 10.</em></h2></div></div>
+<div class="ranking-tabs" role="group" aria-label="Top ten rankings"><button class="active" data-ranking="watched" type="button">Most watched</button><button data-ranking="anticipated" type="button">Most anticipated</button><button data-ranking="liked" type="button">Most liked</button></div>
+<div class="ranked-row" id="top10-list"></div><div class="empty-state" id="top10-empty">The rankings will appear as films are published and viewers start watching, liking and setting reminders.</div>
+</section>
+
+<section class="catalog-section" id="new-releases">
+<div class="section-heading"><div><p class="section-kicker">JUST ARRIVED · LAST 7 DAYS</p><h2>Fresh on <em>OAFLIX.</em></h2></div><span class="section-aside">New releases</span></div>
+<div class="catalog-grid" id="new-release-list"></div><div class="empty-state" id="new-release-empty">New releases will appear here within seven days of their release date.</div>
+</section>
+
+<section class="catalog-section" id="coming-soon">
+<div class="section-heading"><div><p class="section-kicker">THE COUNTDOWN STARTS HERE</p><h2>Coming <em>soon.</em></h2><p class="section-subtitle">Set a reminder so you know when a new film arrives.</p></div></div>
+<div class="catalog-grid" id="coming-soon-list"></div><div class="empty-state" id="coming-soon-empty">Upcoming films will appear here as soon as release dates are announced.</div>
+</section>
+
+<section class="catalog-section my-reminders" id="my-reminders">
+<div class="section-heading"><div><p class="section-kicker">DON'T MISS THE PREMIERE</p><h2>Your <em>reminders.</em></h2></div></div>
+<div class="reminder-list" id="reminder-list"></div><div class="empty-state" id="reminder-empty">No reminders yet. Find a coming-soon film and tap “Remind me”.</div>
+</section>
+</main>
+<dialog class="movie-detail-dialog" id="movie-dialog"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close details">×</button><video class="dialog-player" id="dialog-player" controls playsinline preload="metadata" hidden></video><div class="dialog-art" id="dialog-art"></div><div class="dialog-body"><p class="section-kicker" id="dialog-kicker">OAFLIX FILM</p><h2 id="dialog-title"></h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><p class="dialog-credits" id="dialog-credits"></p><div class="dialog-actions"><button id="dialog-like" type="button">♡ Like</button><button id="dialog-remind" type="button">◷ Remind me</button><span id="dialog-note"></span></div></div></dialog>
+<footer><span>OAFLIX · AI STORIES. INFINITE WORLDS.</span><a href="index.html">About OAFLIX</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><small>© <span id="year"></span> OAFLIX</small></footer>
+<script type="module" src="profile.js?v=20261213-profile"></script><script type="module" src="dashboard.js?v=20261213-member-pages"></script>
+</body></html>
