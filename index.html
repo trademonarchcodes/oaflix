@@ -15,13 +15,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo" src="assets/brand/oaflix-logo.png" alt="OAFLIX"></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#animations">Animations</a><a href="#shorts">Short films</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button" id="search-toggle" aria-label="Open search">⌕</button>
-      <a class="signin" href="#account">Sign in</a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+    <div class="header-actions landing-actions">
+      <a class="signin" href="#sign-in" data-auth-action="Sign in">Sign in</a>
+      <a class="signup" href="#sign-up" data-auth-action="Create your free account">Sign up</a>
     </div>
   </header>
 
@@ -72,6 +68,7 @@
     </section>
   </main>
 
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title"><button class="dialog-close" id="auth-close" aria-label="Close">×</button><div class="auth-dialog-content"><p class="section-kicker">OAFLIX MEMBERSHIP</p><h2 id="auth-title">Your next world awaits.</h2><p>Account registration and sign-in will be activated when we connect OAFLIX authentication. The platform is currently free to access.</p><span class="auth-status">ACCOUNT ACCESS COMING SOON</span></div></dialog>
   <dialog class="detail-dialog" id="movie-dialog" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" aria-label="Close details">×</button><div class="dialog-art" id="dialog-art"></div><div class="dialog-body"><p class="section-kicker" id="dialog-type">OAFLIX TITLE</p><h2 id="dialog-title">Movie title</h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><div class="dialog-actions"><button class="button button-primary" id="watchlist-toggle">＋ Add to My List</button><span class="playback-note">Streaming playback is being built.</span></div></div></dialog>\n\n  <footer id="about"><a class="brand footer-brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo footer-logo" src="assets/brand/oaflix-logo.png" alt="OAFLIX"></a><p>AI STORIES. INFINITE WORLDS.</p><small>© <span id="year"></span> OAFLIX. A new world of cinema.</small></footer>
   <script src="app.js"></script>
 </body>
