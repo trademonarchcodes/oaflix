@@ -14,6 +14,8 @@ const email = document.querySelector("#auth-email");
 const emailLabel = document.querySelector("#auth-email-label");
 const feedback = document.querySelector("#auth-feedback");
 const authCard = document.querySelector(".auth-card");
+const consentRow = document.querySelector("#consent-row");
+const consentCheckbox = document.querySelector("#terms-consent");
 let mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin";
 let busy = false;
 
@@ -46,6 +48,8 @@ function setMode(nextMode) {
   email.required = !resetting;
   if (emailLabel) emailLabel.hidden = resetting;
   authCard.classList.toggle("is-signup", signingUp);
+  consentRow.hidden = !signingUp;
+  consentCheckbox.required = signingUp;
   feedback.hidden = true;
   feedback.classList.remove("is-visible");
 }
