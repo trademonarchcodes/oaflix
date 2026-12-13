@@ -21,7 +21,8 @@ const resendButton = document.querySelector("#resend-verification");
 const verifyStatus = document.querySelector("#verify-status");
 let verificationEmail = "";
 let mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin";
-let busy = false;\nconst publisherInvite = new URLSearchParams(location.search).get("publisher_invite") || "";\nlet inviteNotice;\nif (publisherInvite) { inviteNotice = document.createElement("p"); inviteNotice.className = "auth-subheading"; inviteNotice.textContent = "Publisher invitation detected. This link can only be used once and expires after 24 hours."; const consent = document.querySelector("#consent-row"); consent.parentNode.insertBefore(inviteNotice, consent); }
+let busy = false;
+const publisherInvite = new URLSearchParams(location.search).get("publisher_invite") || "";\nlet inviteNotice;\nif (publisherInvite) { inviteNotice = document.createElement("p"); inviteNotice.className = "auth-subheading"; inviteNotice.textContent = "Publisher invitation detected. This link can only be used once and expires after 24 hours."; const consent = document.querySelector("#consent-row"); consent.parentNode.insertBefore(inviteNotice, consent); }
 
 function showMessage(message, type = "success") {
   feedback.hidden = false;
@@ -143,6 +144,7 @@ form.addEventListener("submit", async event => {
   if (mode === "signin" || mode === "signup") primeOaflixAudio();
   try {
     if (mode === "signup") {
+      if (publisherInvite) { const { data: validInvite, error: inviteError } = await supabase.rpc("validate_publisher_invitation", { p_token: publisherInvite }); if (inviteError || validInvite !== true) throw new Error("This publisher invitation is invalid, expired, revoked, or already used. Ask an OAFLIX administrator for a new link."); }
       const redirectTo = new URL("auth.html?mode=signin", location.href).toString();
       const { data, error } = await supabase.auth.signUp({
         email: address,
@@ -151,7 +153,8 @@ form.addEventListener("submit", async event => {
       });
       if (error) throw error;
       if (data.session) {
-        beginOaflixIntro("dashboard.html");
+        const { data: createdRole } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id).maybeSingle();
+        beginOaflixIntro(createdRole?.role === "publisher" ? "publisher.html" : "dashboard.html");
       } else {
         cancelOaflixAudio();
         form.reset();
