@@ -81,11 +81,8 @@ form.addEventListener("submit", async event => {
       options: { emailRedirectTo: downloadUrl, data: {} }
     });
     if (error) throw error;
-    if (data.session) {
-      location.replace(downloadUrl);
-      return;
-    }
-    showVerification(address);
+    location.replace(data.session ? downloadUrl : downloadUrl.replace("welcome=1", "welcome=1&check-email=1"));
+    return;
   } catch (error) {
     showMessage(error.message || "We couldn't create your account. Please try again.", "error");
   } finally {
