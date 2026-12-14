@@ -46,6 +46,9 @@ class MainActivity : ComponentActivity() {
             var movies by remember { mutableStateOf<List<Movie>>(emptyList()) }
             var selected by remember { mutableStateOf<Movie?>(null) }
             var query by remember { mutableStateOf("") }
+            var updateMessage by remember { mutableStateOf("") }
+            val updater = remember { UpdateManager(this@MainActivity) { updateMessage = it } }
+            DisposableEffect(Unit) { updater.register(); onDispose { updater.unregister() } }
 
             LaunchedEffect(signedIn) {
                 if (signedIn) {
@@ -107,9 +110,13 @@ class MainActivity : ComponentActivity() {
                                     Text("OAFLIX", fontSize=28.sp, fontWeight=FontWeight.Black)
                                     Text("A NEW WORLD AWAITS", color=Accent, fontSize=10.sp, fontWeight=FontWeight.Bold)
                                 }
-                                Text("SIGN OUT", color=Muted, modifier=Modifier.clickable { api.signOut(); signedIn=false }.padding(8.dp))
+                                Column(horizontalAlignment=Alignment.End) {
+                                    Text("CHECK FOR UPDATES", color=Accent, fontSize=10.sp, fontWeight=FontWeight.Bold, modifier=Modifier.clickable { updater.checkAndDownload() }.padding(6.dp))
+                                    Text("SIGN OUT", color=Muted, modifier=Modifier.clickable { api.signOut(); signedIn=false }.padding(6.dp))
+                                }
                             }
                             Text("Find your next universe.", fontSize=25.sp, fontWeight=FontWeight.Bold, modifier=Modifier.padding(horizontal=20.dp))
+                            if (updateMessage.isNotBlank()) Text(updateMessage, color=Muted, fontSize=11.sp, modifier=Modifier.padding(horizontal=20.dp, vertical=4.dp))
                             OutlinedTextField(query, { query=it }, placeholder={Text("Search movies")}, modifier=Modifier.fillMaxWidth().padding(16.dp), singleLine=true)
                             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color=Accent)
                             LazyColumn(contentPadding=PaddingValues(start=16.dp,end=16.dp,bottom=28.dp), verticalArrangement=Arrangement.spacedBy(12.dp)) {
