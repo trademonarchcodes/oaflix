@@ -373,3 +373,24 @@ img{color:transparent}
 .verify-change-email{border:0;background:none;color:#bfa0ee;text-decoration:underline;text-underline-offset:3px;font-size:11px;padding:9px;cursor:pointer}
 .auth-card:has(.email-verify-panel:not([hidden])){max-width:520px}
 @media(max-width:540px){.email-verify-panel{padding-top:16px}.verify-icon{width:66px;height:66px;border-radius:20px}.verify-checklist{margin-top:17px}}
+
+/* Public homepage footer: OAFLIX contact buttons and DEVLYON attribution */
+.public-footer{display:block;min-height:0;padding:38px clamp(20px,6vw,88px) 24px;background:#06070c;border-top:1px solid #ffffff16}
+.public-footer-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:25px;border-bottom:1px solid #ffffff12}
+.public-footer-brand{display:flex;flex-direction:column;gap:7px}
+.public-footer-brand>p{margin:0;color:#9994ad;font-size:8px;letter-spacing:2.5px}
+.public-footer .footer-links{display:flex;gap:clamp(12px,2vw,22px);flex-wrap:wrap}
+.public-footer-contact{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid #ffffff12}
+.footer-contact-heading{width:100%;color:#bfa0ee;font-size:8px;font-weight:800;letter-spacing:2.3px;margin-bottom:2px}
+.public-contact-button{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:8px 15px;border:1px solid #ffffff20;border-radius:10px;background:linear-gradient(120deg,#ffffff0c,#ffffff04);color:#f7f5fb;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.public-contact-button:hover{transform:translateY(-2px);border-color:#e50914;background:#e5091412;box-shadow:0 8px 24px #0005}
+.public-contact-button svg{width:21px;height:21px;flex:0 0 21px}
+.email-contact svg{color:#f16b75}.x-contact svg{color:#fff}
+.public-contact-button b,.public-contact-button small{display:block;text-align:left}
+.public-contact-button b{font-size:10px;font-weight:800}.public-contact-button small{margin-top:2px;color:#9b9bad;font-size:9px}
+.public-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:18px}
+.public-footer-bottom>small{width:auto;color:#77798b;font-size:9px}
+.public-footer-bottom .devlyon-credit{margin-left:auto;color:#a5a3b1;font-size:10px}
+.devlyon-credit a{color:#fff;font-weight:800;letter-spacing:1.2px;text-decoration:none;text-underline-offset:4px}
+.devlyon-credit a:hover{color:#ff5964;text-decoration:underline}
+@media(max-width:650px){.public-footer{padding:30px 6% 20px}.public-footer-top{align-items:flex-start;flex-direction:column;gap:17px}.public-footer .footer-links{gap:12px 17px;font-size:10px}.public-footer-contact{gap:9px}.public-contact-button{flex:1 1 100%;min-height:49px}.public-footer-bottom{align-items:flex-start;gap:9px;flex-direction:column}.public-footer-bottom .devlyon-credit{margin-left:0}}
