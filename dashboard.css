@@ -100,3 +100,17 @@ body[data-member-page="coming-soon"] #featured-film,body[data-member-page="comin
 body[data-member-page="my-reminders"] #featured-film,body[data-member-page="my-reminders"] #discover,body[data-member-page="my-reminders"] #top10,body[data-member-page="my-reminders"] #new-releases,body[data-member-page="my-reminders"] #coming-soon{display:none!important}
 body[data-member-page]:not([data-member-page="home"]) main{min-height:calc(100vh - 120px);padding-top:20px}
 body[data-member-page]:not([data-member-page="home"]) .catalog-section{min-height:calc(100vh - 190px)}
+
+/* OAFLIX support links and studio credit */
+.oaflix-footer{display:flex;align-items:center;gap:clamp(12px,2vw,25px);flex-wrap:wrap}
+.oaflix-footer .footer-brand{font-weight:800;letter-spacing:1.2px;color:#c2bfd0}
+.footer-social{display:flex;align-items:center;gap:9px;margin-left:auto}
+.footer-social-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid #ffffff22;border-radius:999px;background:#ffffff08;color:#e9e7f2;font-size:9px;font-weight:800;transition:transform .2s,border-color .2s,background .2s}
+.footer-social-link:hover{transform:translateY(-2px);border-color:#e50914;background:#e5091418;color:#fff}
+.footer-social-link svg{width:15px;height:15px;flex:0 0 15px}
+.footer-email svg{color:#f05b65}.footer-x svg{color:#fff}
+.oaflix-footer .footer-copyright{margin-left:0}
+.oaflix-footer .footer-credit{margin-left:auto;color:#85869a;font-size:9px;white-space:nowrap}
+.oaflix-footer .footer-credit a{color:#fff;font-weight:800;letter-spacing:1px;text-decoration:none}
+.oaflix-footer .footer-credit a:hover{color:#ff5360}
+@media(max-width:700px){.oaflix-footer{gap:12px}.oaflix-footer .footer-brand{width:100%;font-size:8px}.footer-social{margin-left:0;width:100%;flex-wrap:wrap}.footer-social-link{min-height:34px;padding:0 11px}.oaflix-footer .footer-copyright{width:auto;margin-left:0}.oaflix-footer .footer-credit{margin-left:auto;font-size:8px}}
