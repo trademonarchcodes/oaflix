@@ -7,6 +7,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.net.Uri
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
@@ -20,6 +22,9 @@ class UpdateManager(private val context: Context, private val onMessage: (String
     private val http = OkHttpClient.Builder().callTimeout(20, TimeUnit.SECONDS).build()
     private val downloads = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
     private var queuedId = -1L
+    private val main = Handler(Looper.getMainLooper())
+    private var receiver: BroadcastReceiver? = null
+    private fun message(value: String) = main.post { onMessage(value) }
 
     fun checkAndDownload() {
         Thread {
@@ -34,9 +39,9 @@ class UpdateManager(private val context: Context, private val onMessage: (String
                 val assetList = release["assets"] as? List<*> ?: emptyList<Any>()
                 val apk = assetList.mapNotNull { it as? Map<*, *> }
                     .firstOrNull { it["name"]?.toString()?.endsWith(".apk", true) == true }
-                val url = apk?.get("browser_download_url"]?.toString()
+                val url = apk?.get("browser_download_url")?.toString()
                 if (apk == null || url.isNullOrBlank()) {
-                    onMessage("You're on OAFLIX ${BuildConfig.VERSION_NAME}. No installable update is published yet.")
+                    message("You're on OAFLIX ${BuildConfig.VERSION_NAME}. No installable update is published yet.")
                 } else if (compareVersions(tag, BuildConfig.VERSION_NAME) <= 0) {
                     onMessage("You're using the latest OAFLIX version.")
                 } else {
@@ -56,7 +61,8 @@ class UpdateManager(private val context: Context, private val onMessage: (String
     }
 
     fun register() {
-        val receiver = object : BroadcastReceiver() {
+        if (receiver != null) return
+        receiver = object : BroadcastReceiver() {
             override fun onReceive(ctx: Context?, intent: Intent?) {
                 if (intent?.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) != queuedId) return
                 val uri = downloads.getUriForDownloadedFile(queuedId) ?: run {
@@ -75,9 +81,11 @@ class UpdateManager(private val context: Context, private val onMessage: (String
                 context.startActivity(install)
             }
         }
-        ContextCompat.registerReceiver(context, receiver,
+        ContextCompat.registerReceiver(context, receiver!!,
             IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE), ContextCompat.RECEIVER_NOT_EXPORTED)
     }
+
+    fun unregister() { receiver?.let { runCatching { context.unregisterReceiver(it) } }; receiver = null }
 
     private fun compareVersions(a: String, b: String): Int {
         val x = a.split(".").map { it.toIntOrNull() ?: 0 }
