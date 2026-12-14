@@ -32,18 +32,13 @@
       <div class="auth-card">
         <div class="auth-card-logo"><img src="assets/brand/oaflix-logo.png" alt="OAFLIX" width="284" height="104" decoding="async"></div>
         <p class="section-kicker">WELCOME TO THE EXPERIENCE</p>
-        <h2 id="auth-heading">Welcome back.</h2>
-        <p class="auth-subheading" id="auth-subheading">Sign in to continue your journey.</p>
-        <div class="auth-tabs" role="tablist" aria-label="Account access">
-          <button class="auth-tab active" id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button>
-          <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button>
-        </div>
+        <h2 id="auth-heading">Create your account.</h2>
+        <p class="auth-subheading" id="auth-subheading">Your next world is just around the corner.</p>
         <form id="auth-form" novalidate>
           <label id="auth-email-label" for="auth-email">Email address</label>
           <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-          <div class="password-label"><label for="auth-password">Password</label><button type="button" id="toggle-password">Show</button></div>
-          <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required>
-          <div class="auth-extra" id="auth-extra"><label class="remember-option"><input type="checkbox" id="remember-me"> <span>Remember me</span></label><a href="#" id="forgot-password">Forgot password?</a></div>
+          <div class="password-label"><label for="auth-password">Create password</label><button type="button" id="toggle-password">Show</button></div>
+          <input id="auth-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password (8+ characters)" minlength="8" required>
           <div class="consent-row" id="consent-row" hidden>
             <label class="consent-option" for="terms-consent">
               <input type="checkbox" id="terms-consent" name="terms-consent" required>
@@ -51,7 +46,7 @@
             </label>
             <p class="consent-hint">You must agree before creating your account.</p>
           </div>
-          <button class="button button-primary auth-submit" id="auth-submit" type="submit">Sign in <span>↗</span></button>
+          <button class="button button-primary auth-submit" id="auth-submit" type="submit">Create free account <span>↗</span></button>
           <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
         </form>
         <section class="email-verify-panel" id="email-verify-panel" hidden aria-labelledby="verify-title">
@@ -59,7 +54,7 @@
           <p class="verify-kicker">ONE QUICK STEP LEFT</p>
           <h2 id="verify-title">CHECK YOUR EMAIL!</h2>
           <p class="verify-lead">You're almost in.</p>
-          <p class="verify-copy">We've sent a verification link to <strong id="verify-email-address"></strong>. Open your inbox and click the link to activate your OAFLIX account.</p>
+          <p class="verify-copy">We've sent a verification link to <strong id="verify-email-address"></strong>. Confirm your email when you can. You can continue to the app download page now.</p>
           <div class="verify-checklist">
             <p><span>01</span> Open the email from OAFLIX.</p>
             <p><span>02</span> Tap <strong>Confirm your email</strong>.</p>
@@ -68,6 +63,7 @@
           <p class="verify-help"><strong>Can't find it?</strong> Check your Spam or Junk folder, and Gmail's Promotions tab too.</p>
           <button class="button button-primary verify-resend" id="resend-verification" type="button">Resend verification email <span>↗</span></button>
           <p class="verify-status" id="verify-status" role="status" aria-live="polite"></p>
+          <a class="button button-primary verify-resend" href="download.html">Continue to download OAFLIX <span>↗</span></a>
           <button class="verify-change-email" id="verify-change-email" type="button">Use a different email address</button>
         </section>
         <p class="auth-legal">Your account is free. Your stories are waiting.</p>
