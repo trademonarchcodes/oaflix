@@ -114,3 +114,14 @@ body[data-member-page]:not([data-member-page="home"]) .catalog-section{min-heigh
 .oaflix-footer .footer-credit a{color:#fff;font-weight:800;letter-spacing:1px;text-decoration:none}
 .oaflix-footer .footer-credit a:hover{color:#ff5360}
 @media(max-width:700px){.oaflix-footer{gap:12px}.oaflix-footer .footer-brand{width:100%;font-size:8px}.footer-social{margin-left:0;width:100%;flex-wrap:wrap}.footer-social-link{min-height:34px;padding:0 11px}.oaflix-footer .footer-copyright{width:auto;margin-left:0}.oaflix-footer .footer-credit{margin-left:auto;font-size:8px}}
+
+
+/* Fast, branded member-home loading state */
+.dashboard-loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;background:radial-gradient(ellipse at 50% 42%,#241015 0%,#0b090d 42%,#07080d 100%);opacity:1;visibility:visible;transition:opacity .24s ease,visibility .24s ease}
+.dashboard-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-mark{width:54px;height:54px;display:grid;place-items:center;border:2px solid #e50914;border-radius:15px;color:#fff;font:800 31px/1 var(--display);box-shadow:0 0 32px #e5091440,inset 0 0 18px #e509141c}
+.loader-spinner{width:29px;height:29px;border:2px solid #ffffff20;border-top-color:#e50914;border-right-color:#ff626a;border-radius:50%;animation:oaflix-loader-spin .75s linear infinite}
+.loader-title{margin:4px 0 0;color:#fff;font:700 13px var(--display);letter-spacing:.2px}
+.loader-copy{margin:0;color:#a8a5ae;font-size:10px;letter-spacing:.35px;text-align:center}
+@keyframes oaflix-loader-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dashboard-loader,.loader-spinner{transition:none;animation:none}}
