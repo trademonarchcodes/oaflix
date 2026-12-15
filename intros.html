@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080910"><title>OAFLIX · Video Intro Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=20261213-fast-sidebar"><link rel="stylesheet" href="profile.css?v=20261213-profile">
+<style>
+.intro-upload{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px;background:#11131d;border:1px solid #292b38;border-radius:18px;margin:24px 0}
+.intro-upload label{display:grid;gap:8px;color:#bcbccc;font-size:11px;font-weight:800;letter-spacing:.08em}
+.intro-upload input,.intro-upload select{width:100%;min-height:48px;padding:12px 14px;color:#f5f3fb;background:#090b12;border:1px solid #343747;border-radius:10px}
+.intro-upload .wide{grid-column:1/-1}.intro-upload button{min-height:48px;border:0;border-radius:10px;background:#cbb4ff;color:#171020;font-weight:800;padding:0 20px;cursor:pointer}
+.intro-help{color:#a4a3b5;font-size:13px;line-height:1.6}.intro-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.intro-row button{border:1px solid #3a3b4b;border-radius:9px;background:#191b27;color:#eee;padding:9px 12px;cursor:pointer}.intro-row button.danger{color:#ff9b9b}
+.intro-state{font-size:11px;padding:5px 8px;border-radius:20px;background:#202334;color:#cfc2ff}.intro-state.default{background:#342b4a;color:#e5d6ff}
+@media(max-width:680px){.intro-upload{grid-template-columns:1fr}.intro-upload .wide{grid-column:auto}}
+</style></head><body class="workspace admin-workspace">
+<div class="sidebar-scrim" id="sidebar-scrim"></div><aside class="workspace-sidebar">
+<a class="workspace-brand" href="admin.html"><img src="assets/brand/oaflix-logo.png" alt="OAFLIX"><span>ADMIN CONTROL ROOM</span></a>
+<p class="nav-caption">PLATFORM CONTROL</p><nav class="workspace-nav">
+<a href="admin.html"><b>◈</b>Overview</a><a href="review.html"><b>◷</b>Review queue</a><a href="films.html"><b>▣</b>Film library</a><a class="active" href="intros.html"><b>▶</b>Video intros</a><a href="team.html"><b>♙</b>Team & access</a><a href="analytics.html"><b>▥</b>Audience analytics</a>
+</nav><div class="sidebar-status"><span></span><div><strong>ADMINISTRATOR</strong><small>Full platform permissions</small></div></div></aside>
+<div class="workspace-main"><header class="workspace-topbar"><button class="mobile-menu" id="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="topbar-label">OAFLIX / <b>VIDEO INTRO LIBRARY</b></div><div class="topbar-user"><span class="system-live">● CONTROL ROOM LIVE</span><span id="admin-email">Administrator</span><button id="admin-signout">Sign out ↗</button></div></header>
+<main class="workspace-content"><div class="page-breadcrumb">OAFLIX ADMIN <b>/ VIDEO INTRO LIBRARY</b></div>
+<section class="page-intro"><p class="page-kicker">CINEMATIC BRANDING</p><h1>Set the stage<br><span style="color:#d5b8ff">before every film.</span></h1><p>Upload reusable intros, recaps or trailers once. Set a default OAFLIX opener, then assign a different asset to individual titles from Studio.</p></section>
+<section class="admin-section"><div class="section-heading"><div><p class="eyebrow">UPLOAD & MANAGE</p><h2>Add a video intro</h2><p>Use MP4, WebM or MOV. Keep the branded opener short for a smooth start to playback.</p></div></div>
+<form id="intro-form" class="intro-upload">
+<label>DISPLAY NAME<input id="intro-title" maxlength="120" required placeholder="OAFLIX Original Intro"></label>
+<label>INTRO TYPE<select id="intro-kind"><option value="brand">Brand intro</option><option value="recap">Episode recap</option><option value="trailer">Trailer</option><option value="other">Other</option></select></label>
+<label class="wide">VIDEO FILE<input id="intro-file" type="file" accept="video/mp4,video/webm,video/quicktime" required><small id="intro-file-name">No video selected · MP4 recommended</small></label>
+<label class="wide"><span><input id="intro-default" type="checkbox" style="width:auto;min-height:auto;margin-right:8px">Set as the default intro for titles without a custom selection</span></label>
+<div class="wide"><button id="intro-upload" type="submit">Upload to intro library ↗</button><p id="intro-feedback" role="status" class="intro-help"></p><div id="intro-progress" hidden class="intro-help"></div></div>
+</form></section>
+<section class="admin-section"><div class="section-heading"><div><p class="eyebrow">YOUR REUSABLE ASSETS</p><h2>Intro library</h2><p>Only active assets are available to publishers and the Viewer. The default is used automatically when a title has no custom intro.</p></div><button class="section-tag" id="intro-refresh" type="button">REFRESH ↻</button></div>
+<div class="admin-table-wrap"><table><thead><tr><th>NAME</th><th>TYPE</th><th>STATUS</th><th>DEFAULT</th><th>ADDED</th><th></th></tr></thead><tbody id="intro-list"><tr><td colspan="6" class="empty-cell">Loading intro library…</td></tr></tbody></table></div></section>
+</main><footer class="workspace-footer"><span>OAFLIX ADMIN CONTROL ROOM</span><span>PRIVATE ADMINISTRATOR AREA</span></footer></div>
+<script type="module" src="intros.js?v=20261215-intro-library"></script></body></html>
