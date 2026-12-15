@@ -50,8 +50,8 @@ async function openMovie(id){
   const audios=audioList.filter(x=>x.path&&signedByPath.has(x.path)).map((x,i)=>({key:"audio-"+i,label:x.label||x.language||"Audio",language:x.language||"und",url:signedByPath.get(x.path),default:!!x.default}));
   subtitles.forEach(track=>{const el=document.createElement("track");el.dataset.oaflixTrack="true";el.dataset.trackKey=track.key;el.kind="subtitles";el.label=track.label;el.srclang=track.language;el.src=track.url;el.default=false;player.appendChild(el);});
   const resumeKey="oaflix-progress-"+id;let resume=0;try{resume=Number(localStorage.getItem(resumeKey))||0;}catch{}
-  window.oaflixPlayer?.setMediaOptions({qualities,subtitles,audio:audios,introStart:Number(m.intro_start_seconds)||0,introEnd:Number(m.intro_end_seconds)||0});
-  player.src=qualities.find(x=>x.default)?.url||qualities[0].url;player.load();player.hidden=false;$("#dialog-art").hidden=true;
+  const initialQuality=window.oaflixPlayer?.setMediaOptions({qualities,subtitles,audio:audios,introStart:Number(m.intro_start_seconds)||0,introEnd:Number(m.intro_end_seconds)||0});
+  player.src=initialQuality?.url||qualities.find(x=>x.default)?.url||qualities[0].url;player.load();player.hidden=false;$("#dialog-art").hidden=true;
   player.addEventListener("loadedmetadata",function restorePosition(){player.removeEventListener("loadedmetadata",restorePosition);if(resume>20&&resume<player.duration-30){player.currentTime=resume;$("#dialog-note").textContent="Resuming where you left off.";}else $("#dialog-note").textContent="Ready to stream. Press play to start.";},{once:true});
   player.addEventListener("timeupdate",()=>{if(currentMovie?.id!==id||!Number.isFinite(player.currentTime))return;try{localStorage.setItem(resumeKey,String(player.currentTime));}catch{}});
  }
