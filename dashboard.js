@@ -27,10 +27,15 @@ async function openMovie(id){
  player.hidden=true;$("#dialog-art").hidden=false;player.dataset.viewRecorded="";$("#dialog-art").style.backgroundImage='url("'+esc(art(m))+'")';
  $("#dialog-title").textContent=m.title;window.oaflixPlayer?.setTitle(m.title,m.season_number,m.episode_number,m.episode_title,m.content_type,m.part_number);
  $("#dialog-meta").textContent=[genres(m),m.runtime_minutes?m.runtime_minutes+" min":"",m.content_rating||"",dateText(m.release_date)].filter(Boolean).join(" · ");
- $("#dialog-description").textContent=m.synopsis||"More information about this film will be available soon.";
+ $("#dialog-description").textContent=m.synopsis||"More information about this title will be available soon.";
+ const episodePanel=$("#dialog-episodes");
+ const seriesEpisodes=m.content_type==="series"?allMovies.filter(x=>x.content_type==="episode"&&x.parent_content_id===m.id).sort((a,b)=>(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0)):[];
+ episodePanel.hidden=m.content_type!=="series";
+ episodePanel.innerHTML=m.content_type==="series"?(seriesEpisodes.length?'<h3>Episodes</h3>'+seriesEpisodes.map(ep=>'<button class="series-episode-row" type="button" data-open="'+ep.id+'"><span>S'+(ep.season_number||1)+' · E'+(ep.episode_number||1)+'</span><strong>'+esc(ep.episode_title||ep.title)+'</strong><b>▶</b></button>').join(""):'<h3>Episodes</h3><p>Episodes will appear here as they are published.</p>'):"";
+ if(m.content_type==="series")wireCards(episodePanel);
  $("#dialog-like").hidden=isUpcoming(m);$("#dialog-like").textContent=userLikes.has(id)?"♥ Liked":"♡ Like";
  $("#dialog-remind").hidden=!isUpcoming(m);$("#dialog-remind").textContent=userReminders.has(id)?"✓ Reminder set":"◷ Remind me";
- $("#dialog-note").textContent=isUpcoming(m)?"Release date: "+dateText(m.release_date):(m.video_path?"Preparing secure playback…":"Streaming details will appear when playback is available.");
+ $("#dialog-note").textContent=isUpcoming(m)?"Release date: "+dateText(m.release_date):m.content_type==="series"?"Choose an episode below to start watching.":(m.video_path?"Preparing secure playback…":"Streaming details will appear when playback is available.");
  $("#dialog-like").onclick=()=>toggleLike(id);$("#dialog-remind").onclick=()=>toggleReminder(id);
  $("#movie-dialog").showModal();
  if(!isUpcoming(m)&&m.video_path){
