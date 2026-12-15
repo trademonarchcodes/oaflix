@@ -16,6 +16,15 @@ export function initOaflixPlayer(video){
  const resetSelect=(node,items,placeholder)=>node.replaceChildren(option("",placeholder),...items.map(x=>option(x.value,x.label)));
  function setMediaOptions(next){
   media=next||{qualities:[],subtitles:[],audio:[]};
+  const navigation=media.navigation||{};
+  $("oa-player-prev").hidden=!navigation.hasPrevious;
+  $("oa-player-next").hidden=!navigation.hasNext;
+  const nextLabel=navigation.nextLabel||(media.contentType==="movie_part"?"Next part":"Next episode");
+  const previousLabel=navigation.previousLabel||(media.contentType==="movie_part"?"Previous part":"Previous episode");
+  $("oa-player-next").setAttribute("aria-label",nextLabel);
+  $("oa-player-prev").setAttribute("aria-label",previousLabel);
+  $("oa-player-next").title=nextLabel;
+  $("oa-player-prev").title=previousLabel;
   const qs=media.qualities||[];resetSelect(quality,[{value:"auto",label:"Auto (recommended)"},...qs.map(x=>({value:x.key,label:x.label}))],"Quality unavailable");quality.disabled=!qs.length;download.disabled=!(media.downloadable||media.onDownload);
   let initialQuality=null;if(qs.length){initialQuality=prefs.quality==="auto"?chooseQuality(qs):(qs.find(x=>x.key===prefs.quality)||qs.find(x=>x.default)||qs[0]);quality.value=prefs.quality==="auto"?"auto":initialQuality.key;activeQuality=initialQuality.key;}
   const subs=media.subtitles||[];resetSelect(subtitle,subs.map(x=>({value:x.key,label:x.label})),"No subtitles");subtitle.disabled=!subs.length;const preferredLanguage=(navigator.language||"en").split("-")[0].toLowerCase();const autoTrack=subs.find(x=>(x.language||"").toLowerCase()===preferredLanguage);const subtitleOptions=[{value:"auto",label:"Auto (device language)"},{value:"off",label:"Off"},...subs.map(x=>({value:x.key,label:x.label}))];resetSelect(subtitle,subtitleOptions,"No subtitles");subtitle.disabled=!subs.length;const savedSubtitle=prefs.subtitle||"auto";subtitle.value=savedSubtitle==="off"?"off":savedSubtitle==="auto"?"auto":(subs.some(x=>x.key===savedSubtitle)?savedSubtitle:"auto");applySubtitle(subtitle.value);
