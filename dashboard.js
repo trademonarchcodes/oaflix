@@ -77,9 +77,10 @@ async function openMovie(id){
   const navigation={hasPrevious:siblingIndex>0,hasNext:grouped?siblingIndex>=0&&siblingIndex<siblings.length-1:parentParts.length>0,nextLabel:contentType==="movie_part"||parentParts.length?"Next part":"Next episode",previousLabel:contentType==="movie_part"?"Previous part":"Previous episode"};
   const mainVideoUrl=qualities.find(x=>x.default)?.url||qualities[0].url;
   const preRollUrl=resume>20?null:(m.pre_roll_path?signedByPath.get(m.pre_roll_path):null);
-  window.oaflixPlayer?.setMediaOptions({qualities,subtitles,audio:audios,introStart:Number(m.intro_start_seconds)||0,introEnd:Number(m.intro_end_seconds)||0,preRollUrl,mainVideoUrl,onDownload,downloadable:true,contentType,navigation});
+  const initialQuality=window.oaflixPlayer?.setMediaOptions({qualities,subtitles,audio:audios,introStart:Number(m.intro_start_seconds)||0,introEnd:Number(m.intro_end_seconds)||0,preRollUrl,mainVideoUrl,onDownload,downloadable:true,contentType,navigation});
+  const selectedMainVideoUrl=initialQuality?.url||mainVideoUrl;
   player.dataset.oaflixPreRoll=preRollUrl?"true":"false";
-  player.src=preRollUrl||mainVideoUrl;player.load();player.hidden=false;$("#dialog-art").hidden=true;
+  player.src=preRollUrl||selectedMainVideoUrl;player.load();player.hidden=false;$("#dialog-art").hidden=true;
   player.addEventListener("loadedmetadata",function restorePosition(){player.removeEventListener("loadedmetadata",restorePosition);try{localStorage.setItem("oaflix-duration-"+id,String(player.duration));}catch{}if(resume>20&&resume<player.duration-30){player.currentTime=resume;$("#dialog-note").textContent="Resuming where you left off.";}else $("#dialog-note").textContent="Ready to stream. Press play to start.";},{once:true});
   player.addEventListener("timeupdate",()=>{if(currentMovie?.id!==id||!Number.isFinite(player.currentTime))return;try{localStorage.setItem(resumeKey,String(player.currentTime));if(Number.isFinite(player.duration)&&player.duration>0)localStorage.setItem("oaflix-duration-"+id,String(player.duration));}catch{}});
  }
