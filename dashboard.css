@@ -155,3 +155,15 @@ body[data-member-page]:not([data-member-page="home"]) .catalog-section{min-heigh
 @media(max-width:700px){.oa-player-shell{width:100vw;height:72vh;border-radius:0}.oa-player-top{padding:14px 54px 18px 66px}.oa-player-top strong{font-size:13px}.oa-player-controls{padding:23px 12px 12px}.oa-player-main{gap:15px}.oa-player-main button{font-size:18px}.oa-player-tools input{width:clamp(65px,22vw,110px)}}
 
 .oa-player-shell:has(.dialog-player[hidden]){display:none}
+
+/* OAFLIX streaming settings */
+.oa-player-settings{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff25}
+.oa-player-settings label{display:flex;align-items:center;gap:5px;color:#e9e9e9;font-size:10px;white-space:nowrap}
+.oa-player-settings select{max-width:132px;min-width:74px;padding:7px 22px 7px 8px;border:1px solid #ffffff35;border-radius:6px;background:#171717;color:#fff;font-size:10px}
+.oa-player-settings button{padding:7px 10px;border:1px solid #ffffff40;border-radius:6px;background:#ffffff16;color:#fff;font-size:10px}
+.oa-player-settings button[hidden]{display:none}
+.oa-player-settings .oa-autoplay-label{gap:6px}
+.oa-player-settings input[type=checkbox]{accent-color:#e50914}
+.oa-player-settings select:disabled{opacity:.55}
+video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em;text-shadow:0 1px 2px #000}
+@media(max-width:700px){.oa-player-settings{gap:7px;padding:9px 0 0}.oa-player-settings label{font-size:9px}.oa-player-settings select{min-width:66px;max-width:108px;font-size:9px;padding:6px 17px 6px 6px}.oa-player-settings button{font-size:9px;padding:6px 8px}.oa-player-tools{margin-top:8px}}
