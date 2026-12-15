@@ -25,7 +25,7 @@ async function openMovie(id){
  const m=allMovies.find(x=>x.id===id);if(!m)return;
  currentMovie=m;const player=$("#dialog-player");player.pause();player.removeAttribute("src");player.querySelectorAll("track[data-oaflix-track]").forEach(t=>t.remove());player.load();
  player.hidden=true;$("#dialog-art").hidden=false;player.dataset.viewRecorded="";$("#dialog-art").style.backgroundImage='url("'+esc(art(m))+'")';
- $("#dialog-title").textContent=m.title;window.oaflixPlayer?.setTitle(m.title,m.season_number,m.episode_number,m.episode_title);
+ $("#dialog-title").textContent=m.title;window.oaflixPlayer?.setTitle(m.title,m.season_number,m.episode_number,m.episode_title,m.content_type,m.part_number);
  $("#dialog-meta").textContent=[genres(m),m.runtime_minutes?m.runtime_minutes+" min":"",m.content_rating||"",dateText(m.release_date)].filter(Boolean).join(" · ");
  $("#dialog-description").textContent=m.synopsis||"More information about this film will be available soon.";
  $("#dialog-like").hidden=isUpcoming(m);$("#dialog-like").textContent=userLikes.has(id)?"♥ Liked":"♡ Like";
