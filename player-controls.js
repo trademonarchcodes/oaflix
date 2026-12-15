@@ -17,11 +17,11 @@ export function initOaflixPlayer(video){
  function setMediaOptions(next){
   media=next||{qualities:[],subtitles:[],audio:[]};
   const qs=media.qualities||[];resetSelect(quality,qs.map(x=>({value:x.key,label:x.label})),"Quality unavailable");quality.disabled=!qs.length;
-  if(qs.length){const selected=qs.find(x=>x.key===prefs.quality)||qs.find(x=>x.default)||qs[0];quality.value=selected.key;activeQuality=selected.key;}
+  let initialQuality=null;if(qs.length){initialQuality=qs.find(x=>x.key===prefs.quality)||qs.find(x=>x.default)||qs[0];quality.value=initialQuality.key;activeQuality=initialQuality.key;}
   const subs=media.subtitles||[];resetSelect(subtitle,subs.map(x=>({value:x.key,label:x.label})),"No subtitles");subtitle.disabled=!subs.length;subtitle.value=subs.some(x=>x.key===prefs.subtitle)?prefs.subtitle:"";applySubtitle(subtitle.value);
   const aud=media.audio||[];resetSelect(audio,aud.map(x=>({value:x.key,label:x.label})),"Original audio");audio.disabled=!aud.length;
   audio.value="";activeAudio="";
-  speed.value=String(prefs.speed||1);auto.checked=prefs.autoplay!==false;skip.hidden=!(media.introEnd>0);
+  speed.value=String(prefs.speed||1);auto.checked=prefs.autoplay!==false;skip.hidden=!(media.introEnd>0);return initialQuality;
  }
  function applySubtitle(key){video.querySelectorAll("track[data-oaflix-track]").forEach(t=>{t.track.mode=t.dataset.trackKey===key?"showing":"disabled";});prefs.subtitle=key||"off";save();}
  $("oa-player-play").onclick=toggle;$("oa-player-back").onclick=()=>seek(-5);$("oa-player-forward").onclick=()=>seek(5);
