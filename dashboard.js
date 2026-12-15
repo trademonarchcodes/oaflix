@@ -29,10 +29,13 @@ async function openMovie(id){
  $("#dialog-meta").textContent=[genres(m),m.runtime_minutes?m.runtime_minutes+" min":"",m.content_rating||"",dateText(m.release_date)].filter(Boolean).join(" · ");
  $("#dialog-description").textContent=m.synopsis||"More information about this title will be available soon.";
  const episodePanel=$("#dialog-episodes");
- const seriesEpisodes=m.content_type==="series"?allMovies.filter(x=>x.content_type==="episode"&&x.parent_content_id===m.id).sort((a,b)=>(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0)):[];
- episodePanel.hidden=m.content_type!=="series";
- episodePanel.innerHTML=m.content_type==="series"?(seriesEpisodes.length?'<h3>Episodes</h3>'+seriesEpisodes.map(ep=>'<button class="series-episode-row" type="button" data-open="'+ep.id+'"><span>S'+(ep.season_number||1)+' · E'+(ep.episode_number||1)+'</span><strong>'+esc(ep.episode_title||ep.title)+'</strong><b>▶</b></button>').join(""):'<h3>Episodes</h3><p>Episodes will appear here as they are published.</p>'):"";
- if(m.content_type==="series")wireCards(episodePanel);
+ const seriesEpisodes=m.content_type==="series"?allMovies.filter(x=>x.content_type==="episode"&&x.parent_content_id===m.id&&!isUpcoming(x)).sort((a,b)=>(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0)):[];
+ const movieParts=m.content_type==="movie"?allMovies.filter(x=>x.content_type==="movie_part"&&x.parent_content_id===m.id&&!isUpcoming(x)).sort((a,b)=>(Number(a.part_number)||0)-(Number(b.part_number)||0)):[];
+ episodePanel.hidden=m.content_type!=="series"&&!(m.content_type==="movie"&&movieParts.length);
+ const childItems=m.content_type==="series"?seriesEpisodes:movieParts;
+ const childHeading=m.content_type==="series"?"Episodes":"Parts";
+ episodePanel.innerHTML=(m.content_type==="series"||movieParts.length)?(childItems.length?'<h3>'+childHeading+'</h3>'+childItems.map(item=>'<button class="series-episode-row" type="button" data-open="'+item.id+'"><span>'+(item.content_type==="episode"?'S'+(item.season_number||1)+' · E'+(item.episode_number||1):'PART '+(item.part_number||1))+'</span><strong>'+esc(item.episode_title||item.title)+'</strong><b>▶</b></button>').join(""):'<h3>'+childHeading+'</h3><p>'+childHeading+' will appear here as they are published.</p>'):"";
+ if(m.content_type==="series"||movieParts.length)wireCards(episodePanel);
  $("#dialog-like").hidden=isUpcoming(m);$("#dialog-like").textContent=userLikes.has(id)?"♥ Liked":"♡ Like";
  $("#dialog-remind").hidden=!isUpcoming(m);$("#dialog-remind").textContent=userReminders.has(id)?"✓ Reminder set":"◷ Remind me";
  $("#dialog-note").textContent=isUpcoming(m)?"Release date: "+dateText(m.release_date):m.content_type==="series"?"Choose an episode below to start watching.":(m.video_path?"Preparing secure playback…":"Streaming details will appear when playback is available.");
@@ -66,9 +69,10 @@ async function openMovie(id){
   };
   const contentType=m.content_type||"movie";
   const grouped=contentType==="episode"||contentType==="movie_part";
-  const siblings=grouped?allMovies.filter(x=>x.content_type===contentType&&x.parent_content_id===m.parent_content_id).sort((a,b)=>contentType==="episode"?(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0):(Number(a.part_number)||0)-(Number(b.part_number)||0)):[];
+  const siblings=grouped?allMovies.filter(x=>x.content_type===contentType&&x.parent_content_id===m.parent_content_id&&!isUpcoming(x)).sort((a,b)=>contentType==="episode"?(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0):(Number(a.part_number)||0)-(Number(b.part_number)||0)):[];
   const siblingIndex=siblings.findIndex(x=>x.id===m.id);
-  const navigation={hasPrevious:siblingIndex>0,hasNext:siblingIndex>=0&&siblingIndex<siblings.length-1,nextLabel:contentType==="movie_part"?"Next part":"Next episode",previousLabel:contentType==="movie_part"?"Previous part":"Previous episode"};
+  const parentParts=contentType==="movie"?allMovies.filter(x=>x.content_type==="movie_part"&&x.parent_content_id===m.id&&!isUpcoming(x)).sort((a,b)=>(Number(a.part_number)||0)-(Number(b.part_number)||0)):[];
+  const navigation={hasPrevious:siblingIndex>0,hasNext:grouped?siblingIndex>=0&&siblingIndex<siblings.length-1:parentParts.length>0,nextLabel:contentType==="movie_part"||parentParts.length?"Next part":"Next episode",previousLabel:contentType==="movie_part"?"Previous part":"Previous episode"};
   const initialQuality=window.oaflixPlayer?.setMediaOptions({qualities,subtitles,audio:audios,introStart:Number(m.intro_start_seconds)||0,introEnd:Number(m.intro_end_seconds)||0,onDownload,downloadable:true,contentType,navigation});
   player.src=initialQuality?.url||qualities.find(x=>x.default)?.url||qualities[0].url;player.load();player.hidden=false;$("#dialog-art").hidden=true;
   player.addEventListener("loadedmetadata",function restorePosition(){player.removeEventListener("loadedmetadata",restorePosition);if(resume>20&&resume<player.duration-30){player.currentTime=resume;$("#dialog-note").textContent="Resuming where you left off.";}else $("#dialog-note").textContent="Ready to stream. Press play to start.";},{once:true});
@@ -80,10 +84,14 @@ async function load(){const {data:{session},error:sessionError}=await supabase.a
 $("#year").textContent=new Date().getFullYear();$("#focus-search").addEventListener("click",()=>{if(document.body.dataset.memberPage!=="discover"){location.assign("member-discover.html");return;}search.focus();});search.addEventListener("input",renderSearch);genreFilter?.addEventListener("change",()=>{activeGenre=genreFilter.value;renderSearch();});document.querySelectorAll("[data-ranking]").forEach(b=>b.addEventListener("click",()=>{ranking=b.dataset.ranking;document.querySelectorAll("[data-ranking]").forEach(x=>x.classList.toggle("active",x===b));renderTop();}));$("#hero-prev").addEventListener("click",()=>{if(heroMovies.length){heroIndex=(heroIndex-1+heroMovies.length)%heroMovies.length;renderHero();}});$("#hero-next").addEventListener("click",()=>{if(heroMovies.length){heroIndex=(heroIndex+1)%heroMovies.length;renderHero();}});const dialogPlayer=$("#dialog-player");initOaflixPlayer(dialogPlayer);
 function moveEpisode(direction){
  const type=currentMovie?.content_type||"movie";
- if(!["episode","movie_part"].includes(type)||!currentMovie?.parent_content_id)return;
- const siblings=allMovies.filter(x=>x.content_type===type&&x.parent_content_id===currentMovie.parent_content_id)
-  .sort((a,b)=>type==="episode"?(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0):(Number(a.part_number)||0)-(Number(b.part_number)||0));
- const at=siblings.findIndex(x=>x.id===currentMovie.id),next=siblings[at+direction];
+ let next=null;
+ if(type==="movie"&&direction>0){
+  next=allMovies.filter(x=>x.content_type==="movie_part"&&x.parent_content_id===currentMovie.id&&!isUpcoming(x)).sort((a,b)=>(Number(a.part_number)||0)-(Number(b.part_number)||0))[0]||null;
+ }else if(["episode","movie_part"].includes(type)&&currentMovie?.parent_content_id){
+  const siblings=allMovies.filter(x=>x.content_type===type&&x.parent_content_id===currentMovie.parent_content_id&&!isUpcoming(x))
+   .sort((a,b)=>type==="episode"?(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0):(Number(a.part_number)||0)-(Number(b.part_number)||0));
+  const at=siblings.findIndex(x=>x.id===currentMovie.id);next=siblings[at+direction]||null;
+ }
  if(next){
   const player=$("#dialog-player");
   const shouldAutoPlay=direction>0&&$("#oa-player-autoplay").checked;
