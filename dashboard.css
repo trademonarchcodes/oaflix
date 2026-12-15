@@ -153,3 +153,5 @@ body[data-member-page]:not([data-member-page="home"]) .catalog-section{min-heigh
 .oa-player-shell.is-locked .oa-player-controls,.oa-player-shell.is-locked .oa-player-top,.oa-player-shell.is-locked .oa-player-gesture{display:none}
 .oa-player-shell.is-locked .oa-lock-button{opacity:.85}
 @media(max-width:700px){.oa-player-shell{width:100vw;height:72vh;border-radius:0}.oa-player-top{padding:14px 54px 18px 66px}.oa-player-top strong{font-size:13px}.oa-player-controls{padding:23px 12px 12px}.oa-player-main{gap:15px}.oa-player-main button{font-size:18px}.oa-player-tools input{width:clamp(65px,22vw,110px)}}
+
+.oa-player-shell:has(.dialog-player[hidden]){display:none}
