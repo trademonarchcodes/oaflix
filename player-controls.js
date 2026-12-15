@@ -3,7 +3,7 @@ export function initOaflixPlayer(video){
  if(!video||!shell)return;
  let locked=false,lastTap=0,hideTimer=null,media={qualities:[],subtitles:[],audio:[]},activeQuality="",activeAudio="";
  const prefsKey="oaflix-player-preferences";
- let prefs={speed:1,quality:"auto",subtitle:"off",autoplay:true};
+ let prefs={speed:1,quality:"auto",subtitle:"auto",autoplay:true};
  try{prefs={...prefs,...JSON.parse(localStorage.getItem(prefsKey)||"{}")};}catch{}
  const save=()=>{try{localStorage.setItem(prefsKey,JSON.stringify(prefs));}catch{}};
  const fmt=s=>{if(!Number.isFinite(s))return "0:00";const n=Math.floor(s);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0");};
