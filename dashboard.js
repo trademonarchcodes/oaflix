@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { initOaflixPlayer } from "./player-controls.js?v=20261215-streaming-player";
+import { initOaflixPlayer } from "./player-controls.js?v=20261215-streaming-player-v2";
 const $=s=>document.querySelector(s);
 const emailNode=$("#user-email"),signout=$("#signout");
 const search=$("#catalog-search"),searchResults=$("#search-results");
