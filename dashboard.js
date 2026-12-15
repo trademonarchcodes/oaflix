@@ -65,7 +65,12 @@ function moveEpisode(direction){
  const episodes=allMovies.filter(x=>(x.series_id||x.series_title||x.show_title)===key)
   .sort((a,b)=>(Number(a.season_number)||0)-(Number(b.season_number)||0)||(Number(a.episode_number)||0)-(Number(b.episode_number)||0));
  const at=episodes.findIndex(x=>x.id===currentMovie.id),next=episodes[at+direction];
- if(next)openMovie(next.id);
+ if(next){
+  const player=$("#dialog-player");
+  const shouldAutoPlay=direction>0&&$("#oa-player-autoplay").checked;
+  if(shouldAutoPlay)player.addEventListener("loadedmetadata",()=>player.play().catch(()=>{}),{once:true});
+  openMovie(next.id);
+ }
 }
 dialogPlayer.addEventListener("oaflix:next",()=>moveEpisode(1));
 dialogPlayer.addEventListener("oaflix:previous",()=>moveEpisode(-1));
