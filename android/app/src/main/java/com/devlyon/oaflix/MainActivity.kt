@@ -31,7 +31,7 @@ private val Panel = Color(0xFF17171F)
 private val Accent = Color(0xFFE5093B)
 private val Muted = Color(0xFF9B9BA8)
 
-data class Movie(val id:String, val title:String, val synopsis:String?, val poster:String?, val video:String?)
+data class Movie(val id:String, val title:String, val synopsis:String?, val poster:String?, val video:String?, val playbackSources:List<PlaybackSource> = emptyList(), val subtitles:List<SubtitleSource> = emptyList())
 
 class MainActivity : ComponentActivity() {
     private val api by lazy { OaflixApi(this) }
