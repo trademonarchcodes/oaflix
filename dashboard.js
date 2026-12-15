@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { initOaflixPlayer } from "./player-controls.js?v=20261215-streaming-player-v3";
+import { initOaflixPlayer } from "./player-controls.js?v=20261215-downloads-v1";
 const $=s=>document.querySelector(s);
 const emailNode=$("#user-email"),signout=$("#signout");
 const search=$("#catalog-search"),searchResults=$("#search-results");
@@ -50,7 +50,16 @@ async function openMovie(id){
   const audios=audioList.filter(x=>x.path&&signedByPath.has(x.path)).map((x,i)=>({key:"audio-"+i,label:x.label||x.language||"Audio",language:x.language||"und",url:signedByPath.get(x.path),default:!!x.default}));
   subtitles.forEach(track=>{const el=document.createElement("track");el.dataset.oaflixTrack="true";el.dataset.trackKey=track.key;el.kind="subtitles";el.label=track.label;el.srclang=track.language;el.src=track.url;el.default=false;player.appendChild(el);});
   const resumeKey="oaflix-progress-"+id;let resume=0;try{resume=Number(localStorage.getItem(resumeKey))||0;}catch{}
-  const initialQuality=window.oaflixPlayer?.setMediaOptions({qualities,subtitles,audio:audios,introStart:Number(m.intro_start_seconds)||0,introEnd:Number(m.intro_end_seconds)||0});
+  const downloadName=(m.title||"oaflix-video").replace(/[^a-z0-9-_]+/gi,"-").replace(/^-|-$/g,"")+".mp4";
+  const onDownload=async qualityKey=>{
+   const selected=qualities.find(x=>x.key===qualityKey)||qualities.find(x=>x.default)||qualities[0];
+   const selectedPath=sourceList.find(x=>(x.height? "quality-"+x.height:"original")===selected?.key)?.path||m.video_path;
+   if(!selectedPath)throw new Error("No downloadable video file is available.");
+   const {data:downloadData,error:downloadError}=await supabase.storage.from("oaflix-media").createSignedUrl(selectedPath,21600,{download:downloadName});
+   if(downloadError||!downloadData?.signedUrl)throw downloadError||new Error("Could not prepare the download.");
+   const link=document.createElement("a");link.href=downloadData.signedUrl;link.download=downloadName;link.rel="noopener";document.body.appendChild(link);link.click();link.remove();
+  };
+  const initialQuality=window.oaflixPlayer?.setMediaOptions({qualities,subtitles,audio:audios,introStart:Number(m.intro_start_seconds)||0,introEnd:Number(m.intro_end_seconds)||0,onDownload,downloadable:true});
   player.src=initialQuality?.url||qualities.find(x=>x.default)?.url||qualities[0].url;player.load();player.hidden=false;$("#dialog-art").hidden=true;
   player.addEventListener("loadedmetadata",function restorePosition(){player.removeEventListener("loadedmetadata",restorePosition);if(resume>20&&resume<player.duration-30){player.currentTime=resume;$("#dialog-note").textContent="Resuming where you left off.";}else $("#dialog-note").textContent="Ready to stream. Press play to start.";},{once:true});
   player.addEventListener("timeupdate",()=>{if(currentMovie?.id!==id||!Number.isFinite(player.currentTime))return;try{localStorage.setItem(resumeKey,String(player.currentTime));}catch{}});
