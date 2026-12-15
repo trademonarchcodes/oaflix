@@ -44,9 +44,9 @@ async function openMovie(id){
   if(currentMovie?.id!==id)return;
   const signedByPath=new Map((signed||[]).filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]));
   if(error||!signedByPath.has(m.video_path)){ $("#dialog-note").textContent="Playback link unavailable right now. Please try again.";return;}
-  const qualities=sourceList.filter(x=>x.path&&signedByPath.has(x.path)).map((x,i)=>({key:"rendition-"+i,label:x.label||(x.height?x.height+"p":"Video"),url:signedByPath.get(x.path),height:x.height,default:!!x.default}));
+  const qualities=sourceList.filter(x=>x.path&&signedByPath.has(x.path)).map((x,i)=>({key:x.height?"quality-"+x.height:"original",label:x.label||(x.height?x.height+"p":"Original"),url:signedByPath.get(x.path),height:x.height,default:!!x.default}));
   if(!qualities.length)qualities.push({key:"original",label:"Original",url:signedByPath.get(m.video_path),default:true});
-  const subtitles=subtitleList.filter(x=>x.path&&signedByPath.has(x.path)).map((x,i)=>({key:"subtitle-"+i,label:x.label||x.language||"Subtitle",language:x.language||"und",url:signedByPath.get(x.path)}));
+  const subtitles=subtitleList.filter(x=>x.path&&signedByPath.has(x.path)).map((x,i)=>({key:"subtitle-"+(x.language||i),label:x.label||x.language||"Subtitle",language:x.language||"und",url:signedByPath.get(x.path)}));
   const audios=audioList.filter(x=>x.path&&signedByPath.has(x.path)).map((x,i)=>({key:"audio-"+i,label:x.label||x.language||"Audio",language:x.language||"und",url:signedByPath.get(x.path),default:!!x.default}));
   subtitles.forEach(track=>{const el=document.createElement("track");el.dataset.oaflixTrack="true";el.dataset.trackKey=track.key;el.kind="subtitles";el.label=track.label;el.srclang=track.language;el.src=track.url;el.default=false;player.appendChild(el);});
   const resumeKey="oaflix-progress-"+id;let resume=0;try{resume=Number(localStorage.getItem(resumeKey))||0;}catch{}
