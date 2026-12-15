@@ -24,34 +24,37 @@ function render(){
  node.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>remove(b.dataset.delete)));
 }
 async function setDefault(id){
- const target=items.find(x=>x.id===id);if(!target||!target.is_active)return;
+ const target=items.find(x=>x.id===id);if(!target||!target.is_active||target.intro_kind!=="brand")return;
  const clear=await supabase.from("video_intros").update({is_default:false}).eq("is_default",true);if(clear.error){say(clear.error.message,true);return;}
  const {error}=await supabase.from("video_intros").update({is_default:true}).eq("id",id);if(error){say(error.message,true);return;}
- say("Default intro updated.");await load();
+ say("Official OAFLIX opening updated.");await load();
 }
 async function toggle(id){
  const x=items.find(v=>v.id===id);if(!x)return;
+ if(x.is_default&&x.intro_kind==="brand"&&x.is_active){say("Choose a replacement official OAFLIX intro before deactivating this one.",true);return;}
  const {error}=await supabase.from("video_intros").update({is_active:!x.is_active,is_default:x.is_active?false:x.is_default}).eq("id",id);
  if(error){say(error.message,true);return;}await load();
 }
 async function remove(id){
- const x=items.find(v=>v.id===id);if(!x||!confirm('Permanently delete "'+x.title+'"? Titles using it will fall back to the platform default.'))return;
+ const x=items.find(v=>v.id===id);if(!x)return;
+ if(x.is_default&&x.intro_kind==="brand"){say("The official OAFLIX opening is protected. Upload and select a replacement before deleting this asset.",true);return;}
+ if(!confirm('Permanently delete "'+x.title+'"? Titles using it will simply play the OAFLIX opening.'))return;
  const {error}=await supabase.from("video_intros").delete().eq("id",id);if(error){say(error.message,true);return;}
  const storage=await supabase.storage.from(BUCKET).remove([x.storage_path]);if(storage.error)console.warn("Intro row removed but media cleanup failed:",storage.error);
  say("Intro removed.");await load();
 }
 $("#intro-form").addEventListener("submit",async e=>{
- e.preventDefault();if(busy)return;const title=$("#intro-title").value.trim(),file=$("#intro-file").files[0],kind=$("#intro-kind").value;
+ e.preventDefault();if(busy)return;const title=$("#intro-title").value.trim(),file=$("#intro-file").files[0],kind=$("#intro-kind").value,isBrand=kind==="brand";
  if(!title||!file){say("Enter a name and choose a video file.",true);return;}
  if(!["video/mp4","video/webm","video/quicktime"].includes(file.type)){say("Choose an MP4, WebM or MOV video.",true);return;}
  busy=true;$("#intro-upload").disabled=true;$("#intro-upload").textContent="Uploading…";say("Preparing secure upload…");
  const path=user.id+"/studio/platform-intros/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  try{
   await upload(file,path);
-  if($("#intro-default").checked){const clear=await supabase.from("video_intros").update({is_default:false}).eq("is_default",true);if(clear.error)throw clear.error;}
-  const {error}=await supabase.from("video_intros").insert({title,intro_kind:kind,storage_path:path,created_by:user.id,is_active:true,is_default:$("#intro-default").checked});
+  if(isBrand){const clear=await supabase.from("video_intros").update({is_default:false}).eq("is_default",true);if(clear.error)throw clear.error;}
+  const {error}=await supabase.from("video_intros").insert({title,intro_kind:kind,storage_path:path,created_by:user.id,is_active:true,is_default:isBrand});
   if(error){await supabase.storage.from(BUCKET).remove([path]);throw error;}
-  $("#intro-form").reset();$("#intro-file-name").textContent="No video selected · MP4 recommended";$("#intro-progress").hidden=true;say("Intro uploaded and saved. It is now available in Studio.");
+  $("#intro-form").reset();$("#intro-file-name").textContent="No video selected · MP4 recommended";$("#intro-progress").hidden=true;say(isBrand?"Official OAFLIX opening uploaded and set as the permanent default.":"Publisher intro uploaded. It can be assigned to a title and skipped by viewers.");
   await load();
  }catch(error){say(error.message||"Upload failed.",true);}
  finally{busy=false;$("#intro-upload").disabled=false;$("#intro-upload").textContent="Upload to intro library ↗";}
