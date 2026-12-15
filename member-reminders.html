@@ -59,7 +59,18 @@
 <div class="reminder-list" id="reminder-list"></div><div class="empty-state" id="reminder-empty">No reminders yet. Find a coming-soon film and tap “Remind me”.</div>
 </section>
 </main>
-<dialog class="movie-detail-dialog" id="movie-dialog"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close details">×</button><video class="dialog-player" id="dialog-player" controls playsinline preload="metadata" hidden></video><div class="dialog-art" id="dialog-art"></div><div class="dialog-body"><p class="section-kicker" id="dialog-kicker">OAFLIX FILM</p><h2 id="dialog-title"></h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><div class="dialog-actions"><button id="dialog-like" type="button">♡ Like</button><button id="dialog-remind" type="button">◷ Remind me</button><span id="dialog-note"></span></div></div></dialog>
+<dialog class="movie-detail-dialog" id="movie-dialog"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close details">×</button><div class="oa-player-shell" id="oa-player-shell">
+<video class="dialog-player" id="dialog-player" playsinline preload="metadata" hidden></video>
+<div class="oa-player-shade" id="oa-player-shade"></div>
+<button class="oa-lock-button" id="oa-lock-button" type="button" aria-label="Lock screen">🔒</button>
+<div class="oa-player-top"><div><strong id="oa-player-title"></strong><small id="oa-player-episode"></small></div><button id="oa-player-close" type="button" aria-label="Close player">×</button></div>
+<div class="oa-player-gesture" id="oa-player-gesture"><span id="oa-player-feedback"></span></div>
+<div class="oa-player-controls" id="oa-player-controls">
+<div class="oa-player-progress"><span id="oa-player-time">0:00</span><input id="oa-player-seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="oa-player-duration">0:00</span></div>
+<div class="oa-player-main"><button id="oa-player-prev" type="button" aria-label="Previous episode">⏮</button><button id="oa-player-back" type="button" aria-label="Back 5 seconds">↶ 5</button><button id="oa-player-play" class="oa-play-button" type="button" aria-label="Play">▶</button><button id="oa-player-forward" type="button" aria-label="Forward 5 seconds">5 ↷</button><button id="oa-player-next" type="button" aria-label="Next episode">⏭</button></div>
+<div class="oa-player-tools"><label>☼ <input id="oa-player-brightness" type="range" min="35" max="100" value="100" aria-label="Screen brightness"></label><label>🔊 <input id="oa-player-volume" type="range" min="0" max="100" value="100" aria-label="Volume"></label><button id="oa-player-fullscreen" type="button">⛶</button></div>
+</div></div>
+<div class="dialog-art" id="dialog-art"></div><div class="dialog-body"><p class="section-kicker" id="dialog-kicker">OAFLIX FILM</p><h2 id="dialog-title"></h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><div class="dialog-actions"><button id="dialog-like" type="button">♡ Like</button><button id="dialog-remind" type="button">◷ Remind me</button><span id="dialog-note"></span></div></div></dialog>
 <footer><span>OAFLIX · AI STORIES. INFINITE WORLDS.</span><a href="index.html">About OAFLIX</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><small>© <span id="year"></span> OAFLIX</small></footer>
 <script type="module" src="profile.js?v=20261213-sidebar-pages"></script><script type="module" src="dashboard.js?v=20261213-no-cast-director"></script>
 </body></html>
