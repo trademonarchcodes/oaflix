@@ -20,7 +20,7 @@ export function initOaflixPlayer(video){
  $("oa-player-volume").oninput=e=>{video.volume=Number(e.target.value)/100;video.muted=video.volume===0;};
  $("oa-player-seek").oninput=e=>{if(video.duration)video.currentTime=video.duration*Number(e.target.value)/1000;show();};
  video.addEventListener("timeupdate",()=>{if(video.duration){$("oa-player-seek").value=String(video.currentTime/video.duration*1000);$("oa-player-time").textContent=fmt(video.currentTime);$("oa-player-duration").textContent=fmt(video.duration);}});
- video.addEventListener("play",()=>{$("oa-player-play").textContent="Ⅱ";show();});
+ video.addEventListener("play",async()=>{$("oa-player-play").textContent="Ⅱ";show();if(!shell.dataset.orientationRequested){shell.dataset.orientationRequested="1";try{if(!document.fullscreenElement)await shell.requestFullscreen?.();await screen.orientation?.lock?.("landscape");}catch(e){/* Browser/device may not permit orientation lock; controls remain usable. */}}});
  video.addEventListener("pause",()=>{$("oa-player-play").textContent="▶";controls.classList.remove("is-hidden");$("oa-player-top").classList.remove("is-hidden");});
  video.addEventListener("ended",()=>video.dispatchEvent(new CustomEvent("oaflix:ended")));
  video.addEventListener("click",e=>{if(locked)return;const now=Date.now();if(now-lastTap<320){const r=video.getBoundingClientRect();seek(e.clientX<r.left+r.width/2?-5:5);lastTap=0;}else{lastTap=now;show();}});
