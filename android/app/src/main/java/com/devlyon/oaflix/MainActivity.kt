@@ -98,9 +98,37 @@ class MainActivity : ComponentActivity() {
                             Text(selected!!.title, fontSize=28.sp, fontWeight=FontWeight.Bold)
                             Text(selected!!.synopsis ?: "Discover this title on OAFLIX.", color=Muted, modifier=Modifier.padding(vertical=14.dp))
                             Button(onClick = {
-                                selected!!.video?.let { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it))) }
-                                    ?: run { error = "This title is not available to stream yet." }
+                                val movie = selected!!
+                                if (movie.video.isNullOrBlank()) { error = "This title is not available to stream yet." }
+                                else {
+                                    val intent = Intent(this@MainActivity, PlaybackActivity::class.java)
+                                    intent.putExtra("title", movie.title)
+                                    intent.putExtra("movie_id", movie.id)
+                                    intent.putExtra("video", movie.video)
+                                    intent.putExtra("qualities", api.serializeQualities(movie.playbackSources))
+                                    intent.putExtra("subtitles", api.serializeSubtitles(movie.subtitles))
+                                    startActivity(intent)
+                                }
                             }, colors=ButtonDefaults.buttonColors(containerColor=Accent)) { Text("PLAY NOW") }
+                            Spacer(Modifier.height(10.dp))
+                            OutlinedButton(onClick = {
+                                val movie = selected!!
+                                val best = movie.playbackSources.maxByOrNull { it.height }
+                                val path = best?.path ?: movie.video
+                                if (path.isNullOrBlank()) { error = "This title has no downloadable video yet." }
+                                else {
+                                    busy = true
+                                    lifecycleScope.launch {
+                                        try {
+                                            val fileName = movie.title.replace(Regex("[^A-Za-z0-9._-]"), "-").take(90) + ".mp4"
+                                            val url = withContext(Dispatchers.IO) { api.signedMediaUrl(path, fileName) }
+                                            api.enqueueDownload(url, fileName, movie.title)
+                                            error = ""
+                                        } catch (e: Exception) { error = e.message ?: "Download could not be started." }
+                                        busy = false
+                                    }
+                                }
+                            }, enabled = !busy && (!selected!!.video.isNullOrBlank() || selected!!.playbackSources.isNotEmpty()), modifier=Modifier.fillMaxWidth()) { Text(if (busy) "PREPARING DOWNLOAD…" else "↓ DOWNLOAD FOR OFFLINE") }
                             if (error.isNotBlank()) Text(error, color=Color(0xFFFF758C))
                         }
                     } else {
