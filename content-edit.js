@@ -60,7 +60,7 @@ export async function openContentEditor(id,isMovie,onSaved){
  field("poster_path","Replace titled poster",{type:"file",accept:"image/jpeg,image/png,image/webp"});
  field("backdrop_path","Replace featured artwork (without title)",{type:"file",accept:"image/jpeg,image/png,image/webp"});
  if(item.content_type!=="series")field("video_path","Replace main video",{type:"file",accept:"video/mp4,video/webm,video/quicktime"});
- field("trailer_path","Replace trailer",{type:"file",accept:"video/mp4,video/webm,video/quicktime"});
+ field("trailer_path","Upload / replace trailer (creator uploads await approval)",{type:"file",accept:"video/mp4,video/webm,video/quicktime"});
  const warning=document.createElement("small");warning.textContent="Replacing the main video resets old quality versions and alternate audio tracks. Existing subtitles are kept.";form.append(warning);
  const progress=document.createElement("p");progress.setAttribute("role","status");progress.style.cssText="color:#ffc0c5;min-height:1em";form.append(progress);
  const actions=document.createElement("div");actions.style.cssText="display:flex;gap:10px;justify-content:flex-end";
@@ -100,7 +100,7 @@ export async function openContentEditor(id,isMovie,onSaved){
    const {data,error}=await supabase.rpc("studio_edit_existing_content",{p_submission_id:isMovie?null:id,p_movie_id:isMovie?id:null,p_changes:patch});
    if(error)throw error;
    if(!data?.saved)throw new Error("The server did not confirm the update.");
-   dialog.close();await onSaved?.();alert("Changes saved.");
+   dialog.close();await onSaved?.();alert(data.trailer_review_id?"Changes saved. Trailer submitted for administrator approval.":"Changes saved.");
   }catch(e){progress.textContent=e.message||"Could not save changes.";busy=false;save.disabled=false;cancel.disabled=false;Object.values(inputs).forEach(input=>input.disabled=false);}
  });
  dialog.showModal();

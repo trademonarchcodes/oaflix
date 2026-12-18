@@ -65,6 +65,11 @@ async function loadSubmissions(){
  node.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editSubmission(b.dataset.edit)));
  node.querySelectorAll("[data-delete-submission]").forEach(b=>b.addEventListener("click",()=>deleteOwnSubmission(b.dataset.deleteSubmission,b)));
  node.querySelectorAll("[data-archive-submission]").forEach(b=>b.addEventListener("click",()=>archiveOwnSubmission(b.dataset.archiveSubmission,b)));
+ const {data:reviews,error:trailerError}=await supabase.from("studio_trailer_reviews").select("title,status,created_at").eq("creator_id",user.id).order("created_at",{ascending:false});
+ const trailerSection=document.createElement("section");trailerSection.style.marginTop="24px";
+ const trailerHeading=document.createElement("h3");trailerHeading.textContent="My trailer reviews";trailerSection.append(trailerHeading);
+ const entries=document.createElement("div");if(trailerError||!reviews?.length){entries.textContent=trailerError?"Trailer reviews unavailable.":"Submit a trailer from Edit details / replace media to request approval.";}else for(const review of reviews){const row=document.createElement("p");row.textContent=review.title+" · "+review.status.toUpperCase();entries.append(row);}
+ trailerSection.append(entries);node.append(trailerSection);
  if(editing&&!active.some(x=>x.id===editing.id))resetForm();
 }
 async function archiveOwnSubmission(id,button){
