@@ -98,7 +98,7 @@ async function deleteContent(kind,id,button){
  if(!confirm('Permanently delete "'+item.title+'" from OAFLIX, including ALL linked published and unpublished episodes or parts, and unshared media? This cannot be undone.'))return;
  const label=button.textContent;button.disabled=true;button.textContent="Deleting…";
  try{
-   const {data:paths,error}=kind==="movie"?await supabase.rpc("studio_delete_movie_content",{p_movie_id:id}):await supabase.rpc("studio_delete_submission_content",{p_submission_id:id});
+   const {data:paths,error}=kind==="movie"?await supabase.rpc("studio_delete_movie_content_tree",{p_movie_id:id}):await supabase.rpc("studio_delete_submission_content",{p_submission_id:id});
    if(error)throw error;
    let cleanupError=null;if(Array.isArray(paths)&&paths.length){try{const result=await supabase.storage.from("oaflix-media").remove(paths);cleanupError=result.error;}catch(e){cleanupError=e;}}
    if($("#edit-dialog")?.open)$("#edit-dialog").close();if($("#review-dialog")?.open)$("#review-dialog").close();
