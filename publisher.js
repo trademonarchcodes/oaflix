@@ -50,38 +50,41 @@ async function submit(draft=false){
 $("#submit-film").addEventListener("click",e=>{e.preventDefault();if(form.reportValidity())submit(false);});
 $("#save-draft").addEventListener("click",()=>submit(true));
 form.addEventListener("submit",e=>e.preventDefault());
-async function editSubmission(id){const s=submissions.find(x=>x.id===id);if(!s||!["draft","rejected"].includes(s.status))return;editing=s;$("#form-heading").textContent=s.status==="rejected"?"Update requested changes":"Continue your draft";$("#film-title").value=s.title||"";$("#film-producer").value=s.producer||"";$("#film-synopsis").value=s.synopsis||s.description||"";$("#film-genres").value=(s.genres||[]).join(", ");$("#film-runtime").value=s.runtime_minutes||"";$("#film-rating").value=s.content_rating||"";$("#film-warnings").value=(s.content_warnings||[]).join(", ");$("#film-release").value=s.requested_release_at?new Date(s.requested_release_at).toISOString().slice(0,10):"";$("#film-poster").required=!s.poster_path;$("#film-video").required=!s.video_path;say(s.rejection_reason||s.admin_notes||"Update your details and submit again.");$("#new-submission").scrollIntoView({behavior:"smooth"});}
+async function editSubmission(id){const s=submissions.find(x=>x.id===id);if(!s||s.archived_at||!["draft","rejected"].includes(s.status))return;editing=s;$("#form-heading").textContent=s.status==="rejected"?"Update requested changes":"Continue your draft";$("#film-title").value=s.title||"";$("#film-producer").value=s.producer||"";$("#film-synopsis").value=s.synopsis||s.description||"";$("#film-genres").value=(s.genres||[]).join(", ");$("#film-runtime").value=s.runtime_minutes||"";$("#film-rating").value=s.content_rating||"";$("#film-warnings").value=(s.content_warnings||[]).join(", ");$("#film-release").value=s.requested_release_at?new Date(s.requested_release_at).toISOString().slice(0,10):"";$("#film-poster").required=!s.poster_path;$("#film-video").required=!s.video_path;say(s.rejection_reason||s.admin_notes||"Update your details and submit again.");$("#new-submission").scrollIntoView({behavior:"smooth"});}
 async function loadSubmissions(){
  const {data,error}=await supabase.from("movie_submissions").select("*").eq("publisher_id",user.id).order("created_at",{ascending:false});
  if(error){$("#submission-list").innerHTML='<div class="empty-state">Unable to load submissions. Please refresh.</div>';console.error(error);return;}
- submissions=(data||[]).filter(x=>!String(x.rejection_reason||"").toLowerCase().includes("content permanently deleted"));const count=s=>submissions.filter(x=>x.status===s).length;
- $("#pub-total").textContent=submissions.length.toString().padStart(2,"0");$("#pub-pending").textContent=count("pending").toString().padStart(2,"0");$("#pub-approved").textContent=count("approved").toString().padStart(2,"0");$("#pub-rejected").textContent=count("rejected").toString().padStart(2,"0");
- const node=$("#submission-list");if(!submissions.length){node.innerHTML='<div class="empty-state">No submissions yet. Your first film starts here.</div>';return;}
- node.innerHTML=submissions.map(s=>'<article class="submission-item"><div class="submission-info"><div class="submission-thumb">✦</div><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.producer)+' · '+new Date(s.created_at).toLocaleDateString()+(s.approved_release_at?' · Release '+new Date(s.approved_release_at).toLocaleDateString():"")+'</p><span class="submission-status '+esc(s.status)+'">'+statusText(s.status)+'</span>'+(s.rejection_reason?'<p class="rejection-note">Admin note: '+esc(s.rejection_reason)+'</p>':'')+'</div></div><div class="submission-actions">'+(["draft","rejected"].includes(s.status)?'<button type="button" data-edit="'+s.id+'">Edit & resubmit</button>':'')+((["draft","pending","rejected"].includes(s.status)||s.status==="approved"&&s.movie_id)?'<button type="button" class="submission-delete" data-delete-submission="'+s.id+'">Delete</button>':'')+'</div></article>').join("");
+ submissions=(data||[]).filter(x=>!String(x.rejection_reason||"").toLowerCase().includes("content permanently deleted"));
+ const active=submissions.filter(x=>!x.archived_at),trash=submissions.filter(x=>x.archived_at),count=s=>active.filter(x=>x.status===s).length;
+ $("#pub-total").textContent=active.length.toString().padStart(2,"0");$("#pub-pending").textContent=count("pending").toString().padStart(2,"0");$("#pub-approved").textContent=count("approved").toString().padStart(2,"0");$("#pub-rejected").textContent=count("rejected").toString().padStart(2,"0");
+ const node=$("#submission-list");
+ const item=s=>'<article class="submission-item"><div class="submission-info"><div class="submission-thumb">✦</div><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.producer)+' · '+new Date(s.created_at).toLocaleDateString()+(s.approved_release_at?' · Release '+new Date(s.approved_release_at).toLocaleDateString():"")+'</p><span class="submission-status '+esc(s.archived_at?'draft':s.status)+'">'+(s.archived_at?'IN TRASH':statusText(s.status))+'</span>'+(s.rejection_reason?'<p class="rejection-note">Admin note: '+esc(s.rejection_reason)+'</p>':'')+'</div></div><div class="submission-actions">'+(!s.archived_at&&["draft","rejected"].includes(s.status)?'<button type="button" data-edit="'+s.id+'">Edit & resubmit</button>':'')+'<button type="button" data-archive-submission="'+s.id+'">'+(s.archived_at?'Restore':'Move to Trash')+'</button><button type="button" class="submission-delete" data-delete-submission="'+s.id+'">Delete permanently</button></div></article>';
+ node.innerHTML=(active.length?active.map(item).join(""):'<div class="empty-state">No active submissions.</div>')+'<section style="margin-top:24px"><h3>Trash ('+trash.length+')</h3><p>Temporarily deleted content can be restored. It stays here until you permanently delete it.</p>'+(trash.length?trash.map(item).join(""):'<div class="empty-state">Trash is empty.</div>')+'</section>';
  node.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editSubmission(b.dataset.edit)));
  node.querySelectorAll("[data-delete-submission]").forEach(b=>b.addEventListener("click",()=>deleteOwnSubmission(b.dataset.deleteSubmission,b)));
+ node.querySelectorAll("[data-archive-submission]").forEach(b=>b.addEventListener("click",()=>archiveOwnSubmission(b.dataset.archiveSubmission,b)));
+ if(editing&&!active.some(x=>x.id===editing.id))resetForm();
 }
-
+async function archiveOwnSubmission(id,button){
+ const s=submissions.find(x=>x.id===id);if(!s)return;
+ const restoring=!!s.archived_at,warning=restoring?"Restore this title and content moved to Trash with it?":"Move this title and all linked episodes or parts to Trash? You can restore them later.";
+ if(!confirm(warning+' "'+s.title+'"'))return;
+ const label=button.textContent;button.disabled=true;button.textContent=restoring?"Restoring…":"Moving…";
+ try{
+   const {error}=await supabase.rpc("studio_set_content_archived",{p_submission_id:id,p_archived:!restoring});if(error)throw error;
+   say(restoring?"Content restored.":"Content moved to Trash.","success");await loadSubmissions();
+ }catch(error){say(error.message||"Unable to update Trash.","error");button.disabled=false;button.textContent=label;}
+}
 async function deleteOwnSubmission(id,button){
  const s=submissions.find(x=>x.id===id);if(!s)return;
- const published=s.status==="approved"&&s.movie_id;
- if(!published&&submissions.some(x=>x.parent_submission_id===id)){say("Delete the linked episode submissions first, then delete this series.","error");return;}
- const warning=published?"This permanently removes the published title from OAFLIX.":"This permanently removes your unapproved submission and its uploaded files.";
- if(!confirm('Delete "'+s.title+'" ? '+warning+' This cannot be undone.'))return;
+ if(!confirm('Permanently delete "'+s.title+'", including ALL linked published and unpublished episodes or parts, and unshared media? This cannot be undone.'))return;
  button.disabled=true;button.textContent="Deleting…";
  try{
-  if(published){
-   const {data:paths,error}=await supabase.rpc("studio_delete_movie_content",{p_movie_id:s.movie_id});
-   if(error)throw error;
-   if(Array.isArray(paths)&&paths.length){const {error:storageError}=await supabase.storage.from(BUCKET).remove(paths);if(storageError)throw new Error("The content was deleted, but media cleanup needs attention: "+storageError.message);}
-  }else{
-   const paths=[s.poster_path,s.video_path,s.trailer_path,...(s.playback_sources||[]).map(x=>x?.path),...(s.subtitle_tracks||[]).map(x=>x?.path),...(s.audio_tracks||[]).map(x=>x?.path)].filter((x,i,arr)=>typeof x==="string"&&x&&!arr.slice(0,i).includes(x));
-   if(paths.length){const {error:storageError}=await supabase.storage.from(BUCKET).remove(paths);if(storageError)throw storageError;}
-   const {error}=await supabase.rpc("studio_delete_own_submission",{p_submission_id:id});
-   if(error)throw error;
-  }
-  say("Content deleted successfully.","success");await loadSubmissions();
- }catch(error){console.error(error);say(error.message||"Unable to delete this content. Please try again.","error");button.disabled=false;button.textContent="Delete";}
+   const {data:paths,error}=await supabase.rpc("studio_delete_submission_content",{p_submission_id:id});if(error)throw error;
+   let cleanupError=null;
+   if(Array.isArray(paths)&&paths.length){try{const result=await supabase.storage.from(BUCKET).remove(paths);cleanupError=result.error;}catch(e){cleanupError=e;}}
+   say(cleanupError?"Content deleted from OAFLIX. Some media files need cleanup: "+cleanupError.message:"Content permanently deleted.","success");await loadSubmissions();
+ }catch(error){console.error(error);say(error.message||"Unable to delete this content. Please try again.","error");button.disabled=false;button.textContent="Delete permanently";}
 }
 async function loadAnalytics(){
  const {data,error}=await supabase.rpc("publisher_dashboard_analytics");
