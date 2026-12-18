@@ -54,7 +54,7 @@ async function editSubmission(id){const s=submissions.find(x=>x.id===id);if(!s||
 async function loadSubmissions(){
  const {data,error}=await supabase.from("movie_submissions").select("*").eq("publisher_id",user.id).order("created_at",{ascending:false});
  if(error){$("#submission-list").innerHTML='<div class="empty-state">Unable to load submissions. Please refresh.</div>';console.error(error);return;}
- submissions=data||[];const count=s=>submissions.filter(x=>x.status===s).length;
+ submissions=(data||[]).filter(x=>!String(x.rejection_reason||"").toLowerCase().includes("content permanently deleted"));const count=s=>submissions.filter(x=>x.status===s).length;
  $("#pub-total").textContent=submissions.length.toString().padStart(2,"0");$("#pub-pending").textContent=count("pending").toString().padStart(2,"0");$("#pub-approved").textContent=count("approved").toString().padStart(2,"0");$("#pub-rejected").textContent=count("rejected").toString().padStart(2,"0");
  const node=$("#submission-list");if(!submissions.length){node.innerHTML='<div class="empty-state">No submissions yet. Your first film starts here.</div>';return;}
  node.innerHTML=submissions.map(s=>'<article class="submission-item"><div class="submission-info"><div class="submission-thumb">✦</div><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.producer)+' · '+new Date(s.created_at).toLocaleDateString()+(s.approved_release_at?' · Release '+new Date(s.approved_release_at).toLocaleDateString():"")+'</p><span class="submission-status '+esc(s.status)+'">'+statusText(s.status)+'</span>'+(s.rejection_reason?'<p class="rejection-note">Admin note: '+esc(s.rejection_reason)+'</p>':'')+'</div></div><div class="submission-actions">'+(["draft","rejected"].includes(s.status)?'<button type="button" data-edit="'+s.id+'">Edit & resubmit</button>':'')+((["draft","pending","rejected"].includes(s.status)||s.status==="approved"&&s.movie_id)?'<button type="button" class="submission-delete" data-delete-submission="'+s.id+'">Delete</button>':'')+'</div></article>').join("");
@@ -65,6 +65,7 @@ async function loadSubmissions(){
 async function deleteOwnSubmission(id,button){
  const s=submissions.find(x=>x.id===id);if(!s)return;
  const published=s.status==="approved"&&s.movie_id;
+ if(!published&&submissions.some(x=>x.parent_submission_id===id)){say("Delete the linked episode submissions first, then delete this series.","error");return;}
  const warning=published?"This permanently removes the published title from OAFLIX.":"This permanently removes your unapproved submission and its uploaded files.";
  if(!confirm('Delete "'+s.title+'" ? '+warning+' This cannot be undone.'))return;
  button.disabled=true;button.textContent="Deleting…";
