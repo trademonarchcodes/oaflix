@@ -1,4 +1,4 @@
-import { openContentEditor } from "./content-edit.js";
+import { openContentEditor } from "./content-edit.js?v=20261218-trailer-review";
 import { supabase } from "./supabase-client.js";
 import * as tus from "https://esm.sh/tus-js-client@4.3.1";
 const $=s=>document.querySelector(s), form=$("#submission-form"), feedback=$("#publisher-feedback");

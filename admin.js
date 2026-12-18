@@ -1,4 +1,4 @@
-import { openContentEditor } from "./content-edit.js";
+import { openContentEditor } from "./content-edit.js?v=20261218-trailer-review";
 import { supabase } from "./supabase-client.js";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const page=location.pathname.split("/").pop()||"admin.html";
