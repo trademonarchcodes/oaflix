@@ -1,3 +1,4 @@
+import { openContentEditor } from "./content-edit.js";
 import { supabase } from "./supabase-client.js";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const page=location.pathname.split("/").pop()||"admin.html";
@@ -58,10 +59,11 @@ function ensureLoadBanner(){let n=$("#workspace-load-error");if(!n){n=document.c
 function setText(id,value){const n=$("#"+id);if(n)n.textContent=String(value).padStart(id.startsWith("stat-")?2:1,"0");}
 function contentActions(kind,item,normal=""){
  const id=esc(item.id);
- return (item.archived_at?"":normal)+' <button class="table-action" data-trash-kind="'+kind+'" data-trash-id="'+id+'">'+(item.archived_at?"Restore":"Move to Trash")+'</button> <button class="table-action delete-action" data-permanent-kind="'+kind+'" data-permanent-id="'+id+'">Delete permanently</button>';
+ return (item.archived_at?"":normal+' <button class="table-action" data-edit-content-kind="'+kind+'" data-edit-content-id="'+id+'">Edit details / media</button>')+' <button class="table-action" data-trash-kind="'+kind+'" data-trash-id="'+id+'">'+(item.archived_at?"Restore":"Move to Trash")+'</button> <button class="table-action delete-action" data-permanent-kind="'+kind+'" data-permanent-id="'+id+'">Delete permanently</button>';
 }
 function wireContentActions(node){
  if(!node)return;
+ node.querySelectorAll("[data-edit-content-kind]").forEach(b=>b.addEventListener("click",()=>openContentEditor(b.dataset.editContentId,b.dataset.editContentKind==="movie",refresh)));
  node.querySelectorAll("[data-trash-kind]").forEach(b=>b.addEventListener("click",()=>manageArchive(b.dataset.trashKind,b.dataset.trashId,b)));
  node.querySelectorAll("[data-permanent-kind]").forEach(b=>b.addEventListener("click",()=>deleteContent(b.dataset.permanentKind,b.dataset.permanentId,b)));
 }
@@ -79,7 +81,7 @@ function renderMovies(){
  const list=movies.filter(m=>(filter==="trash"?!!m.archived_at:!m.archived_at&&(filter==="all"||(filter==="live"&&m.is_published&&(!m.release_date||new Date(m.release_date)<=new Date()))||(filter==="upcoming"&&m.is_published&&m.release_date&&new Date(m.release_date)>new Date())||(filter==="draft"&&!m.is_published)))&&(!query||[m.title,m.producer].some(v=>String(v||"").toLowerCase().includes(query))));
  const state=m=>status(m.archived_at?"Trash":m.is_published?(m.release_date&&new Date(m.release_date)>new Date()?"upcoming":"approved"):"draft");
  const feature=m=>m.archived_at?"":'<button class="table-action '+(m.is_featured?"featured":"")+'" data-feature="'+esc(m.id)+'">'+(m.is_featured?"★ Featured":"☆ Feature")+'</button>';
- const edit=m=>'<button class="table-action" data-edit-movie="'+esc(m.id)+'">Edit</button>';
+ const edit=m=>'<button class="table-action" data-edit-movie="'+esc(m.id)+'">Release settings</button>';
  if(table)table.innerHTML=list.length?list.map(m=>'<tr><td><div class="table-title">'+esc(m.title)+'</div><div class="table-sub">'+esc((m.genres||[]).join(" · "))+'</div></td><td>'+esc(m.producer||"—")+'</td><td>'+dateText(m.release_date)+'</td><td>'+state(m)+'</td><td>'+feature(m)+'</td><td>'+contentActions("movie",m,edit(m))+'</td></tr>').join(""):'<tr><td colspan="6" class="empty-cell">No titles match this filter.</td></tr>';
  if(grid)grid.innerHTML=list.length?list.map(m=>'<article class="film-tile"><div class="film-tile-art">'+esc((m.title||"OAFLIX").slice(0,2).toUpperCase())+'</div><div class="film-tile-body"><h3>'+esc(m.title)+'</h3><p>'+esc(m.producer||"OAFLIX ORIGINAL")+' · '+dateText(m.release_date)+'</p>'+state(m)+'<div class="film-tile-actions">'+contentActions("movie",m,edit(m)+" "+feature(m))+'</div></div></article>').join(""):'<div class="empty-state"><strong>No titles match this filter.</strong></div>';
  for(const node of [table,grid])if(node){node.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>toggleFeatured(b.dataset.feature)));node.querySelectorAll("[data-edit-movie]").forEach(b=>b.addEventListener("click",()=>openMovieEdit(b.dataset.editMovie)));wireContentActions(node);}
