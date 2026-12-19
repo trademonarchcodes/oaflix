@@ -42,7 +42,7 @@ test("installed app loads the existing authentication and viewer interface", asy
   for (const path of ["/auth.html","/dashboard.html"]) {
     await launchViewer({location:{pathname:path,replace(){throw Error("Unexpected redirect");}},navigator:phone,matchMedia:standalone,document:doc,loadModule:x=>modules.push(x)});
   }
-  assert.deepEqual(modules,["./auth.js?v=20261219-native-auth","./profile.js?v=20261219-native-app","./dashboard.js?v=20261219-lettering"]);
+  assert.deepEqual(modules,["./auth.js?v=20261219-native-auth","./profile.js?v=approved-glossy-o","./dashboard.js?v=20261219-lettering"]);
 });
 test("protected pages use installed-mode bootstrap and public links do not open login", () => {
   const read=f=>readFileSync(new URL("../"+f,import.meta.url),"utf8");
@@ -63,7 +63,7 @@ test("installed login uses the SwiftUI-inspired screen, not public website style
   const read=f=>readFileSync(new URL("../"+f,import.meta.url),"utf8");
   const source=read("auth.html"),css=read("auth-native.css");
   assert.match(source,/class="native-auth"/);
-  assert.match(source,/src="\/assets\/brand\/ios-viewer-brand\.png"/);
+  assert.match(source,/src="\/assets\/brand\/ios-viewer-brand\.png\?v=approved-glossy-o"/);
   assert.match(source,/class="native-auth-wordmark">OAFLIX/);
   assert.match(source,/viewport-fit=cover/);
   assert.match(source,/id="toggle-password" aria-label="Show password"/);
@@ -74,3 +74,14 @@ test("installed login uses the SwiftUI-inspired screen, not public website style
 });
 
 
+
+
+test("Viewer screens consistently reference the approved glossy red O and keep launcher separate", () => {
+ const read=f=>readFileSync(new URL("../"+f,import.meta.url),"utf8");
+ for (const name of ["auth","dashboard","member-discover","member-top10","member-new-releases","member-coming-soon","member-reminders","index","download","films","privacy","terms","team"]) {
+   const source=read(name+".html"); assert.match(source,/\/assets\/brand\/ios-viewer-brand\.png\?v=approved-glossy-o/);
+   assert.doesNotMatch(source,/assets\/brand\/(?:oaflix-red-o\.jpg|oaflix-logo\.png)/);
+ }
+ assert.match(read("download.html"),/class="app-mark"><img src="\/assets\/install\/launcher-android-180\.png"/);
+ assert.match(read("profile.js"),/\/assets\/brand\/ios-viewer-brand\.png\?v=approved-glossy-o/);
+});
