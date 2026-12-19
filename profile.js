@@ -37,6 +37,11 @@ function createModal(){
 }
 
 function buildSidebar(){
+  if(document.body.dataset.viewerShell==="native"){
+    document.querySelectorAll(".profile-open").forEach(b=>b.addEventListener("click",openProfile));
+    document.querySelectorAll(".profile-signout").forEach(b=>b.addEventListener("click",signOut));
+    return;
+  }
   if(isMember){
     document.body.classList.add("member-shell");
     const aside=document.createElement("aside");
@@ -153,4 +158,5 @@ async function init(){
   supabase.auth.onAuthStateChange((event,s)=>{if(event==="SIGNED_OUT"||!s?.user)location.replace("auth.html?mode=signin");});
 }
 init();
+
 

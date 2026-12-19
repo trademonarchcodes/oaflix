@@ -1,21 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080910">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080910">
 <meta name="description" content="Discover new releases, top ten favourites and upcoming films on OAFLIX.">
 <title>OAFLIX — Discover Something Extraordinary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/brand/oaflix-red-o.jpg?v=20261215-red"><link rel="stylesheet" href="dashboard.css?v=20261219-web-viewer"><link rel="stylesheet" href="profile.css?v=20261213-sidebar-fast">
-<link rel="prefetch" href="member-discover.html"><link rel="prefetch" href="member-top10.html"><link rel="prefetch" href="member-new-releases.html"><link rel="prefetch" href="member-coming-soon.html"><link rel="prefetch" href="member-reminders.html"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/install/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OAFLIX"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>html:not(.oaflix-app-ready) body{visibility:hidden}</style></head>
-<body data-member-page="home">
+<link rel="prefetch" href="member-discover.html"><link rel="prefetch" href="member-top10.html"><link rel="prefetch" href="member-new-releases.html"><link rel="prefetch" href="member-coming-soon.html"><link rel="prefetch" href="member-reminders.html"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/install/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OAFLIX"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>html:not(.oaflix-app-ready) body{visibility:hidden}</style><link rel="stylesheet" href="viewer-native.css?v=20261219-app"></head>
+<body data-member-page="home" data-viewer-shell="native">
 <div class="dashboard-loader" id="dashboard-loader" role="status" aria-live="polite"><div class="loader-mark" aria-hidden="true">O</div><div class="loader-spinner" aria-hidden="true"></div><p class="loader-title">Preparing your cinema</p><p class="loader-copy" id="loader-copy">Loading your OAFLIX experience…</p></div>
 <header class="dash-nav">
 <a class="dash-brand" href="dashboard.html" aria-label="OAFLIX home"><img src="assets/brand/oaflix-red-o.jpg?v=20261215-red" alt="OAFLIX"></a>
 <nav aria-label="Main navigation"><a class="nav-active" href="#home">Home</a><a href="#top10">Top 10</a><a href="#new-releases">New releases</a><a href="#coming-soon">Coming soon</a></nav>
 <div class="dash-account"><button class="icon-button" id="focus-search" type="button" aria-label="Search">⌕</button><span class="account-avatar" aria-hidden="true">O</span><span id="user-email">My OAFLIX</span><button id="signout" type="button">Sign out</button></div>
 </header>
-<main id="home">
+<main id="home" hidden>
+<div id="viewer-genres" class="viewer-chips" aria-label="Browse genres"></div>
 <section class="dash-hero" id="featured-film" aria-label="Featured film" hidden>
 <div class="hero-image" id="hero-image"></div><div class="hero-gradient"></div>
 <div class="hero-content">
@@ -29,11 +30,12 @@
 <div class="hero-controls"><button id="hero-prev" aria-label="Previous featured film" type="button">←</button><span id="hero-counter">01 / 01</span><button id="hero-next" aria-label="Next featured film" type="button">→</button></div>
 </section>
 
+<section class="catalog-section viewer-rail" id="continue-watching"><h2>Continue Watching</h2><div class="catalog-grid" id="continue-list"></div></section>
 <section class="catalog-section discovery-search" id="discover">
 <div class="section-heading"><div><p class="section-kicker">FIND YOUR NEXT FAVOURITE</p><h2>Search the <em>whole catalogue.</em></h2><p class="section-subtitle">Titles, genres, producers and more.</p></div></div>
 <label class="search-box global-search"><span>⌕</span><input id="catalog-search" type="search" placeholder="Try a movie title, genre or producer…" autocomplete="off"></label>
 <label class="search-filters genre-filter" for="genre-filter"><span>Filter by genre</span><select id="genre-filter"><option value="all">All genres</option></select></label>
-<p class="catalog-status" id="search-status" aria-live="polite">Search across all published OAFLIX titles.</p>
+<div id="viewer-types" class="viewer-chips" aria-label="Content type"><button data-type="all" type="button" aria-pressed="true">All</button><button data-type="movie" type="button">Movies</button><button data-type="series" type="button">Series</button><button data-type="documentary" type="button">Documentaries</button><button data-type="short_film" type="button">Short films</button><button data-type="short_clip" type="button">Shorts</button><button data-type="animation" type="button">Animation</button><button data-type="sermon" type="button">Sermons</button><button data-type="course" type="button">Courses</button></div><p class="catalog-status" id="search-status" aria-live="polite">Search across all published OAFLIX titles.</p>
 <div class="catalog-grid search-results-grid" id="search-results"></div><div class="empty-state" id="search-empty" hidden>No matching titles yet. Try a different search.</div>
 </section>
 
@@ -57,7 +59,15 @@
 <div class="section-heading"><div><p class="section-kicker">DON'T MISS THE PREMIERE</p><h2>Your <em>reminders.</em></h2></div></div>
 <div class="reminder-list" id="reminder-list"></div><div class="empty-state" id="reminder-empty">No reminders yet. Find a coming-soon film and tap “Remind me”.</div>
 </section>
+<div id="viewer-rails"></div>
+<section class="catalog-section" id="shorts-panel" hidden><h2>Shorts</h2><div class="catalog-grid" id="shorts-list"></div><p class="empty-state" id="shorts-empty">No shorts available yet.</p></section>
+<section class="catalog-section" id="favorites-panel" hidden><h2>My List</h2><div class="catalog-grid" id="favorites-list"></div><p class="empty-state" id="favorites-empty">Tap the heart on a title to save it here.</p></section>
+<section class="catalog-section" id="profile-panel" hidden><h2>Profile</h2><div class="viewer-profile-card"><img class="profile-mini-avatar" alt=""><div><strong class="profile-mini-name">Your profile</strong><button class="profile-open" type="button">Edit profile and password ›</button></div></div><div class="viewer-settings">
+<button id="viewer-history" type="button">Watch history <span>›</span></button><button id="viewer-notifications" type="button">Notifications <span id="viewer-unread">›</span></button><button id="viewer-reminders" type="button">Release reminders <span>›</span></button><button id="viewer-preferences" type="button">Notification preferences <span>›</span></button><a href="mailto:oaflixofficial@gmail.com">Help &amp; feedback <span>›</span></a><a href="privacy.html">Privacy <span>›</span></a><a href="terms.html">Terms <span>›</span></a><button class="profile-signout" type="button">Sign out <span>›</span></button></div></section>
+<section class="catalog-section" id="viewer-inbox" hidden><h2 id="viewer-inbox-title">Notifications</h2><button id="viewer-inbox-back" type="button">‹ Profile</button><div id="viewer-inbox-body"></div></section>
 </main>
+<nav id="viewer-tabs" aria-label="OAFLIX tabs" hidden>
+<button type="button" data-tab="home" aria-selected="true"><span aria-hidden="true">⌂</span>Home</button><button type="button" data-tab="shorts" aria-selected="false"><span aria-hidden="true">▣</span>Shorts</button><button type="button" data-tab="discover" aria-selected="false"><span aria-hidden="true">⌕</span>Discover</button><button type="button" data-tab="favorites" aria-selected="false"><span aria-hidden="true">♡</span>My List</button><button type="button" data-tab="profile" aria-selected="false"><span aria-hidden="true">◎</span>Profile</button></nav>
 <dialog class="movie-detail-dialog" id="movie-dialog"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close details">×</button><div class="oa-player-shell" id="oa-player-shell">
 <video class="dialog-player" id="dialog-player" playsinline webkit-playsinline preload="metadata" controlslist="nodownload" crossorigin="anonymous" hidden></video>
 <div class="oa-player-shade" id="oa-player-shade"></div>
@@ -72,5 +82,6 @@
 </div></div>
 <section class="detail-hero"><div class="dialog-art" id="dialog-art"></div><div class="detail-hero-shade"></div><div class="detail-hero-content"><p class="section-kicker" id="dialog-kicker">OAFLIX FILM</p><h2 id="dialog-title"></h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><div class="dialog-actions"><button id="dialog-play" class="detail-play-button" type="button" disabled>▶ Play</button><button id="dialog-like" type="button">♡ Like</button><button id="dialog-remind" type="button">◷ Remind me</button></div></div></section><div class="dialog-body"><div class="detail-facts" id="dialog-facts"></div><div class="series-episode-list" id="dialog-episodes" hidden></div><p class="playback-note" id="dialog-note"></p></div></dialog>
 <footer class="oaflix-footer"><span class="footer-brand">OAFLIX · AI STORIES. INFINITE WORLDS.</span><a href="index.html">About OAFLIX</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><div class="footer-social" aria-label="Contact OAFLIX"><a class="footer-social-link footer-email" href="mailto:oaflixofficial@gmail.com" aria-label="Email OAFLIX support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email Support</span></a><a class="footer-social-link footer-x" href="https://x.com/watchOAFLIX" target="_blank" rel="noopener noreferrer" aria-label="Follow OAFLIX on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" fill="currentColor"/></svg><span>Follow on X</span></a></div><small class="footer-copyright">© <span id="year"></span> OAFLIX</small><small class="footer-credit">Designed &amp; Developed by <a href="https://devlyon.pages.dev" target="_blank" rel="noopener noreferrer">DEVLYON</a></small></footer>
-<script type="module" src="/viewer-entry.mjs?v=20261219-installed"></script>
+<script type="module" src="/viewer-entry.mjs?v=20261219-native-app"></script>
 </body></html>
+

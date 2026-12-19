@@ -6,7 +6,7 @@ import * as access from "../viewer-access.mjs";
 const root=new URL("../",import.meta.url);
 const read=path=>readFileSync(new URL(path,root),"utf8");
 class Element {
-  constructor(){this.dataset={};this.style={};this.value="";this.hidden=false;this.open=false;this.paused=true;this.listeners={};this.children=[];this.classList={add(){},remove(){},toggle(){}};}
+  constructor(){this.dataset={};this.style={};this.value="";this.hidden=false;this.open=false;this.paused=true;this.listeners={};this.children=[];this.options=[];this.classList={add(){},remove(){},toggle(){}};}
   querySelector(){return new Element();}
   querySelectorAll(){return [];}
   addEventListener(name,fn){(this.listeners[name]??=[]).push(fn);}
@@ -16,7 +16,7 @@ class Element {
   pause(){this.paused=true;}
   play(){this.paused=false;this.dispatch("play");return Promise.resolve();}
   load(){} removeAttribute(name){delete this[name];} setAttribute(name,value){this[name]=value;} getAttribute(name){return this[name]??null;}
-  appendChild(child){this.children.push(child);} scrollIntoView(){} remove(){} focus(){}
+  appendChild(child){this.children.push(child);} add(option){this.options.push(option);} scrollIntoView(){} remove(){} focus(){}
 }
 const base={is_published:true,moderation_status:"approved",archived_at:null,release_date:"2020-01-01T00:00:00Z",content_type:"movie",video_path:"media",title:"Fixture",genres:[]};
 const catalogue=[
@@ -27,7 +27,7 @@ const catalogue=[
  {...base,id:"denied",video_path:"denied-media"},
  {...base,id:"draft",is_published:false,video_path:"draft-media"},
 ];
-function fixture({signedIn=true}={}){
+function fixture({signedIn=true,native=false}={}){
  const html=read("dashboard.html"),nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>[match[1],new Element()]));
  const calls={rpc:[],signed:[],queries:[],redirects:[]};
  const user={id:"fixture-user",email:"viewer@example.invalid"};
@@ -42,12 +42,12 @@ function fixture({signedIn=true}={}){
   async rpc(name,{p_movie_id}){calls.rpc.push(p_movie_id);return {data:p_movie_id!=="denied",error:null};},
   storage:{from(){return {async createSignedUrls(paths){calls.signed.push(...paths);return {data:paths.map(path=>({path,signedUrl:"https://fixture.invalid/"+path})),error:null};}};}}
  };
- const document={querySelector(selector){return nodes.get(selector.replace(/^#/,""))||null;},querySelectorAll(){return [];},body:{dataset:{memberPage:"home"}},createElement(){return new Element();}};
+ const document={querySelector(selector){return nodes.get(selector.replace(/^#/,""))||null;},querySelectorAll(){return [];},body:{dataset:{memberPage:"home",viewerShell:native?"native":undefined}},createElement(){return new Element();}};
  let playerOptions=null;
- const window={oaflixPlayer:{reset(){playerOptions=null;},setTitle(){},setMediaOptions(options){playerOptions=options;return options.qualities[0];}}};
+ const window={scrollTo(){},addEventListener(){},oaflixPlayer:{reset(){playerOptions=null;},setTitle(){},setMediaOptions(options){playerOptions=options;return options.qualities[0];}}};
  const context={...access,window,document,supabase,navigator:{userAgent:"iPhone",standalone:true},location:{replace:path=>calls.redirects.push(path)},localStorage:{getItem(){return null;},setItem(){}},initOaflixPlayer(){},console,setTimeout(){},setInterval(){},clearTimeout(){},alert(){}};
  const source=read("dashboard.js").replace(/^import .*;\s*$/gm,"");
- return {context,nodes,calls,getPlayerOptions:()=>playerOptions,run:()=>vm.runInNewContext("(async()=>{"+source+"\nreturn {openMovie,allMovies,clearPlayback};})()",context)};
+ return {context,nodes,calls,getPlayerOptions:()=>playerOptions,run:()=>vm.runInNewContext("(async()=>{"+source+"\nreturn {openMovie,allMovies,clearPlayback,selectTab,renderSearch,renderNative};})()",context)};
 }
 test("all six catalogue pages have every player ID and no duplicate IDs",()=>{
  const files=["dashboard.html","member-discover.html","member-top10.html","member-new-releases.html","member-coming-soon.html","member-reminders.html"];
@@ -120,4 +120,19 @@ test("installed Viewer signup stays inside app while awaiting email verification
  assert.deepEqual(redirects,[]);
  await nodes.get("resend-verification").listeners.click[0]();
  assert.equal(calls[1].options.emailRedirectTo,calls[0].options.emailRedirectTo);
+});
+
+
+test("native shell loads real catalogue and switches app tabs without website navigation",async()=>{
+ const f=fixture({native:true});const v=await f.run();
+ assert.equal(f.nodes.get("viewer-tabs").hidden,false);
+ assert.equal(f.nodes.get("featured-film").hidden,false);
+ assert.match(f.nodes.get("hero-title").textContent,/Fixture/);
+ assert.match(f.nodes.get("viewer-rails").innerHTML,/Movies/);
+ assert.equal(f.nodes.get("discover").hidden,true);
+ v.selectTab("discover");assert.equal(f.nodes.get("discover").hidden,false);assert.equal(f.nodes.get("featured-film").hidden,true);
+ v.selectTab("favorites");assert.equal(f.nodes.get("favorites-panel").hidden,false);
+ v.selectTab("profile");assert.equal(f.nodes.get("profile-panel").hidden,false);
+ assert.ok(f.calls.queries.includes("watch_progress"));assert.ok(f.calls.queries.includes("viewer_notifications"));
+ await v.openMovie("released");assert.deepEqual(f.calls.rpc,["released"]);
 });
