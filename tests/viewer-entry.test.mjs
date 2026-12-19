@@ -42,7 +42,7 @@ test("installed app loads the existing authentication and viewer interface", asy
   for (const path of ["/auth.html","/dashboard.html"]) {
     await launchViewer({location:{pathname:path,replace(){throw Error("Unexpected redirect");}},navigator:phone,matchMedia:standalone,document:doc,loadModule:x=>modules.push(x)});
   }
-  assert.deepEqual(modules,["./auth.js?v=20261219-native-auth","./profile.js?v=20261219-native-app","./dashboard.js?v=20261219-native-app"]);
+  assert.deepEqual(modules,["./auth.js?v=20261219-native-auth","./profile.js?v=20261219-native-app","./dashboard.js?v=20261219-lettering"]);
 });
 test("protected pages use installed-mode bootstrap and public links do not open login", () => {
   const read=f=>readFileSync(new URL("../"+f,import.meta.url),"utf8");
@@ -72,4 +72,5 @@ test("installed login uses the SwiftUI-inspired screen, not public website style
   for (const value of ["#080808","#181818","#e50914","font-size: 40px","font-size: 34px","border-radius: 10px","env(safe-area-inset-top"]) assert.ok(css.includes(value),value);
   assert.ok(readFileSync(new URL("../assets/brand/ios-viewer-brand.png",import.meta.url)).length>1000);
 });
+
 

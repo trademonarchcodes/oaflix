@@ -6,7 +6,7 @@ import * as access from "../viewer-access.mjs";
 const root=new URL("../",import.meta.url);
 const read=path=>readFileSync(new URL(path,root),"utf8");
 class Element {
-  constructor(){this.dataset={};this.style={};this.value="";this.hidden=false;this.open=false;this.paused=true;this.listeners={};this.children=[];this.options=[];this.classList={add(){},remove(){},toggle(){}};}
+  constructor(){this.dataset={};this.style={};this.value="";this.hidden=false;this.open=false;this.paused=true;this.listeners={};this.children=[];this.options=[];this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle(){}};}
   querySelector(){return new Element();}
   querySelectorAll(){return [];}
   addEventListener(name,fn){(this.listeners[name]??=[]).push(fn);}
@@ -27,9 +27,9 @@ const catalogue=[
  {...base,id:"denied",video_path:"denied-media"},
  {...base,id:"draft",is_published:false,video_path:"draft-media"},
 ];
-function fixture({signedIn=true,native=false}={}){
+function fixture({signedIn=true,native=false,reducedMotion=false,holdReveal=false}={}){
  const html=read("dashboard.html"),nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>[match[1],new Element()]));
- const calls={rpc:[],signed:[],queries:[],redirects:[]};
+ const calls={rpc:[],signed:[],queries:[],redirects:[],timers:[]};
  const user={id:"fixture-user",email:"viewer@example.invalid"};
  class Query{
   constructor(table){this.table=table;this.filters=[];calls.queries.push(table);}
@@ -37,17 +37,17 @@ function fixture({signedIn=true,native=false}={}){
   then(resolve,reject){let data=this.table==="movies"?catalogue.filter(item=>this.filters.every(([k,v])=>item[k]===v)):[];
    return Promise.resolve({data:this.single?null:data,error:null}).then(resolve,reject);}
  }
- const supabase={auth:{async getSession(){return {data:{session:signedIn?{user}:null},error:null};},async getUser(){return {data:{user:signedIn?user:null},error:null};},onAuthStateChange(){}},
+ const supabase={auth:{async getSession(){return {data:{session:signedIn?{user}:null},error:null};},async getUser(){return {data:{user:signedIn?user:null},error:null};},onAuthStateChange(callback){if(native)callback("INITIAL_SESSION",signedIn?{user}:null);}},
   from:table=>new Query(table),
   async rpc(name,{p_movie_id}){calls.rpc.push(p_movie_id);return {data:p_movie_id!=="denied",error:null};},
   storage:{from(){return {async createSignedUrls(paths){calls.signed.push(...paths);return {data:paths.map(path=>({path,signedUrl:"https://fixture.invalid/"+path})),error:null};}};}}
  };
  const document={querySelector(selector){return nodes.get(selector.replace(/^#/,""))||null;},querySelectorAll(){return [];},body:{dataset:{memberPage:"home",viewerShell:native?"native":undefined}},createElement(){return new Element();}};
- let playerOptions=null;
- const window={scrollTo(){},addEventListener(){},oaflixPlayer:{reset(){playerOptions=null;},setTitle(){},setMediaOptions(options){playerOptions=options;return options.qualities[0];}}};
- const context={...access,window,document,supabase,navigator:{userAgent:"iPhone",standalone:true},location:{replace:path=>calls.redirects.push(path)},localStorage:{getItem(){return null;},setItem(){}},initOaflixPlayer(){},console,setTimeout(){},setInterval(){},clearTimeout(){},alert(){}};
+ let playerOptions=null,finishReveal=null;
+ const window={matchMedia:()=>({matches:reducedMotion}),scrollTo(){},addEventListener(){},oaflixPlayer:{reset(){playerOptions=null;},setTitle(){},setMediaOptions(options){playerOptions=options;return options.qualities[0];}}};
+ const context={...access,window,document,supabase,navigator:{userAgent:"iPhone",standalone:true},location:{replace:path=>calls.redirects.push(path)},localStorage:{getItem(){return null;},setItem(){}},initOaflixPlayer(){},console,setTimeout(fn,ms){calls.timers.push(ms);if(holdReveal&&ms>3000)finishReveal=fn;else fn();},setInterval(){},clearTimeout(){},alert(){}};
  const source=read("dashboard.js").replace(/^import .*;\s*$/gm,"");
- return {context,nodes,calls,getPlayerOptions:()=>playerOptions,run:()=>vm.runInNewContext("(async()=>{"+source+"\nreturn {openMovie,allMovies,clearPlayback,selectTab,renderSearch,renderNative};})()",context)};
+ return {context,nodes,calls,finishReveal:()=>finishReveal?.(),getPlayerOptions:()=>playerOptions,run:()=>vm.runInNewContext("(async()=>{"+source+"\nreturn {openMovie,allMovies,clearPlayback,selectTab,renderSearch,renderNative};})()",context)};
 }
 test("all six catalogue pages have every player ID and no duplicate IDs",()=>{
  const files=["dashboard.html","member-discover.html","member-top10.html","member-new-releases.html","member-coming-soon.html","member-reminders.html"];
@@ -135,4 +135,40 @@ test("native shell loads real catalogue and switches app tabs without website na
  v.selectTab("profile");assert.equal(f.nodes.get("profile-panel").hidden,false);
  assert.ok(f.calls.queries.includes("watch_progress"));assert.ok(f.calls.queries.includes("viewer_notifications"));
  await v.openMovie("released");assert.deepEqual(f.calls.rpc,["released"]);
+});
+
+
+test("installed cold launch waits for the original lettering before redirecting to sign-in",async()=>{
+ const f=fixture({native:true,signedIn:false,holdReveal:true});
+ const running=f.run();
+ await Promise.resolve();
+ assert.ok(f.calls.timers.some(ms=>ms>3000&&ms<=3500));
+ assert.deepEqual(f.calls.redirects,[]);
+ f.finishReveal();await running;
+ assert.deepEqual(f.calls.redirects,["auth.html?mode=signin"]);
+ assert.deepEqual(f.calls.queries,[]);
+});
+test("reduced-motion launch does not wait for the lettering",async()=>{
+ const f=fixture({native:true,signedIn:false,reducedMotion:true,holdReveal:true});
+ await f.run();assert.deepEqual(f.calls.redirects,["auth.html?mode=signin"]);assert.ok(!f.calls.timers.some(ms=>ms>3000));
+});
+test("native dashboard loader is the six-letter Android reveal, not the website spinner",()=>{
+ const html=read("dashboard.html"),css=read("viewer-native.css");
+ const loader=html.match(/<div class="dashboard-loader viewer-letter-reveal"[\s\S]*?<\/p><\/div>/)?.[0];
+ assert.ok(loader);
+ assert.deepEqual([...loader.matchAll(/<span>([A-Z])<\/span>/g)].map(m=>m[1]),[..."OAFLIX"]);
+ assert.doesNotMatch(loader,/loader-spinner|Preparing your cinema/);
+ for(let i=0;i<6;i++)assert.ok(css.includes("animation-delay: "+(i*115)+"ms"));
+ assert.match(css,/background: #000/);assert.match(css,/prefers-reduced-motion: reduce/);
+});
+
+test("authenticated dashboard keeps the completed OAFLIX wordmark visible until the reveal ends",async()=>{
+ const f=fixture({native:true,holdReveal:true});
+ const running=f.run();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(f.nodes.get("dashboard-loader").classes.has("is-hidden"),false);
+ assert.ok(f.calls.queries.includes("movies"));
+ f.finishReveal();await running;
+ assert.equal(f.nodes.get("dashboard-loader").classes.has("is-hidden"),true);
+ assert.equal(f.nodes.get("viewer-tabs").hidden,false);
 });

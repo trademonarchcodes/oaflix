@@ -28,12 +28,16 @@ export async function launchViewer({ location, navigator, matchMedia, document, 
     return;
   }
   if (route.load) {
+    if (route.load === "member" && document.body?.dataset.viewerShell === "native") {
+      document.documentElement.dataset.viewerRevealStartedAt = String(Date.now());
+    }
     document.documentElement.classList.add("oaflix-app-ready");
     if (route.load === "auth") await loadModule("./auth.js?v=20261219-native-auth");
-    else await Promise.all([loadModule("./profile.js?v=20261219-native-app"), loadModule("./dashboard.js?v=20261219-native-app")]);
+    else await Promise.all([loadModule("./profile.js?v=20261219-native-app"), loadModule("./dashboard.js?v=20261219-lettering")]);
   }
 }
 if (typeof window !== "undefined" && typeof document !== "undefined") {
   await launchViewer({ location: window.location, navigator: window.navigator, matchMedia: window.matchMedia?.bind(window), document });
 }
+
 
