@@ -45,7 +45,7 @@ function fixture({signedIn=true}={}){
  const document={querySelector(selector){return nodes.get(selector.replace(/^#/,""))||null;},querySelectorAll(){return [];},body:{dataset:{memberPage:"home"}},createElement(){return new Element();}};
  let playerOptions=null;
  const window={oaflixPlayer:{reset(){playerOptions=null;},setTitle(){},setMediaOptions(options){playerOptions=options;return options.qualities[0];}}};
- const context={...access,window,document,supabase,location:{replace:path=>calls.redirects.push(path)},localStorage:{getItem(){return null;},setItem(){}},initOaflixPlayer(){},console,setTimeout(){},setInterval(){},clearTimeout(){},alert(){}};
+ const context={...access,window,document,supabase,navigator:{userAgent:"iPhone",standalone:true},location:{replace:path=>calls.redirects.push(path)},localStorage:{getItem(){return null;},setItem(){}},initOaflixPlayer(){},console,setTimeout(){},setInterval(){},clearTimeout(){},alert(){}};
  const source=read("dashboard.js").replace(/^import .*;\s*$/gm,"");
  return {context,nodes,calls,getPlayerOptions:()=>playerOptions,run:()=>vm.runInNewContext("(async()=>{"+source+"\nreturn {openMovie,allMovies,clearPlayback};})()",context)};
 }
@@ -84,7 +84,7 @@ test("web auth uses the existing sign-in method without changing signup verifica
  nodes.get("auth-email").value="viewer@example.invalid";nodes.get("auth-password").value="fixture";
  const redirects=[],calls=[];
  const document={querySelector(selector){if(selector.startsWith("#"))return nodes.get(selector.slice(1));return new Element();}};
- const context={document,location:{search:"?mode=signin",href:"https://fixture.invalid/auth.html?mode=signin",replace:path=>redirects.push(path)},URL,URLSearchParams,
+ const context={document,navigator:{userAgent:"iPhone",standalone:true},location:{search:"?mode=signin",href:"https://fixture.invalid/auth.html?mode=signin",replace:path=>redirects.push(path)},URL,URLSearchParams,
   supabase:{auth:{async signInWithPassword(value){calls.push(value);return {data:{session:{},user:{}},error:null};},async signUp(){throw Error("Signup must not run in sign-in mode");}}}};
  const source=read("auth.js").replace(/^import .*;\s*$/gm,"");
  vm.runInNewContext(source,context);
@@ -94,4 +94,24 @@ test("web auth uses the existing sign-in method without changing signup verifica
  assert.equal(calls.length,1);assert.equal(calls[0].email,"viewer@example.invalid");
  assert.deepEqual(redirects,["dashboard.html"]);
  assert.ok(source.includes('emailRedirectTo: downloadUrl'));
+});
+
+test("installed Viewer signup stays inside app while awaiting email verification",async()=>{
+ const html=read("auth.html"),nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>[match[1],new Element()]));
+ const form=nodes.get("auth-form");form.reportValidity=()=>true;
+ nodes.get("auth-email").value="new-viewer@example.invalid";nodes.get("auth-password").value="fixture-password";
+ nodes.get("terms-consent").checked=true;
+ const redirects=[],calls=[];
+ const domNodes=new Map();
+ const document={querySelector(selector){if(selector.startsWith("#"))return nodes.get(selector.slice(1));if(!domNodes.has(selector))domNodes.set(selector,new Element());return domNodes.get(selector);}};
+ const context={document,navigator:{userAgent:"iPhone",standalone:true},location:{search:"?mode=signup",href:"https://fixture.invalid/auth.html?mode=signup",replace:path=>redirects.push(path)},URL,URLSearchParams,
+ supabase:{auth:{async signUp(value){calls.push(value);return {data:{session:null,user:{}},error:null};},async resend(value){calls.push(value);return {error:null};}}}};
+ vm.runInNewContext(read("auth.js").replace(/^import .*;\s*$/gm,""),context);
+ await form.listeners.submit[0]({preventDefault(){}});
+ assert.equal(calls[0].options.emailRedirectTo,"https://fixture.invalid/download.html?welcome=1");
+ assert.equal(form.hidden,true);assert.equal(nodes.get("email-verify-panel").hidden,false);
+ assert.equal(nodes.get("verify-email-address").textContent,"new-viewer@example.invalid");
+ assert.deepEqual(redirects,[]);
+ await nodes.get("resend-verification").listeners.click[0]();
+ assert.equal(calls[1].options.emailRedirectTo,calls[0].options.emailRedirectTo);
 });

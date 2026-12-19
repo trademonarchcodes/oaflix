@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/brand/oaflix-red-o.jpg?v=20261215-red">
   <link rel="stylesheet" href="styles.css?v=20261215-red">
   <link rel="stylesheet" href="auth-animation.css?v=20261215-red">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/install/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OAFLIX"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/install/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OAFLIX"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>html:not(.oaflix-app-ready) body{visibility:hidden}</style></head>
 <body class="auth-page">
   <header class="topbar auth-topbar">
     <a class="brand" href="index.html" aria-label="Back to OAFLIX"><img class="brand-logo" src="assets/brand/oaflix-red-o.jpg?v=20261215-red" alt="OAFLIX" width="284" height="104" fetchpriority="high" decoding="async"></a>
@@ -54,16 +54,16 @@
           <p class="verify-kicker">ONE QUICK STEP LEFT</p>
           <h2 id="verify-title">CHECK YOUR EMAIL!</h2>
           <p class="verify-lead">You're almost in.</p>
-          <p class="verify-copy">We've sent a verification link to <strong id="verify-email-address"></strong>. Confirm your email when you can. You can continue to the app download page now.</p>
+          <p class="verify-copy">We've sent a verification link to <strong id="verify-email-address"></strong>. Confirm your email, then return to OAFLIX to sign in.</p>
           <div class="verify-checklist">
             <p><span>01</span> Open the email from OAFLIX.</p>
             <p><span>02</span> Tap <strong>Confirm your email</strong>.</p>
-            <p><span>03</span> Download OAFLIX and sign in there.</p>
+            <p><span>03</span> Return to the OAFLIX app and sign in.</p>
           </div>
           <p class="verify-help"><strong>Can't find it?</strong> Check your Spam or Junk folder, and Gmail's Promotions tab too.</p>
           <button class="button button-primary verify-resend" id="resend-verification" type="button">Resend verification email <span>↗</span></button>
           <p class="verify-status" id="verify-status" role="status" aria-live="polite"></p>
-          <a class="button button-primary verify-resend" href="download.html">Continue to download OAFLIX <span>↗</span></a>
+          <a class="button button-primary verify-resend" href="auth.html?mode=signin">Back to sign in <span>↗</span></a>
           <button class="verify-change-email" id="verify-change-email" type="button">Use a different email address</button>
         </section>
         <p class="auth-legal" id="auth-switch">Already have an account? <a href="auth.html?mode=signin">Sign in</a></p>
@@ -78,6 +78,6 @@
       <div class="cinema-energy-line"></div><p class="cinema-caption">YOUR CINEMA. YOUR WORLD.</p>
     </div><button class="cinema-skip" id="cinema-skip" type="button">SKIP INTRO <span>↗</span></button>
   </div>
-  <script type="module" src="auth.js?v=20261219-web-viewer"></script>
+  <script type="module" src="/viewer-entry.mjs?v=20261219-installed"></script>
 </body>
 </html>

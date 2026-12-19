@@ -44,7 +44,7 @@ resendButton.addEventListener("click", async () => {
   resendButton.disabled = true;
   resendButton.textContent = "Sending…";
   verifyStatus.textContent = "";
-  const { error } = await supabase.auth.resend({ type: "signup", email: verificationEmail });
+  const { error } = await supabase.auth.resend({ type: "signup", email: verificationEmail, options: { emailRedirectTo: new URL("download.html?welcome=1", location.href).toString() } });
   resendButton.disabled = false;
   resendButton.innerHTML = "Resend verification email <span>↗</span>";
   verifyStatus.textContent = error ? error.message : "A fresh verification link has been sent. Check your inbox and Spam folder.";
@@ -93,7 +93,8 @@ form.addEventListener("submit", async event => {
       options: { emailRedirectTo: downloadUrl, data: {} }
     });
     if (error) throw error;
-    location.replace(data.session ? downloadUrl : downloadUrl.replace("welcome=1", "welcome=1&check-email=1"));
+    if (data.session) location.replace("dashboard.html");
+    else showVerification(address);
     return;
   } catch (error) {
     showMessage(error.message || (isSignIn ? "Sign-in failed. Please try again." : "We couldn't create your account. Please try again."), "error");
