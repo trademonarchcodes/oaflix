@@ -10,6 +10,10 @@ const resendButton = document.querySelector("#resend-verification");
 const verifyStatus = document.querySelector("#verify-status");
 const consentCheckbox = document.querySelector("#terms-consent");
 const isSignIn = new URLSearchParams(location.search).get("mode") === "signin";
+// Android visitors use the official app; keep the existing iPhone/iPad web sign-in flow.
+if (isSignIn && /Android/i.test(navigator.userAgent)) {
+  location.replace("download.html?platform=android");
+}
 let verificationEmail = "";
 let busy = false;
 
