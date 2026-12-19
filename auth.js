@@ -26,15 +26,14 @@ function setBusy(value) {
   busy = value;
   submit.disabled = value;
   submit.setAttribute("aria-busy", String(value));
-  submit.innerHTML = value ? (isSignIn ? "Signing in…" : "Creating your account…") : (isSignIn ? "Sign in <span>↗</span>" : "Create free account <span>↗</span>");
+  submit.textContent = value ? (isSignIn ? "Signing in…" : "Creating your account…") : (isSignIn ? "Sign in" : "Create account");
 }
 function showVerification(address) {
   verificationEmail = address;
   document.querySelector("#verify-email-address").textContent = address;
   verifyStatus.textContent = "";
   form.hidden = true;
-  document.querySelector(".auth-card-logo").hidden = true;
-  document.querySelector(".auth-card > .section-kicker").hidden = true;
+  document.querySelector("#auth-switch").hidden = true;
   document.querySelector("#auth-heading").hidden = true;
   document.querySelector("#auth-subheading").hidden = true;
   verifyPanel.hidden = false;
@@ -46,23 +45,28 @@ resendButton.addEventListener("click", async () => {
   verifyStatus.textContent = "";
   const { error } = await supabase.auth.resend({ type: "signup", email: verificationEmail, options: { emailRedirectTo: new URL("download.html?welcome=1", location.href).toString() } });
   resendButton.disabled = false;
-  resendButton.innerHTML = "Resend verification email <span>↗</span>";
+  resendButton.textContent = "Resend verification email";
   verifyStatus.textContent = error ? error.message : "A fresh verification link has been sent. Check your inbox and Spam folder.";
   verifyStatus.dataset.state = error ? "error" : "success";
 });
 document.querySelector("#verify-change-email").addEventListener("click", () => {
   verifyPanel.hidden = true;
   form.hidden = false;
-  document.querySelector(".auth-card-logo").hidden = false;
-  document.querySelector(".auth-card > .section-kicker").hidden = false;
+  document.querySelector("#auth-switch").hidden = false;
   document.querySelector("#auth-heading").hidden = false;
   document.querySelector("#auth-subheading").hidden = false;
   form.reset();
+  password.type = "password";
+  const toggle = document.querySelector("#toggle-password");
+  toggle.setAttribute("aria-pressed", "false");
+  toggle.setAttribute("aria-label", "Show password");
+  feedback.hidden = true;
 });
 document.querySelector("#toggle-password").addEventListener("click", event => {
   const reveal = password.type === "password";
   password.type = reveal ? "text" : "password";
-  event.currentTarget.textContent = reveal ? "Hide" : "Show";
+  event.currentTarget.setAttribute("aria-pressed", String(reveal));
+  event.currentTarget.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
 });
 form.addEventListener("submit", async event => {
   event.preventDefault();
@@ -104,15 +108,26 @@ form.addEventListener("submit", async event => {
 });
 if (isSignIn) {
   document.title = "Sign in — OAFLIX";
-  document.querySelector("#auth-heading").textContent = "Welcome back.";
-  document.querySelector("#auth-subheading").textContent = "Sign in with your OAFLIX Viewer account.";
+  document.querySelector("#auth-heading").textContent = "Welcome back";
+  document.querySelector("#auth-subheading").textContent = "Sign in with your existing OAFLIX account.";
   document.querySelector('label[for="auth-password"]').textContent = "Password";
   password.autocomplete = "current-password";
-  password.placeholder = "Your password";
+  password.placeholder = "Password";
   password.removeAttribute("minlength");
   document.querySelector("#consent-row").hidden = true;
   consentCheckbox.required = false;
-  document.querySelector("#auth-switch").innerHTML = 'New to OAFLIX? <a href="auth.html?mode=signup">Create a free account</a>';
-  setBusy(false);
+  document.querySelector("#auth-switch").innerHTML = '<a href="auth.html?mode=signup">Create an account</a>';
+} else {
+  document.title = "Create account — OAFLIX";
+  document.querySelector("#auth-heading").textContent = "Create your account";
+  document.querySelector("#auth-subheading").textContent = "Create a free OAFLIX account to start watching.";
+  document.querySelector('label[for="auth-password"]').textContent = "Create password";
+  password.autocomplete = "new-password";
+  password.placeholder = "Create a password (8+ characters)";
+  password.setAttribute("minlength", "8");
+  document.querySelector("#consent-row").hidden = false;
+  consentCheckbox.required = true;
+  document.querySelector("#auth-switch").innerHTML = 'Already have an account? <a href="auth.html?mode=signin">Sign in</a>';
 }
+setBusy(false);
 

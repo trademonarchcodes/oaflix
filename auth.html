@@ -2,82 +2,62 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080910">
-  <meta name="description" content="Create your free OAFLIX viewer account.">
-  <title>Join OAFLIX — AI Stories. Infinite Worlds.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/brand/oaflix-red-o.jpg?v=20261215-red">
-  <link rel="stylesheet" href="styles.css?v=20261215-red">
-  <link rel="stylesheet" href="auth-animation.css?v=20261215-red">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/install/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OAFLIX"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>html:not(.oaflix-app-ready) body{visibility:hidden}</style></head>
-<body class="auth-page">
-  <header class="topbar auth-topbar">
-    <a class="brand" href="index.html" aria-label="Back to OAFLIX"><img class="brand-logo" src="assets/brand/oaflix-red-o.jpg?v=20261215-red" alt="OAFLIX" width="284" height="104" fetchpriority="high" decoding="async"></a>
-    <a class="auth-back" href="index.html">← Back to OAFLIX</a>
-  </header>
-  <main class="auth-layout">
-    <section class="auth-art-panel">
-      <div class="auth-art-overlay"></div>
-      <div class="auth-art-copy">
-        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT WORLD AWAITS</p>
-        <h1>Every great story<br>starts <span>somewhere.</span></h1>
-        <p>Step into a universe of bold ideas, extraordinary characters and AI-powered cinema.</p>
-        <div class="auth-art-foot"><span>OAFLIX ORIGINAL EXPERIENCE</span><span>AI STORIES · INFINITE WORLDS</span></div>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Sign in to your OAFLIX Viewer account.">
+  <title>OAFLIX</title>
+  <link rel="icon" href="/assets/install/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/install/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OAFLIX">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="/auth-native.css?v=20261219-native">
+  <style>html:not(.oaflix-app-ready) body{visibility:hidden}</style>
+</head>
+<body class="native-auth">
+  <main class="native-auth-content">
+    <div class="native-auth-brand">
+      <img src="/assets/brand/ios-viewer-brand.png" alt="" width="90" height="90" fetchpriority="high">
+      <p class="native-auth-wordmark">OAFLIX</p>
+    </div>
+
+    <h1 id="auth-heading">Welcome back</h1>
+    <p class="native-auth-secondary" id="auth-subheading">Sign in with your existing OAFLIX account.</p>
+
+    <form id="auth-form" method="post" novalidate>
+      <label class="sr-only" id="auth-email-label" for="auth-email">Email address</label>
+      <input class="native-field" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Email address" required>
+      <div class="native-password native-field">
+        <label class="sr-only" for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" required>
+        <button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">
+          <svg class="eye-open" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          <svg class="eye-closed" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.5 5.6c.5-.1 1-.1 1.5-.1 6.4 0 10 6.5 10 6.5a16 16 0 0 1-3.4 3.8M6.1 7.3C3.4 9.3 2 12 2 12s3.6 6.5 10 6.5a10 10 0 0 0 3.5-.6M10 10a2.8 2.8 0 0 0 4 4"/></svg>
+        </button>
       </div>
-    </section>
-    <section class="auth-form-side">
-      <div class="auth-card">
-        <div class="auth-card-logo"><img src="assets/brand/oaflix-red-o.jpg?v=20261215-red" alt="OAFLIX" width="284" height="104" decoding="async"></div>
-        <p class="section-kicker">WELCOME TO THE EXPERIENCE</p>
-        <h2 id="auth-heading">Create your account.</h2>
-        <p class="auth-subheading" id="auth-subheading">Your next world is just around the corner.</p>
-        <form id="auth-form" novalidate>
-          <label id="auth-email-label" for="auth-email">Email address</label>
-          <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-          <div class="password-label"><label for="auth-password">Create password</label><button type="button" id="toggle-password">Show</button></div>
-          <input id="auth-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password (8+ characters)" minlength="8" required>
-          <div class="consent-row" id="consent-row">
-            <label class="consent-option" for="terms-consent">
-              <input type="checkbox" id="terms-consent" name="terms-consent" required>
-              <span>I agree to OAFLIX <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-            </label>
-            <p class="consent-hint">You must agree before creating your account.</p>
-          </div>
-          <button class="button button-primary auth-submit" id="auth-submit" type="submit">Create free account <span>↗</span></button>
-          <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
-        </form>
-        <section class="email-verify-panel" id="email-verify-panel" hidden aria-labelledby="verify-title">
-          <div class="verify-icon" aria-hidden="true"><span>✉</span><i>✓</i></div>
-          <p class="verify-kicker">ONE QUICK STEP LEFT</p>
-          <h2 id="verify-title">CHECK YOUR EMAIL!</h2>
-          <p class="verify-lead">You're almost in.</p>
-          <p class="verify-copy">We've sent a verification link to <strong id="verify-email-address"></strong>. Confirm your email, then return to OAFLIX to sign in.</p>
-          <div class="verify-checklist">
-            <p><span>01</span> Open the email from OAFLIX.</p>
-            <p><span>02</span> Tap <strong>Confirm your email</strong>.</p>
-            <p><span>03</span> Return to the OAFLIX app and sign in.</p>
-          </div>
-          <p class="verify-help"><strong>Can't find it?</strong> Check your Spam or Junk folder, and Gmail's Promotions tab too.</p>
-          <button class="button button-primary verify-resend" id="resend-verification" type="button">Resend verification email <span>↗</span></button>
-          <p class="verify-status" id="verify-status" role="status" aria-live="polite"></p>
-          <a class="button button-primary verify-resend" href="auth.html?mode=signin">Back to sign in <span>↗</span></a>
-          <button class="verify-change-email" id="verify-change-email" type="button">Use a different email address</button>
-        </section>
-        <p class="auth-legal" id="auth-switch">Already have an account? <a href="auth.html?mode=signin">Sign in</a></p>
+
+      <div id="consent-row" class="native-consent" hidden>
+        <label><input type="checkbox" id="terms-consent" name="terms-consent">
+          <span>I agree to OAFLIX <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+        </label>
       </div>
-      <p class="auth-free-note"><span>✦</span> Free to explore. No subscription required.</p>
+      <p class="native-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
+      <button class="native-primary" id="auth-submit" type="submit" disabled>Sign in</button>
+    </form>
+
+    <section class="native-verification" id="email-verify-panel" hidden aria-labelledby="verify-title">
+      <h1 id="verify-title">Check your email</h1>
+      <p class="native-auth-secondary">We've sent a verification link to <strong id="verify-email-address"></strong>. Confirm your email, then return to the OAFLIX app and sign in.</p>
+      <p class="native-auth-secondary">Can't find the email? Check your spam or junk folder.</p>
+      <button class="native-primary" id="resend-verification" type="button">Resend verification email</button>
+      <p class="native-feedback" id="verify-status" role="status" aria-live="polite"></p>
+      <a class="native-primary" href="auth.html?mode=signin">Back to sign in</a>
+      <button class="native-link" id="verify-change-email" type="button">Use a different email address</button>
     </section>
+
+    <p class="native-auth-switch" id="auth-switch"><a href="auth.html?mode=signup">Create an account</a></p>
   </main>
-  <div class="oaflix-cinematic-intro" id="oaflix-cinematic-intro" hidden aria-hidden="true">
-    <div class="cinema-vignette"></div><div class="cinema-orbit cinema-orbit-one"></div><div class="cinema-orbit cinema-orbit-two"></div>
-    <div class="cinema-light-sweep"></div><div class="cinema-stage">
-      <div class="cinema-logo-frame"><img src="assets/brand/oaflix-red-o.jpg?v=20261215-red" alt="OAFLIX" width="284" height="104" fetchpriority="high" decoding="async"><span class="cinema-logo-fallback" hidden>OAFLIX</span></div>
-      <div class="cinema-energy-line"></div><p class="cinema-caption">YOUR CINEMA. YOUR WORLD.</p>
-    </div><button class="cinema-skip" id="cinema-skip" type="button">SKIP INTRO <span>↗</span></button>
-  </div>
-  <script type="module" src="/viewer-entry.mjs?v=20261219-installed"></script>
+  <script type="module" src="/viewer-entry.mjs?v=20261219-native-auth"></script>
 </body>
 </html>

@@ -88,7 +88,12 @@ test("web auth uses the existing sign-in method without changing signup verifica
   supabase:{auth:{async signInWithPassword(value){calls.push(value);return {data:{session:{},user:{}},error:null};},async signUp(){throw Error("Signup must not run in sign-in mode");}}}};
  const source=read("auth.js").replace(/^import .*;\s*$/gm,"");
  vm.runInNewContext(source,context);
- assert.equal(nodes.get("auth-heading").textContent,"Welcome back.");
+ assert.equal(nodes.get("auth-heading").textContent,"Welcome back");
+ assert.equal(nodes.get("auth-subheading").textContent,"Sign in with your existing OAFLIX account.");
+ const toggle = nodes.get("toggle-password");
+ nodes.get("auth-password").type="password";toggle.listeners.click[0]({currentTarget:toggle});
+ assert.equal(nodes.get("auth-password").type,"text");assert.equal(toggle.getAttribute("aria-label"),"Hide password");
+ toggle.listeners.click[0]({currentTarget:toggle});assert.equal(nodes.get("auth-password").type,"password");assert.equal(toggle.getAttribute("aria-pressed"),"false");
  assert.equal(nodes.get("terms-consent").required,false);
  await form.listeners.submit[0]({preventDefault(){}});
  assert.equal(calls.length,1);assert.equal(calls[0].email,"viewer@example.invalid");
@@ -107,6 +112,7 @@ test("installed Viewer signup stays inside app while awaiting email verification
  const context={document,navigator:{userAgent:"iPhone",standalone:true},location:{search:"?mode=signup",href:"https://fixture.invalid/auth.html?mode=signup",replace:path=>redirects.push(path)},URL,URLSearchParams,
  supabase:{auth:{async signUp(value){calls.push(value);return {data:{session:null,user:{}},error:null};},async resend(value){calls.push(value);return {error:null};}}}};
  vm.runInNewContext(read("auth.js").replace(/^import .*;\s*$/gm,""),context);
+ assert.equal(nodes.get("auth-heading").textContent,"Create your account");assert.equal(nodes.get("terms-consent").required,true);
  await form.listeners.submit[0]({preventDefault(){}});
  assert.equal(calls[0].options.emailRedirectTo,"https://fixture.invalid/download.html?welcome=1");
  assert.equal(form.hidden,true);assert.equal(nodes.get("email-verify-panel").hidden,false);
