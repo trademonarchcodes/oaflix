@@ -140,7 +140,7 @@ async function changePassword(e){
 }
 async function signOut(){
   const buttons=document.querySelectorAll(".profile-signout");buttons.forEach(b=>{b.disabled=true;b.textContent="Signing out…";});
-  const {error}=await supabase.auth.signOut();
+  const {error}=await supabase.auth.signOut({scope:"local"});
   if(error){buttons.forEach(b=>{b.disabled=false;b.innerHTML='↗ <span>Sign out</span>';});alert(error.message);}
   else location.replace("auth.html?mode=signin");
 }
@@ -148,8 +148,9 @@ async function signOut(){
 async function init(){
   const {data:{session},error}=await supabase.auth.getSession();
   if(error||!session?.user)return;
-  user=session.user;buildSidebar();createModal();
+  const {data:identity,error:identityError}=await supabase.auth.getUser();if(identityError||!identity?.user)return;user=identity.user;buildSidebar();createModal();
   try{await loadProfile();}catch(e){console.error("OAFLIX profile:",e);document.querySelectorAll(".profile-mini-name").forEach(n=>n.textContent="Profile unavailable");}
   supabase.auth.onAuthStateChange((event,s)=>{if(event==="SIGNED_OUT"||!s?.user)location.replace("auth.html?mode=signin");});
 }
 init();
+

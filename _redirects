@@ -1,9 +1,3 @@
-/dashboard.html /download.html 302
-/member-discover.html /download.html 302
-/member-new-releases.html /download.html 302
-/member-top10.html /download.html 302
-/member-coming-soon.html /download.html 302
-/member-reminders.html /download.html 302
 /admin.html /studio.html 302
 /analytics.html /studio.html 302
 /review.html /studio.html 302
@@ -13,3 +7,4 @@
 /publisher-new-submission.html /studio.html 302
 /publisher-submissions.html /studio.html 302
 /assets/brand/oaflix-logo.png /assets/brand/oaflix-red-o.jpg 200
+

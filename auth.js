@@ -9,6 +9,7 @@ const verifyPanel = document.querySelector("#email-verify-panel");
 const resendButton = document.querySelector("#resend-verification");
 const verifyStatus = document.querySelector("#verify-status");
 const consentCheckbox = document.querySelector("#terms-consent");
+const isSignIn = new URLSearchParams(location.search).get("mode") === "signin";
 let verificationEmail = "";
 let busy = false;
 
@@ -21,7 +22,7 @@ function setBusy(value) {
   busy = value;
   submit.disabled = value;
   submit.setAttribute("aria-busy", String(value));
-  submit.innerHTML = value ? "Creating your account…" : "Create free account <span>↗</span>";
+  submit.innerHTML = value ? (isSignIn ? "Signing in…" : "Creating your account…") : (isSignIn ? "Sign in <span>↗</span>" : "Create free account <span>↗</span>");
 }
 function showVerification(address) {
   verificationEmail = address;
@@ -64,16 +65,23 @@ form.addEventListener("submit", async event => {
   if (busy || !form.reportValidity()) return;
   const address = email.value.trim();
   const secret = password.value;
-  if (secret.length < 8) {
+  if (!isSignIn && secret.length < 8) {
     showMessage("Please use a password with at least 8 characters.", "error");
     return;
   }
-  if (!consentCheckbox.checked) {
+  if (!isSignIn && !consentCheckbox.checked) {
     showMessage("Please agree to the Terms & Conditions and Privacy Policy to continue.", "error");
     return;
   }
   setBusy(true);
   try {
+    if (isSignIn) {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: address, password: secret });
+      if (error) throw error;
+      if (!data.session || !data.user) throw new Error("Sign-in could not finish. Please try again.");
+      location.replace("dashboard.html");
+      return;
+    }
     const downloadUrl = new URL("download.html?welcome=1", location.href).toString();
     const { data, error } = await supabase.auth.signUp({
       email: address,
@@ -84,11 +92,22 @@ form.addEventListener("submit", async event => {
     location.replace(data.session ? downloadUrl : downloadUrl.replace("welcome=1", "welcome=1&check-email=1"));
     return;
   } catch (error) {
-    showMessage(error.message || "We couldn't create your account. Please try again.", "error");
+    showMessage(error.message || (isSignIn ? "Sign-in failed. Please try again." : "We couldn't create your account. Please try again."), "error");
   } finally {
     setBusy(false);
   }
 });
-if (new URLSearchParams(location.search).get("mode") === "signin") {
-  location.replace("download.html");
+if (isSignIn) {
+  document.title = "Sign in — OAFLIX";
+  document.querySelector("#auth-heading").textContent = "Welcome back.";
+  document.querySelector("#auth-subheading").textContent = "Sign in with your OAFLIX Viewer account.";
+  document.querySelector('label[for="auth-password"]').textContent = "Password";
+  password.autocomplete = "current-password";
+  password.placeholder = "Your password";
+  password.removeAttribute("minlength");
+  document.querySelector("#consent-row").hidden = true;
+  consentCheckbox.required = false;
+  document.querySelector("#auth-switch").innerHTML = 'New to OAFLIX? <a href="auth.html?mode=signup">Create a free account</a>';
+  setBusy(false);
 }
+

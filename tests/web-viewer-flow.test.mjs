@@ -1,0 +1,97 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import * as access from "../viewer-access.mjs";
+const root=new URL("../",import.meta.url);
+const read=path=>readFileSync(new URL(path,root),"utf8");
+class Element {
+  constructor(){this.dataset={};this.style={};this.value="";this.hidden=false;this.open=false;this.paused=true;this.listeners={};this.children=[];this.classList={add(){},remove(){},toggle(){}};}
+  querySelector(){return new Element();}
+  querySelectorAll(){return [];}
+  addEventListener(name,fn){(this.listeners[name]??=[]).push(fn);}
+  dispatch(name){for(const handler of this.listeners[name]||[])handler({target:this});}
+  showModal(){this.open=true;}
+  close(){this.open=false;this.dispatch("close");}
+  pause(){this.paused=true;}
+  play(){this.paused=false;this.dispatch("play");return Promise.resolve();}
+  load(){} removeAttribute(name){delete this[name];} setAttribute(name,value){this[name]=value;} getAttribute(name){return this[name]??null;}
+  appendChild(child){this.children.push(child);} scrollIntoView(){} remove(){} focus(){}
+}
+const base={is_published:true,moderation_status:"approved",archived_at:null,release_date:"2020-01-01T00:00:00Z",content_type:"movie",video_path:"media",title:"Fixture",genres:[]};
+const catalogue=[
+ {...base,id:"released",video_path:"released-media"},
+ {...base,id:"future",release_date:"2099-01-01T00:00:00Z",video_path:"future-media"},
+ {...base,id:"parent",content_type:"series",release_date:"2099-01-01T00:00:00Z",video_path:null},
+ {...base,id:"episode",content_type:"episode",parent_content_id:"parent",video_path:"episode-media"},
+ {...base,id:"denied",video_path:"denied-media"},
+ {...base,id:"draft",is_published:false,video_path:"draft-media"},
+];
+function fixture({signedIn=true}={}){
+ const html=read("dashboard.html"),nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>[match[1],new Element()]));
+ const calls={rpc:[],signed:[],queries:[],redirects:[]};
+ const user={id:"fixture-user",email:"viewer@example.invalid"};
+ class Query{
+  constructor(table){this.table=table;this.filters=[];calls.queries.push(table);}
+  select(){return this;} order(){return this;} eq(k,v){this.filters.push([k,v]);return this;} is(k,v){this.filters.push([k,v]);return this;} maybeSingle(){this.single=true;return this;}
+  then(resolve,reject){let data=this.table==="movies"?catalogue.filter(item=>this.filters.every(([k,v])=>item[k]===v)):[];
+   return Promise.resolve({data:this.single?null:data,error:null}).then(resolve,reject);}
+ }
+ const supabase={auth:{async getSession(){return {data:{session:signedIn?{user}:null},error:null};},async getUser(){return {data:{user:signedIn?user:null},error:null};},onAuthStateChange(){}},
+  from:table=>new Query(table),
+  async rpc(name,{p_movie_id}){calls.rpc.push(p_movie_id);return {data:p_movie_id!=="denied",error:null};},
+  storage:{from(){return {async createSignedUrls(paths){calls.signed.push(...paths);return {data:paths.map(path=>({path,signedUrl:"https://fixture.invalid/"+path})),error:null};}};}}
+ };
+ const document={querySelector(selector){return nodes.get(selector.replace(/^#/,""))||null;},querySelectorAll(){return [];},body:{dataset:{memberPage:"home"}},createElement(){return new Element();}};
+ let playerOptions=null;
+ const window={oaflixPlayer:{reset(){playerOptions=null;},setTitle(){},setMediaOptions(options){playerOptions=options;return options.qualities[0];}}};
+ const context={...access,window,document,supabase,location:{replace:path=>calls.redirects.push(path)},localStorage:{getItem(){return null;},setItem(){}},initOaflixPlayer(){},console,setTimeout(){},setInterval(){},clearTimeout(){},alert(){}};
+ const source=read("dashboard.js").replace(/^import .*;\s*$/gm,"");
+ return {context,nodes,calls,getPlayerOptions:()=>playerOptions,run:()=>vm.runInNewContext("(async()=>{"+source+"\nreturn {openMovie,allMovies,clearPlayback};})()",context)};
+}
+test("all six catalogue pages have every player ID and no duplicate IDs",()=>{
+ const files=["dashboard.html","member-discover.html","member-top10.html","member-new-releases.html","member-coming-soon.html","member-reminders.html"];
+ const playerSource=read("player-controls.js");
+ const required=[...new Set([...playerSource.matchAll(/\$\("([^"]+)"\)/g)].map(x=>x[1]))];
+ for(const file of files){
+  const ids=[...read(file).matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+  assert.equal(new Set(ids).size,ids.length,file);
+  for(const id of required)assert.ok(ids.includes(id),file+" missing "+id);
+ }
+});
+test("signed-out viewer redirects before catalogue or signing requests",async()=>{
+ const f=fixture({signedIn:false});await f.run();assert.deepEqual(f.calls.redirects,["auth.html?mode=signin"]);assert.deepEqual(f.calls.queries,[]);assert.deepEqual(f.calls.signed,[]);
+});
+test("browser requests only released media and honours server denial",async()=>{
+ const f=fixture();const viewer=await f.run();
+ assert.equal(viewer.allMovies.some(item=>item.id==="draft"),false);
+ await viewer.openMovie("future");await viewer.openMovie("episode");await viewer.openMovie("denied");
+ assert.deepEqual(f.calls.rpc,["denied"]);assert.deepEqual(f.calls.signed,[]);
+ await viewer.openMovie("released");
+ assert.deepEqual(f.calls.rpc,["denied","released"]);assert.deepEqual(f.calls.signed,["released-media"]);
+ assert.equal(f.getPlayerOptions().downloadable,false);
+ assert.equal(f.getPlayerOptions().onDownload,undefined);
+ assert.equal(f.nodes.get("dialog-player").src,"https://fixture.invalid/released-media");
+ f.nodes.get("dialog-player").paused=false;
+ f.nodes.get("movie-dialog").close();
+ assert.equal(f.nodes.get("dialog-player").paused,true);
+ assert.equal(f.nodes.get("dialog-player").getAttribute("src"),null);
+});
+
+test("web auth uses the existing sign-in method without changing signup verification destination",async()=>{
+ const html=read("auth.html"),nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>[match[1],new Element()]));
+ const form=nodes.get("auth-form");form.reportValidity=()=>true;form.reset=()=>{};
+ nodes.get("auth-email").value="viewer@example.invalid";nodes.get("auth-password").value="fixture";
+ const redirects=[],calls=[];
+ const document={querySelector(selector){if(selector.startsWith("#"))return nodes.get(selector.slice(1));return new Element();}};
+ const context={document,location:{search:"?mode=signin",href:"https://fixture.invalid/auth.html?mode=signin",replace:path=>redirects.push(path)},URL,URLSearchParams,
+  supabase:{auth:{async signInWithPassword(value){calls.push(value);return {data:{session:{},user:{}},error:null};},async signUp(){throw Error("Signup must not run in sign-in mode");}}}};
+ const source=read("auth.js").replace(/^import .*;\s*$/gm,"");
+ vm.runInNewContext(source,context);
+ assert.equal(nodes.get("auth-heading").textContent,"Welcome back.");
+ assert.equal(nodes.get("terms-consent").required,false);
+ await form.listeners.submit[0]({preventDefault(){}});
+ assert.equal(calls.length,1);assert.equal(calls[0].email,"viewer@example.invalid");
+ assert.deepEqual(redirects,["dashboard.html"]);
+ assert.ok(source.includes('emailRedirectTo: downloadUrl'));
+});

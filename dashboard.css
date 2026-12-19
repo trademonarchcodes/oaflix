@@ -208,3 +208,24 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em;text-shadow:0 
 .movie-detail-dialog .dialog-body{margin:0;padding:20px 30px 30px}
 @media(max-width:700px){.movie-detail-dialog{width:100%;max-width:none;max-height:94vh;margin:auto 0 0;border-radius:16px 16px 0 0}.detail-hero{min-height:570px;aspect-ratio:auto;align-items:flex-end}.detail-hero .dialog-art{background-position:58% center}.detail-hero-shade{background:linear-gradient(0deg,#1c1010 0%,rgba(18,7,7,.94) 22%,rgba(18,7,7,.34) 78%,rgba(18,7,7,.18) 100%)}.detail-hero-content{width:100%;padding:55px 19px 22px}.detail-hero-content h2{font-size:clamp(29px,9vw,42px)}.detail-hero-content .dialog-description{font-size:11px;line-height:1.75}.detail-hero .dialog-actions{gap:7px}.detail-hero .dialog-actions button{min-height:40px;padding:0 11px;font-size:9px}.movie-detail-dialog .dialog-body{padding:14px 18px 24px}}
 @media(prefers-reduced-motion:reduce){.detail-hero *{animation:none!important;transition:none!important}}
+
+
+
+/* Web player: keep controls inside mobile viewports and respect Home Screen safe areas. */
+.oa-player-shell{width:100%;max-width:100%}
+.oa-player-shell:fullscreen{max-width:none;width:100vw;height:100vh;height:100dvh}
+.oa-player-shell:has(.dialog-player[hidden]){display:none}
+.oa-player-settings button[hidden],.detail-play-button[hidden]{display:none!important}
+.detail-play-button:disabled{opacity:.6;cursor:wait}
+@media(max-width:700px){
+ .oa-player-shell{height: min(72vh, 650px);height:min(72dvh,650px);min-height:330px}
+ .oa-player-controls{padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .oa-player-top{padding-top:max(14px,env(safe-area-inset-top))}
+ .oa-player-settings select{max-width:108px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .oa-player-shell:fullscreen{min-height:0}
+ .oa-player-controls{padding-top:12px}
+ .oa-player-main,.oa-player-tools,.oa-player-settings{margin-top:6px}
+ .oa-player-settings{padding-top:5px}
+}

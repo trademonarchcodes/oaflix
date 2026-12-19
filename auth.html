@@ -39,7 +39,7 @@
           <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           <div class="password-label"><label for="auth-password">Create password</label><button type="button" id="toggle-password">Show</button></div>
           <input id="auth-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password (8+ characters)" minlength="8" required>
-          <div class="consent-row" id="consent-row" hidden>
+          <div class="consent-row" id="consent-row">
             <label class="consent-option" for="terms-consent">
               <input type="checkbox" id="terms-consent" name="terms-consent" required>
               <span>I agree to OAFLIX <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
@@ -66,7 +66,7 @@
           <a class="button button-primary verify-resend" href="download.html">Continue to download OAFLIX <span>↗</span></a>
           <button class="verify-change-email" id="verify-change-email" type="button">Use a different email address</button>
         </section>
-        <p class="auth-legal">Your account is free. Your stories are waiting.</p>
+        <p class="auth-legal" id="auth-switch">Already have an account? <a href="auth.html?mode=signin">Sign in</a></p>
       </div>
       <p class="auth-free-note"><span>✦</span> Free to explore. No subscription required.</p>
     </section>
@@ -78,6 +78,6 @@
       <div class="cinema-energy-line"></div><p class="cinema-caption">YOUR CINEMA. YOUR WORLD.</p>
     </div><button class="cinema-skip" id="cinema-skip" type="button">SKIP INTRO <span>↗</span></button>
   </div>
-  <script type="module" src="auth.js?v=20261214-registration-only"></script>
+  <script type="module" src="auth.js?v=20261219-web-viewer"></script>
 </body>
 </html>
