@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { isInstalledViewer, viewerRoute, launchViewer } from "../viewer-entry.mjs";
 const phone = { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", maxTouchPoints: 5 };
 const ipad = { userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15)", platform: "MacIntel", maxTouchPoints: 5 };
@@ -54,7 +54,10 @@ test("protected pages use installed-mode bootstrap and public links do not open 
   const index=read("index.html"),download=read("download.html");
   assert.doesNotMatch(index,/href="(?:auth|dashboard)\.html/);
   assert.doesNotMatch(download,/href="(?:auth|dashboard)\.html/);
-  assert.match(download,/oaflix-android\/releases\/latest\/download\/app-release\.apk/);
+  assert.match(download,/<button class="download-btn" id="android-download" type="button" disabled aria-describedby="android-version">Coming Soon on Google Play<\/button>/);
+  assert.doesNotMatch(download,/\.apk\b|github\.com\/.*\/releases|api\.github\.com|play\.google\.com|release-page|download="[^"]*"/i);
+  assert.match(download,/Install on Android when available/);
+  assert.match(index,/coming soon exclusively to Google Play/);
   assert.match(download,/Add to Home Screen/);
   assert.equal(JSON.parse(read("manifest.webmanifest")).start_url,"/dashboard.html");
 });
@@ -84,4 +87,13 @@ test("Viewer screens consistently reference the approved glossy red O and keep l
  }
  assert.match(read("download.html"),/class="app-mark"><img src="\/assets\/install\/launcher-android-180\.png"/);
  assert.match(read("profile.js"),/\/assets\/brand\/ios-viewer-brand\.png\?v=approved-glossy-o/);
+});
+
+
+test("website exposes no direct native APK or Viewer release fallback while Play approval is pending", () => {
+  const root=new URL("../",import.meta.url);
+  for (const file of readdirSync(root).filter(f=>/\.(?:html|js|mjs)$/.test(f)||f==="_redirects")) {
+    const source=readFileSync(new URL(file,root),"utf8");
+    assert.doesNotMatch(source,/\.apk\b|apkUrl|oaflix-android\/releases|api\.github\.com\/repos\/trademonarchcodes\/oaflix-android/i,file);
+  }
 });
