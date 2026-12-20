@@ -6,40 +6,46 @@
   <meta name="theme-color" content="#080910">
   <meta name="description" content="OAFLIX — AI stories. Infinite worlds. Discover free AI-generated movies, series, animations and short films.">
   <title>OAFLIX — AI Stories. Infinite Worlds.</title>
-  <link rel="preload" as="image" href="assets/brand/oaflix-hero-collage.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/brand/01_astronaut.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o">
-  <link rel="stylesheet" href="styles.css?v=20261215-red">
+  <link rel="stylesheet" href="public-cinema.css?v=20261220">
 <link rel="manifest" href="/manifest.webmanifest?v=android-launcher"><link rel="apple-touch-icon" href="/assets/install/launcher-android-180.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OAFLIX"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
-<body>
+<body class="cinema-home">
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo" src="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" alt="OAFLIX" width="284" height="104" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo" src="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" alt="OAFLIX" width="360" height="348" fetchpriority="high" decoding="async"><span class="brand-wordmark" aria-hidden="true">OAFLIX</span></a>
+    <nav class="site-nav" aria-label="Explore OAFLIX"><a href="#movies">Explore</a><a href="#discover">Genres</a><a href="#faq">FAQ</a></nav>
     <nav class="header-actions landing-actions" aria-label="Account">
       <a class="signin" href="download.html">Sign in</a>
-      <a class="signup" href="download.html">Create account</a>
+      <a class="signin create-account" href="download.html">Create account</a>
       <a class="signup" href="download.html">Download App</a>
     </nav>
   </header>
 
   <main id="home">
     <section class="hero" aria-label="Welcome to OAFLIX">
-      <div class="hero-shade"></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-panel hero-panel-one"></div>
+        <div class="hero-panel hero-panel-two"></div>
+        <div class="hero-panel hero-panel-three"></div>
+      </div>
       <div class="hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> THE NEXT ERA OF STORYTELLING</p>
-        <p class="hero-pretitle">WELCOME TO A NEW WORLD OF CINEMA</p>
-        <h1>Unlimited AI movies,<br>series and <span>more.</span></h1>
-        <p class="hero-copy">Discover extraordinary worlds, unforgettable characters and stories beyond imagination. Explore a new generation of AI-powered cinema — completely free.</p>
-        <a class="button button-primary" href="download.html">Get the OAFLIX app <span aria-hidden="true">↗</span></a>
-        <a class="editorial-cta" href="#movies">Explore the worlds <span aria-hidden="true">↗</span></a>
-        <p class="free-note">A world of stories. Free to explore.</p>
+        <p class="eyebrow"><span class="live-dot"></span> A NEW ERA OF AI CINEMA</p>
+        <h1>Stories beyond<br>your <span>imagination.</span></h1>
+        <p class="hero-copy">Enter extraordinary worlds. Discover AI-powered movies, series, animations and short films, all in one cinematic destination.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="download.html">Get OAFLIX <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#movies">Explore worlds <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="free-note"><span class="status-dot"></span> Android coming soon on Google Play · iPhone &amp; iPad web app</p>
       </div>
     </section>
 
     <section class="content-section gallery-section" id="movies" aria-label="Featured cinematic worlds">
-      <div class="gallery-intro"><span class="section-kicker">STEP INTO THE STORY</span><p>Six worlds. Infinite possibilities.</p></div>
+      <div class="gallery-intro"><div><p class="section-kicker">FEATURED ARTWORK</p><h2>Six worlds.<br><span>Infinite possibilities.</span></h2></div><p>Explore a preview of the visual worlds behind OAFLIX.</p></div>
       <div class="discovery-tools" role="search" aria-label="Find featured artwork">
         <label class="sr-only" for="movie-search">Search featured worlds</label>
         <input id="movie-search" type="search" placeholder="Search titles or genres…" autocomplete="off">
@@ -55,45 +61,38 @@
       </div>
       <p class="empty-results" id="empty-results" hidden>No matching worlds yet. Try another title or genre.</p>
       <div class="movie-row" id="trending-row">
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Beyond the Stars" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/01_astronaut.jpg" alt="Astronaut exploring a distant world" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured fantasy artwork" data-title="Kingdom of Ash" data-genre="Fantasy"><div class="poster"><img class="poster-art" src="assets/brand/02_lion.jpg" alt="Majestic lion in a cinematic portrait" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured animation artwork" data-title="Little Big Worlds" data-genre="Animation"><div class="poster"><img class="poster-art" src="assets/brand/03_girl.jpg" alt="Animated heroine looking toward a magical sky" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured adventure artwork" data-title="The Last Guardian" data-genre="Adventure"><div class="poster"><img class="poster-art" src="assets/brand/04_warrior.jpg" alt="Warrior in a dramatic fantasy landscape" loading="lazy" decoding="async" width="480" height="640"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Neon Horizon" data-genre="Thriller"><div class="poster"><img class="poster-art" src="assets/brand/05_futuristic_city.jpg" alt="Futuristic city beneath a glowing sky" loading="lazy" decoding="async" width="480" height="640"></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="The Shadow Signal" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/06_hooded_figure.jpg" alt="Mysterious hooded figure in a neon world" loading="lazy" decoding="async" width="480" height="640"></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Beyond the Stars" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/01_astronaut.jpg" alt="Astronaut exploring a distant world" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Beyond the Stars</h3><span>Science Fiction</span></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured fantasy artwork" data-title="Kingdom of Ash" data-genre="Fantasy"><div class="poster"><img class="poster-art" src="assets/brand/02_lion.jpg" alt="Majestic lion in a cinematic portrait" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Kingdom of Ash</h3><span>Fantasy</span></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured animation artwork" data-title="Little Big Worlds" data-genre="Animation"><div class="poster"><img class="poster-art" src="assets/brand/03_girl.jpg" alt="Animated heroine looking toward a magical sky" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Little Big Worlds</h3><span>Animation</span></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured adventure artwork" data-title="The Last Guardian" data-genre="Adventure"><div class="poster"><img class="poster-art" src="assets/brand/04_warrior.jpg" alt="Warrior in a dramatic fantasy landscape" loading="lazy" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>The Last Guardian</h3><span>Adventure</span></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured thriller artwork" data-title="Neon Horizon" data-genre="Thriller"><div class="poster"><img class="poster-art" src="assets/brand/05_futuristic_city.jpg" alt="Futuristic city beneath a glowing sky" loading="lazy" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Neon Horizon</h3><span>Thriller</span></div></article>
+        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="The Shadow Signal" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/06_hooded_figure.jpg" alt="Mysterious hooded figure in a neon world" loading="lazy" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>The Shadow Signal</h3><span>Science Fiction</span></div></article>
       </div>
     </section>
 
     <section class="editorial-feature" aria-label="The OAFLIX experience">
       <div class="editorial-copy">
-        <p class="editorial-kicker"><span></span> THE OAFLIX POINT OF VIEW</p>
-        <h2>Cinema beyond<br><em>the expected.</em></h2>
-        <p class="editorial-lead">Not just something to watch. Somewhere to get lost.</p>
-        <p class="editorial-body">Enter original worlds shaped by bold ideas, striking visuals and the limitless possibilities of AI storytelling. From the first frame to the final twist, let imagination take the lead.</p>
-        <a class="editorial-cta" href="#discover">Explore the experience <span>↗</span></a>
+        <p class="section-kicker">THE OAFLIX EXPERIENCE</p>
+        <h2>Cinema beyond<br><span>the expected.</span></h2>
+        <p class="editorial-body">From impossible landscapes to unforgettable characters, enter original worlds shaped by bold ideas and the limitless possibilities of AI storytelling.</p>
+        <a class="editorial-cta" href="#discover">Find your next universe <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="editorial-index" aria-label="What defines OAFLIX">
-        <div class="editorial-index-head"><span>THE EXPERIENCE</span><span>01 — 03</span></div>
-        <div class="editorial-line"><b>01</b><div><strong>Original worlds</strong><small>Stories with their own universe.</small></div><span>✳</span></div>
-        <div class="editorial-line"><b>02</b><div><strong>Visual imagination</strong><small>Unexpected imagery. Big-screen energy.</small></div><span>◈</span></div>
-        <div class="editorial-line"><b>03</b><div><strong>Open discovery</strong><small>A new favourite is always possible.</small></div><span>↗</span></div>
-        <div class="editorial-signature">OAFLIX <i> / </i> AI STORIES · INFINITE WORLDS</div>
-      </div>
+      <div class="editorial-image" role="img" aria-label="Futuristic city beneath a glowing sky"></div>
     </section>
 
     <section class="content-section discover-section" id="discover">
-      <div class="section-heading"><div><p class="section-kicker">MADE FOR EVERY KIND OF IMAGINATION</p><h2>Find your <span>next universe.</span></h2><p class="section-subtitle">A little wonder, a little suspense, and a whole lot of imagination.</p></div></div>
+      <div class="section-heading"><div><p class="section-kicker">EXPLORE BY GENRE</p><h2>Find your <span>next universe.</span></h2><p class="section-subtitle">A little wonder, a little suspense, and a whole lot of imagination.</p></div></div>
       <div class="genre-grid">
-        <article class="genre-feature genre-action" tabindex="0" role="button" aria-label="Filter by adventure" data-filter-values="adventure"><span>01 / ADRENALINE</span><h3>Action & Adventure</h3><p>Big journeys. Impossible odds. Heroes in the making.</p></article>
-        <article class="genre-feature genre-fantasy" tabindex="0" role="button" aria-label="Filter by fantasy and science fiction" data-filter-values="fantasy|science fiction"><span>02 / OTHER WORLDS</span><h3>Fantasy & Sci-Fi</h3><p>Travel beyond the familiar and into the extraordinary.</p></article>
-        <article class="genre-feature genre-animation" tabindex="0" role="button" aria-label="Filter by animation" data-filter-values="animation"><span>03 / PURE WONDER</span><h3>Animation</h3><p>Colourful characters and worlds without boundaries.</p></article>
-        <article class="genre-feature genre-thriller" tabindex="0" role="button" aria-label="Filter by thriller" data-filter-values="thriller"><span>04 / EDGE OF YOUR SEAT</span><h3>Thriller & Horror</h3><p>Strange mysteries, dark secrets and unexpected turns.</p></article>
+        <article class="genre-feature genre-action" tabindex="0" role="button" aria-label="Filter by adventure" data-filter-values="adventure"><h3>Action & Adventure</h3><p>Big journeys. Impossible odds. Heroes in the making.</p></article>
+        <article class="genre-feature genre-fantasy" tabindex="0" role="button" aria-label="Filter by fantasy and science fiction" data-filter-values="fantasy|science fiction"><h3>Fantasy & Sci-Fi</h3><p>Travel beyond the familiar and into the extraordinary.</p></article>
+        <article class="genre-feature genre-animation" tabindex="0" role="button" aria-label="Filter by animation" data-filter-values="animation"><h3>Animation</h3><p>Colourful characters and worlds without boundaries.</p></article>
+        <article class="genre-feature genre-thriller" tabindex="0" role="button" aria-label="Filter by thriller" data-filter-values="thriller"><h3>Thriller & Horror</h3><p>Strange mysteries, dark secrets and unexpected turns.</p></article>
       </div>
     </section>
 
     <section class="spotlight" id="catalogue">
-      <div><p class="section-kicker">YOUR FRONT-ROW SEAT TO THE FUTURE</p><h2>Stories worth<br><span>staying for.</span></h2><p>OAFLIX is free to explore. Our collection is growing as we prepare original AI-powered movies, series, animations and short films for the screen.</p><a class="button button-primary" href="#faq">How OAFLIX works <span>↗</span></a></div>
-      <div class="spotlight-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="spotlight-core">OA<span>✦</span></div><p>INFINITE WORLDS</p></div>
+      <div class="spotlight-copy"><p class="section-kicker">OAFLIX VIEWER</p><h2>Your cinema.<br><span>Anywhere.</span></h2><p>Experience OAFLIX on your phone or tablet. Android is awaiting Google Play approval, and iPhone and iPad users can install the web app.</p><a class="button button-primary" href="download.html">Choose your device <span aria-hidden="true">↗</span></a></div>
+      <div class="spotlight-art"><img src="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" alt="" loading="lazy" width="360" height="348"><span>OAFLIX</span></div>
     </section>
 
     <section class="content-section faq-section" id="faq">
@@ -110,17 +109,17 @@
     </section>
 
     <section class="closing-banner">
-      <p class="section-kicker">THE NEXT ERA OF STORYTELLING</p>
       <h2>Your imagination<br>has a <span>home.</span></h2>
       <p>Discover a new world of AI cinema with OAFLIX.</p>
-      <a class="button button-primary" href="#home">Back to the beginning ↑</a>
+      <a class="button button-primary" href="download.html">Get OAFLIX <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 
   <dialog class="detail-dialog" id="movie-dialog" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" aria-label="Close details">×</button><div class="dialog-art" id="dialog-art"></div><div class="dialog-body"><p class="section-kicker" id="dialog-type">OAFLIX FEATURED ART</p><h2 id="dialog-title">Featured artwork</h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><div class="dialog-actions"><span class="playback-note">Illustrative artwork — film details and streaming will arrive with our first releases.</span></div></div></dialog>
 
-  <footer id="about" class="public-footer"><div class="public-footer-top"><div class="public-footer-brand"><a class="brand footer-brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo footer-logo" src="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" alt="OAFLIX"></a><p>AI STORIES. INFINITE WORLDS.</p></div><div class="footer-links"><a href="#discover">Discover</a><a href="#faq">FAQs</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="download.html">Sign in</a></div></div><div class="public-footer-contact"><span class="footer-contact-heading">CONNECT WITH OAFLIX</span><a class="public-contact-button email-contact" href="mailto:oaflixofficial@gmail.com" aria-label="Email OAFLIX support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Email Support</b><small>oaflixofficial@gmail.com</small></span></a><a class="public-contact-button x-contact" href="https://x.com/watchOAFLIX" target="_blank" rel="noopener noreferrer" aria-label="Follow OAFLIX on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" fill="currentColor"/></svg><span><b>Follow us on X</b><small>@watchOAFLIX</small></span></a></div><div class="public-footer-bottom"><small>© <span id="year"></span> OAFLIX. A new world of cinema.</small><small class="devlyon-credit">Developed by <a href="https://devlyon.pages.dev" target="_blank" rel="noopener noreferrer">DEVLYON</a></small></div></footer>
+  <footer id="about" class="public-footer"><div class="public-footer-top"><div class="public-footer-brand"><a class="brand footer-brand" href="#home" aria-label="OAFLIX home"><img class="brand-logo footer-logo" src="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" alt="OAFLIX"><span class="brand-wordmark" aria-hidden="true">OAFLIX</span></a><p>AI STORIES. INFINITE WORLDS.</p></div><div class="footer-links"><a href="#discover">Discover</a><a href="#faq">FAQs</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="download.html">Sign in</a><a href="download.html">Create account</a></div></div><div class="public-footer-contact"><span class="footer-contact-heading">CONNECT WITH OAFLIX</span><a class="public-contact-button email-contact" href="mailto:oaflixofficial@gmail.com" aria-label="Email OAFLIX support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Email Support</b><small>oaflixofficial@gmail.com</small></span></a><a class="public-contact-button x-contact" href="https://x.com/watchOAFLIX" target="_blank" rel="noopener noreferrer" aria-label="Follow OAFLIX on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" fill="currentColor"/></svg><span><b>Follow us on X</b><small>@watchOAFLIX</small></span></a></div><div class="public-footer-bottom"><small>© <span id="year"></span> OAFLIX. A new world of cinema.</small><small class="devlyon-credit">Developed by <a href="https://devlyon.pages.dev" target="_blank" rel="noopener noreferrer">DEVLYON</a></small></div></footer>
   <script src="app.js?v=20261213-discovery"></script>
   <script type="module" src="/viewer-entry.mjs?v=20261219-installed"></script>
 </body>
 </html>
+
