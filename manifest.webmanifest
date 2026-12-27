@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Manifest Cinema",
-  "short_name": "Manifest Cinema",
+  "short_name": "Manifest",
   "start_url": "/dashboard.html",
   "scope": "/",
   "display": "standalone",
