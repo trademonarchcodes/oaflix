@@ -261,3 +261,6 @@ h2 span, h1 span { color: var(--red-light); }
   :root { scroll-behavior: auto; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
+
+/* Manifest wordmark lockup */
+img.brand-logo{width:180px!important;height:36px!important;object-fit:contain;border-radius:0!important}.brand-subtitle{font:700 8px var(--display);letter-spacing:3px;color:#f52c43;align-self:flex-end;margin:0 0 3px -7px}@media(max-width:760px){img.brand-logo{width:145px!important;height:29px!important}}
