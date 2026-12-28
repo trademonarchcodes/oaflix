@@ -9,6 +9,12 @@
   "theme_color": "#080910",
   "icons": [
     {
+      "src": "/assets/brand/manifest-ios-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/assets/brand/manifest-m.svg",
       "sizes": "any",
       "type": "image/svg+xml",
