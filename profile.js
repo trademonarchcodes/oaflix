@@ -13,7 +13,7 @@ function createModal(){
   dialog.className="profile-dialog";
   dialog.innerHTML=`
     <button class="profile-close" type="button" aria-label="Close">×</button>
-    <div class="profile-dialog-head"><span>OAFLIX ACCOUNT</span><h2>Your profile.</h2><p>Make your space yours. Your email stays private and cannot be edited here.</p></div>
+    <div class="profile-dialog-head"><span>Manifest Cinema ACCOUNT</span><h2>Your profile.</h2><p>Make your space yours. Your email stays private and cannot be edited here.</p></div>
     <form id="oaflix-profile-form">
       <div class="profile-avatar-editor"><img id="profile-preview" alt="Profile picture"><label for="profile-avatar-file">Change picture<input id="profile-avatar-file" type="file" accept="image/png,image/jpeg,image/webp"></label><small>JPG, PNG or WebP · up to 5 MB</small></div>
       <div class="profile-form-grid">
@@ -27,7 +27,7 @@ function createModal(){
       <p class="profile-feedback" id="profile-feedback" role="status"></p>
       <button class="profile-save" id="profile-save" type="submit">Save profile changes ↗</button>
     </form>
-    <div class="profile-password"><h3>Security</h3><p>Change your password securely. Your password is never displayed or stored by OAFLIX.</p><form id="profile-password-form"><label>NEW PASSWORD<input id="profile-new-password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></label><button type="submit">Update password</button></form><p class="profile-feedback" id="password-feedback" role="status"></p></div>`;
+    <div class="profile-password"><h3>Security</h3><p>Change your password securely. Your password is never displayed or stored by Manifest Cinema.</p><form id="profile-password-form"><label>NEW PASSWORD<input id="profile-new-password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></label><button type="submit">Update password</button></form><p class="profile-feedback" id="password-feedback" role="status"></p></div>`;
   document.body.append(dialog);
   $(".profile-close",dialog).addEventListener("click",()=>dialog.close());
   dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
@@ -47,8 +47,8 @@ function buildSidebar(){
     const aside=document.createElement("aside");
     aside.className="member-sidebar";
     aside.id="member-sidebar";
-    aside.innerHTML=`<a class="member-brand" href="dashboard.html"><img src="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" alt="OAFLIX"><span>YOUR CINEMA, YOUR WORLD</span></a>
-      <p class="member-nav-caption">YOUR OAFLIX</p><nav class="member-nav"><a href="dashboard.html" data-member-link="home">⌂ <span>Home</span></a><a href="member-discover.html" data-member-link="discover">⌕ <span>Discover & search</span></a><a href="member-top10.html" data-member-link="top10">✦ <span>Top 10</span></a><a href="member-new-releases.html" data-member-link="new-releases">▣ <span>New releases</span></a><a href="member-coming-soon.html" data-member-link="coming-soon">◷ <span>Coming soon</span></a><a href="member-reminders.html" data-member-link="my-reminders">♡ <span>My reminders</span></a></nav>
+    aside.innerHTML=`<a class="member-brand" href="dashboard.html"><img src="/assets/brand/manifest-wordmark.svg?v=manifest-auth" alt="Manifest Cinema"><span>YOUR CINEMA, YOUR WORLD</span></a>
+      <p class="member-nav-caption">YOUR Manifest Cinema</p><nav class="member-nav"><a href="dashboard.html" data-member-link="home">⌂ <span>Home</span></a><a href="member-discover.html" data-member-link="discover">⌕ <span>Discover & search</span></a><a href="member-top10.html" data-member-link="top10">✦ <span>Top 10</span></a><a href="member-new-releases.html" data-member-link="new-releases">▣ <span>New releases</span></a><a href="member-coming-soon.html" data-member-link="coming-soon">◷ <span>Coming soon</span></a><a href="member-reminders.html" data-member-link="my-reminders">♡ <span>My reminders</span></a></nav>
       <div class="profile-dock"><button class="profile-open" type="button"><img class="profile-mini-avatar" alt=""><span><strong class="profile-mini-name">Your profile</strong><small>Account settings</small></span><b>›</b></button><button class="profile-signout" type="button">↗ <span>Sign out</span></button></div>`;
     document.body.prepend(aside);
     const scrim=document.createElement("button");scrim.type="button";scrim.className="member-scrim";scrim.setAttribute("aria-label","Close navigation");document.body.append(scrim);
@@ -154,7 +154,7 @@ async function init(){
   const {data:{session},error}=await supabase.auth.getSession();
   if(error||!session?.user)return;
   const {data:identity,error:identityError}=await supabase.auth.getUser();if(identityError||!identity?.user)return;user=identity.user;buildSidebar();createModal();
-  try{await loadProfile();}catch(e){console.error("OAFLIX profile:",e);document.querySelectorAll(".profile-mini-name").forEach(n=>n.textContent="Profile unavailable");}
+  try{await loadProfile();}catch(e){console.error("Manifest Cinema profile:",e);document.querySelectorAll(".profile-mini-name").forEach(n=>n.textContent="Profile unavailable");}
   supabase.auth.onAuthStateChange((event,s)=>{if(event==="SIGNED_OUT"||!s?.user)location.replace("auth.html?mode=signin");});
 }
 init();
