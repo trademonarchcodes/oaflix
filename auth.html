@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Sign in to your OAFLIX Viewer account.">
-  <title>OAFLIX</title>
-  <link rel="icon" href="/assets/install/launcher-android-180.png" sizes="180x180">
+  <meta name="description" content="Sign in to your Manifest Cinema account.">
+  <title>Manifest Cinema</title>
+  <link rel="icon" href="/assets/brand/manifest-m.svg" sizes="180x180">
   <link rel="manifest" href="/manifest.webmanifest?v=android-launcher">
   <link rel="apple-touch-icon" href="/assets/install/launcher-android-180.png" sizes="180x180">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="OAFLIX">
+  <meta name="apple-mobile-web-app-title" content="Manifest Cinema">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/auth-native.css?v=20261219-native">
   <style>html:not(.oaflix-app-ready) body{visibility:hidden}</style>
@@ -18,12 +18,12 @@
 <body class="native-auth">
   <main class="native-auth-content">
     <div class="native-auth-brand">
-      <img src="/assets/brand/ios-viewer-brand.png?v=approved-glossy-o" alt="" width="90" height="90" fetchpriority="high">
-      <p class="native-auth-wordmark">OAFLIX</p>
+      <img src="/assets/brand/manifest-wordmark.svg?v=manifest-auth" alt="MANIFEST" width="200" height="40" fetchpriority="high">
+      <p class="native-auth-wordmark">CINEMA</p>
     </div>
 
     <h1 id="auth-heading">Welcome back</h1>
-    <p class="native-auth-secondary" id="auth-subheading">Sign in with your existing OAFLIX account.</p>
+    <p class="native-auth-secondary" id="auth-subheading">Sign in with your existing Manifest Cinema account.</p>
 
     <form id="auth-form" method="post" novalidate>
       <label class="sr-only" id="auth-email-label" for="auth-email">Email address</label>
@@ -39,7 +39,7 @@
 
       <div id="consent-row" class="native-consent" hidden>
         <label><input type="checkbox" id="terms-consent" name="terms-consent">
-          <span>I agree to OAFLIX <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          <span>I agree to Manifest Cinema <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
         </label>
       </div>
       <p class="native-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
@@ -48,7 +48,7 @@
 
     <section class="native-verification" id="email-verify-panel" hidden aria-labelledby="verify-title">
       <h1 id="verify-title">Check your email</h1>
-      <p class="native-auth-secondary">We've sent a verification link to <strong id="verify-email-address"></strong>. Confirm your email, then return to the OAFLIX app and sign in.</p>
+      <p class="native-auth-secondary">We've sent a verification link to <strong id="verify-email-address"></strong>. Confirm your email, then return to Manifest Cinema and sign in.</p>
       <p class="native-auth-secondary">Can't find the email? Check your spam or junk folder.</p>
       <button class="native-primary" id="resend-verification" type="button">Resend verification email</button>
       <p class="native-feedback" id="verify-status" role="status" aria-live="polite"></p>
