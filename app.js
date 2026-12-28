@@ -11,7 +11,7 @@ document.querySelectorAll("img").forEach(img => {
       if (!host.querySelector(".image-fallback-label")) {
         const label = document.createElement("span");
         label.className = "image-fallback-label";
-        label.textContent = "OAFLIX · ORIGINAL WORLDS";
+        label.textContent = "Manifest Cinema · ORIGINAL WORLDS";
         host.appendChild(label);
       }
     }
@@ -89,9 +89,9 @@ function openDetails(card) {
   const item = details[title];
   if (!item || !dialog) return;
   document.querySelector("#dialog-title").textContent = title;
-  document.querySelector("#dialog-type").textContent = "FEATURED OAFLIX ARTWORK";
+  document.querySelector("#dialog-type").textContent = "FEATURED Manifest Cinema ARTWORK";
   document.querySelector("#dialog-meta").textContent = item.genre + "  ·  Preview artwork";
-  document.querySelector("#dialog-description").textContent = item.description + " This image is a visual preview; the film itself has not yet been released on OAFLIX.";
+  document.querySelector("#dialog-description").textContent = item.description + " This image is a visual preview; the film itself has not yet been released on Manifest Cinema.";
   const art = document.querySelector("#dialog-art");
   art.style.backgroundImage = 'linear-gradient(0deg,#10111d,transparent 75%),url("' + item.image + '")';
   art.style.backgroundSize = "cover";
