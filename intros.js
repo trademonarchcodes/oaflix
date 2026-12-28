@@ -18,7 +18,7 @@ async function load(){
 }
 function render(){
  const node=$("#intro-list");if(!items.length){node.innerHTML='<tr><td colspan="6" class="empty-cell">No intro assets yet. Upload your first one above.</td></tr>';return;}
- node.innerHTML=items.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong><div class="intro-help">'+esc(x.storage_path.split("/").pop())+'</div></td><td>'+esc(x.intro_kind)+'</td><td><span class="intro-state">'+(x.is_active?"ACTIVE":"INACTIVE")+'</span></td><td>'+(x.is_default?'<span class="intro-state default">DEFAULT</span>':"—")+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td><div class="intro-row">'+(x.intro_kind==="brand"?'<button type="button" data-default="'+x.id+'">'+(x.is_default?"Official default ✓":"Set as OAFLIX default")+'</button>':'<span class="intro-help">Publisher · skippable</span>')+'<button type="button" data-toggle="'+x.id+'">'+(x.is_active?"Deactivate":"Activate")+'</button><button class="danger" type="button" data-delete="'+x.id+'">Delete</button></div></td></tr>').join("");
+ node.innerHTML=items.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong><div class="intro-help">'+esc(x.storage_path.split("/").pop())+'</div></td><td>'+esc(x.intro_kind)+'</td><td><span class="intro-state">'+(x.is_active?"ACTIVE":"INACTIVE")+'</span></td><td>'+(x.is_default?'<span class="intro-state default">DEFAULT</span>':"—")+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td><div class="intro-row">'+(x.intro_kind==="brand"?'<button type="button" data-default="'+x.id+'">'+(x.is_default?"Official default ✓":"Set as Manifest Cinema default")+'</button>':'<span class="intro-help">Publisher · skippable</span>')+'<button type="button" data-toggle="'+x.id+'">'+(x.is_active?"Deactivate":"Activate")+'</button><button class="danger" type="button" data-delete="'+x.id+'">Delete</button></div></td></tr>').join("");
  node.querySelectorAll("[data-default]").forEach(b=>b.addEventListener("click",()=>setDefault(b.dataset.default)));
  node.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>toggle(b.dataset.toggle)));
  node.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>remove(b.dataset.delete)));
@@ -27,18 +27,18 @@ async function setDefault(id){
  const target=items.find(x=>x.id===id);if(!target||!target.is_active||target.intro_kind!=="brand")return;
  const clear=await supabase.from("video_intros").update({is_default:false}).eq("is_default",true);if(clear.error){say(clear.error.message,true);return;}
  const {error}=await supabase.from("video_intros").update({is_default:true}).eq("id",id);if(error){say(error.message,true);return;}
- say("Official OAFLIX opening updated.");await load();
+ say("Official Manifest Cinema opening updated.");await load();
 }
 async function toggle(id){
  const x=items.find(v=>v.id===id);if(!x)return;
- if(x.is_default&&x.intro_kind==="brand"&&x.is_active){say("Choose a replacement official OAFLIX intro before deactivating this one.",true);return;}
+ if(x.is_default&&x.intro_kind==="brand"&&x.is_active){say("Choose a replacement official Manifest Cinema intro before deactivating this one.",true);return;}
  const {error}=await supabase.from("video_intros").update({is_active:!x.is_active,is_default:x.is_active?false:x.is_default}).eq("id",id);
  if(error){say(error.message,true);return;}await load();
 }
 async function remove(id){
  const x=items.find(v=>v.id===id);if(!x)return;
- if(x.is_default&&x.intro_kind==="brand"){say("The official OAFLIX opening is protected. Upload and select a replacement before deleting this asset.",true);return;}
- if(!confirm('Permanently delete "'+x.title+'"? Titles using it will simply play the OAFLIX opening.'))return;
+ if(x.is_default&&x.intro_kind==="brand"){say("The official Manifest Cinema opening is protected. Upload and select a replacement before deleting this asset.",true);return;}
+ if(!confirm('Permanently delete "'+x.title+'"? Titles using it will simply play the Manifest Cinema opening.'))return;
  const {error}=await supabase.from("video_intros").delete().eq("id",id);if(error){say(error.message,true);return;}
  const storage=await supabase.storage.from(BUCKET).remove([x.storage_path]);if(storage.error)console.warn("Intro row removed but media cleanup failed:",storage.error);
  say("Intro removed.");await load();
@@ -54,7 +54,7 @@ $("#intro-form").addEventListener("submit",async e=>{
   if(isBrand){const clear=await supabase.from("video_intros").update({is_default:false}).eq("is_default",true);if(clear.error)throw clear.error;}
   const {error}=await supabase.from("video_intros").insert({title,intro_kind:kind,storage_path:path,created_by:user.id,is_active:true,is_default:isBrand});
   if(error){await supabase.storage.from(BUCKET).remove([path]);throw error;}
-  $("#intro-form").reset();$("#intro-file-name").textContent="No video selected · MP4 recommended";$("#intro-progress").hidden=true;say(isBrand?"Official OAFLIX opening uploaded and set as the permanent default.":"Publisher intro uploaded. It can be assigned to a title and skipped by viewers.");
+  $("#intro-form").reset();$("#intro-file-name").textContent="No video selected · MP4 recommended";$("#intro-progress").hidden=true;say(isBrand?"Official Manifest Cinema opening uploaded and set as the permanent default.":"Publisher intro uploaded. It can be assigned to a title and skipped by viewers.");
   await load();
  }catch(error){say(error.message||"Upload failed.",true);}
  finally{busy=false;$("#intro-upload").disabled=false;$("#intro-upload").textContent="Upload to intro library ↗";}
