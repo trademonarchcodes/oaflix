@@ -10,7 +10,7 @@ const resendButton = document.querySelector("#resend-verification");
 const verifyStatus = document.querySelector("#verify-status");
 const consentCheckbox = document.querySelector("#terms-consent");
 const isSignIn = new URLSearchParams(location.search).get("mode") === "signin";
-// Android visitors use the official app; keep the existing iPhone/iPad web sign-in flow.
+// Android visitors use the official app; iPhone and iPad keep the Manifest Cinema web-app sign-in flow.
 if (isSignIn && /Android/i.test(navigator.userAgent)) {
   location.replace("download.html?platform=android");
 }
@@ -107,9 +107,9 @@ form.addEventListener("submit", async event => {
   }
 });
 if (isSignIn) {
-  document.title = "Sign in — OAFLIX";
+  document.title = "Sign in — Manifest Cinema";
   document.querySelector("#auth-heading").textContent = "Welcome back";
-  document.querySelector("#auth-subheading").textContent = "Sign in with your existing OAFLIX account.";
+  document.querySelector("#auth-subheading").textContent = "Sign in with your existing Manifest Cinema account.";
   document.querySelector('label[for="auth-password"]').textContent = "Password";
   password.autocomplete = "current-password";
   password.placeholder = "Password";
@@ -118,9 +118,9 @@ if (isSignIn) {
   consentCheckbox.required = false;
   document.querySelector("#auth-switch").innerHTML = '<a href="auth.html?mode=signup">Create an account</a>';
 } else {
-  document.title = "Create account — OAFLIX";
+  document.title = "Create account — Manifest Cinema";
   document.querySelector("#auth-heading").textContent = "Create your account";
-  document.querySelector("#auth-subheading").textContent = "Create a free OAFLIX account to start watching.";
+  document.querySelector("#auth-subheading").textContent = "Create a free Manifest Cinema account to start watching.";
   document.querySelector('label[for="auth-password"]').textContent = "Create password";
   password.autocomplete = "new-password";
   password.placeholder = "Create a password (8+ characters)";
