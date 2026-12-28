@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { initOaflixPlayer } from "./player-controls.js?v=20261219-web-viewer";
+import { initOaflixPlayer } from "./player-controls.js?v=manifest-brand";
 import { isApproved, isReleased, canStream, progressKey } from "./viewer-access.mjs";
 const $=s=>document.querySelector(s);
 const emailNode=$("#user-email"),signout=$("#signout");
