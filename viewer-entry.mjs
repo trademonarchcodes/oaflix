@@ -33,7 +33,7 @@ export async function launchViewer({ location, navigator, matchMedia, document, 
     }
     document.documentElement.classList.add("oaflix-app-ready");
     if (route.load === "auth") await loadModule("./auth.js?v=manifest-auth");
-    else await Promise.all([loadModule("./profile.js?v=approved-glossy-o"), loadModule("./dashboard.js?v=20261219-lettering")]);
+    else await Promise.all([loadModule("./profile.js?v=manifest-brand"), loadModule("./dashboard.js?v=manifest-brand")]);
   }
 }
 if (typeof window !== "undefined" && typeof document !== "undefined") {
