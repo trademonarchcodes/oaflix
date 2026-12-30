@@ -1,125 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080910">
-  <meta name="description" content="Manifest Cinema — Stories beyond imagination. Discover free AI-generated movies, series, animations and short films.">
-  <title>Manifest Cinema — Stories Beyond Imagination.</title>
-  <link rel="preload" as="image" href="assets/brand/01_astronaut.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="/assets/brand/manifest-wordmark.svg" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/manifest-m.svg">
-  <link rel="stylesheet" href="public-cinema.css?v=20261220">
-<link rel="manifest" href="/manifest.webmanifest?v=manifest-brand"><link rel="apple-touch-icon" href="/assets/brand/manifest-ios-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Manifest Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
-<body class="cinema-home">
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="MANIFEST home"><img class="brand-logo" src="/assets/brand/manifest-wordmark.svg" alt="MANIFEST" width="180" height="36" fetchpriority="high" decoding="async"></a>
-    <nav class="site-nav" aria-label="Explore Manifest Cinema"><a href="#movies">Explore</a><a href="#discover">Genres</a><a href="#faq">FAQ</a></nav>
-    <nav class="header-actions landing-actions" aria-label="Account">
-      <a class="signin" href="download.html">Sign in</a>
-      <a class="signin create-account" href="download.html">Create account</a>
-      <a class="signup" href="download.html">Download App</a>
-    </nav>
-  </header>
-
-  <main id="home">
-    <section class="hero" aria-label="Welcome to Manifest Cinema">
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-panel hero-panel-one"></div>
-        <div class="hero-panel hero-panel-two"></div>
-        <div class="hero-panel hero-panel-three"></div>
-      </div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> A NEW ERA OF AI CINEMA</p>
-        <h1>Stories beyond<br>your <span>imagination.</span></h1>
-        <p class="hero-copy">Enter extraordinary worlds. Discover AI-powered movies, series, animations and short films, all in one cinematic destination.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="download.html">Get Manifest Cinema <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="#movies">Explore worlds <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="free-note"><span class="status-dot"></span> Android coming soon on Google Play · iPhone &amp; iPad web app</p>
-      </div>
-    </section>
-
-    <section class="content-section gallery-section" id="movies" aria-label="Featured cinematic worlds">
-      <div class="gallery-intro"><div><p class="section-kicker">FEATURED ARTWORK</p><h2>Six worlds.<br><span>Infinite possibilities.</span></h2></div><p>Explore a preview of the visual worlds behind Manifest Cinema.</p></div>
-      <div class="discovery-tools" role="search" aria-label="Find featured artwork">
-        <label class="sr-only" for="movie-search">Search featured worlds</label>
-        <input id="movie-search" type="search" placeholder="Search titles or genres…" autocomplete="off">
-        <div class="filter-list" role="group" aria-label="Filter featured worlds">
-          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-chip" type="button" data-filter="science fiction" aria-pressed="false">Sci-Fi</button>
-          <button class="filter-chip" type="button" data-filter="fantasy" aria-pressed="false">Fantasy</button>
-          <button class="filter-chip" type="button" data-filter="animation" aria-pressed="false">Animation</button>
-          <button class="filter-chip" type="button" data-filter="adventure" aria-pressed="false">Adventure</button>
-          <button class="filter-chip" type="button" data-filter="thriller" aria-pressed="false">Thriller</button>
-        </div>
-        <p class="result-count" id="result-count" aria-live="polite">Showing all 6 artwork previews</p>
-      </div>
-      <p class="empty-results" id="empty-results" hidden>No matching worlds yet. Try another title or genre.</p>
-      <div class="movie-row" id="trending-row">
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="Beyond the Stars" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/01_astronaut.jpg" alt="Astronaut exploring a distant world" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Beyond the Stars</h3><span>Science Fiction</span></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured fantasy artwork" data-title="Kingdom of Ash" data-genre="Fantasy"><div class="poster"><img class="poster-art" src="assets/brand/02_lion.jpg" alt="Majestic lion in a cinematic portrait" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Kingdom of Ash</h3><span>Fantasy</span></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured animation artwork" data-title="Little Big Worlds" data-genre="Animation"><div class="poster"><img class="poster-art" src="assets/brand/03_girl.jpg" alt="Animated heroine looking toward a magical sky" loading="eager" fetchpriority="high" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Little Big Worlds</h3><span>Animation</span></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured adventure artwork" data-title="The Last Guardian" data-genre="Adventure"><div class="poster"><img class="poster-art" src="assets/brand/04_warrior.jpg" alt="Warrior in a dramatic fantasy landscape" loading="lazy" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>The Last Guardian</h3><span>Adventure</span></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured thriller artwork" data-title="Neon Horizon" data-genre="Thriller"><div class="poster"><img class="poster-art" src="assets/brand/05_futuristic_city.jpg" alt="Futuristic city beneath a glowing sky" loading="lazy" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>Neon Horizon</h3><span>Thriller</span></div></article>
-        <article class="movie-card" tabindex="0" role="button" aria-label="Explore featured science fiction artwork" data-title="The Shadow Signal" data-genre="Science Fiction"><div class="poster"><img class="poster-art" src="assets/brand/06_hooded_figure.jpg" alt="Mysterious hooded figure in a neon world" loading="lazy" decoding="async" width="480" height="640"></div><div class="movie-caption"><h3>The Shadow Signal</h3><span>Science Fiction</span></div></article>
-      </div>
-    </section>
-
-    <section class="editorial-feature" aria-label="The Manifest Cinema experience">
-      <div class="editorial-copy">
-        <p class="section-kicker">THE Manifest Cinema EXPERIENCE</p>
-        <h2>Cinema beyond<br><span>the expected.</span></h2>
-        <p class="editorial-body">From impossible landscapes to unforgettable characters, enter original worlds shaped by bold ideas and the limitless possibilities of AI storytelling.</p>
-        <a class="editorial-cta" href="#discover">Find your next universe <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="editorial-image" role="img" aria-label="Futuristic city beneath a glowing sky"></div>
-    </section>
-
-    <section class="content-section discover-section" id="discover">
-      <div class="section-heading"><div><p class="section-kicker">EXPLORE BY GENRE</p><h2>Find your <span>next universe.</span></h2><p class="section-subtitle">A little wonder, a little suspense, and a whole lot of imagination.</p></div></div>
-      <div class="genre-grid">
-        <article class="genre-feature genre-action" tabindex="0" role="button" aria-label="Filter by adventure" data-filter-values="adventure"><h3>Action & Adventure</h3><p>Big journeys. Impossible odds. Heroes in the making.</p></article>
-        <article class="genre-feature genre-fantasy" tabindex="0" role="button" aria-label="Filter by fantasy and science fiction" data-filter-values="fantasy|science fiction"><h3>Fantasy & Sci-Fi</h3><p>Travel beyond the familiar and into the extraordinary.</p></article>
-        <article class="genre-feature genre-animation" tabindex="0" role="button" aria-label="Filter by animation" data-filter-values="animation"><h3>Animation</h3><p>Colourful characters and worlds without boundaries.</p></article>
-        <article class="genre-feature genre-thriller" tabindex="0" role="button" aria-label="Filter by thriller" data-filter-values="thriller"><h3>Thriller & Horror</h3><p>Strange mysteries, dark secrets and unexpected turns.</p></article>
-      </div>
-    </section>
-
-    <section class="spotlight" id="catalogue">
-      <div class="spotlight-copy"><p class="section-kicker">Manifest Cinema VIEWER</p><h2>Your cinema.<br><span>Anywhere.</span></h2><p>Experience Manifest Cinema on your phone or tablet. Android is awaiting Google Play approval, and iPhone and iPad users can install the web app.</p><a class="button button-primary" href="download.html">Choose your device <span aria-hidden="true">↗</span></a></div>
-      <div class="spotlight-art"><img src="/assets/brand/manifest-wordmark.svg" alt="" loading="lazy" width="360" height="348"><span>Manifest Cinema</span></div>
-    </section>
-
-    <section class="content-section faq-section" id="faq">
-      <div class="section-heading"><div><p class="section-kicker">GOOD TO KNOW</p><h2>Questions, <span>answered.</span></h2><p class="section-subtitle">A few things to know before you press play.</p></div></div>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What is Manifest Cinema?<span>＋</span></summary><p>Manifest Cinema is an independent home for AI-generated movies, series, animations and short films — bringing imaginative stories together in one cinematic destination.</p></details>
-        <details class="faq-item"><summary>Is Manifest Cinema free to use?<span>＋</span></summary><p>Yes. Manifest Cinema is planned to be completely free at launch. We are not asking visitors to purchase a subscription to explore the platform.</p></details>
-        <details class="faq-item"><summary>What can I watch on Manifest Cinema?<span>＋</span></summary><p>Explore a world of possibilities across action, adventure, horror, science fiction, fantasy, romance, comedy, animation, thriller, drama, documentaries and short films.</p></details>
-        <details class="faq-item"><summary>Are the movies available to stream right now?<span>＋</span></summary><p>Sign in inside the Manifest Cinema Viewer app to stream released movies and series. Upcoming titles are marked with their release date.</p></details>
-        <details class="faq-item"><summary>Can I watch on my phone or tablet?<span>＋</span></summary><p>The Android app is coming soon exclusively to Google Play. On iPhone and iPad, you can use the Manifest Cinema web app by adding it to your Home Screen in Safari.</p></details>
-        <details class="faq-item"><summary>Do I need an account?<span>＋</span></summary><p>You can explore Manifest Cinema without creating an account. Create a free account inside the Manifest Cinema app when you're ready to watch.</p></details>
-        <details class="faq-item"><summary>How can I contact Manifest Cinema?<span>＋</span></summary><p>Email us at oaflixofficial@gmail.com or follow MANIFEST on X on X for updates and support.</p></details>
-      </div>
-    </section>
-
-    <section class="closing-banner">
-      <h2>Your imagination<br>has a <span>home.</span></h2>
-      <p>Discover a new world of AI cinema with Manifest Cinema.</p>
-      <a class="button button-primary" href="download.html">Get Manifest Cinema <span aria-hidden="true">↗</span></a>
-    </section>
-  </main>
-
-  <dialog class="detail-dialog" id="movie-dialog" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" aria-label="Close details">×</button><div class="dialog-art" id="dialog-art"></div><div class="dialog-body"><p class="section-kicker" id="dialog-type">Manifest Cinema FEATURED ART</p><h2 id="dialog-title">Featured artwork</h2><p class="dialog-meta" id="dialog-meta"></p><p class="dialog-description" id="dialog-description"></p><div class="dialog-actions"><span class="playback-note">Illustrative artwork — film details and streaming will arrive with our first releases.</span></div></div></dialog>
-
-  <footer id="about" class="public-footer"><div class="public-footer-top"><div class="public-footer-brand"><a class="brand footer-brand" href="#home" aria-label="MANIFEST home"><img class="brand-logo footer-logo" src="/assets/brand/manifest-wordmark.svg" alt="MANIFEST"></a><p>AI STORIES. INFINITE WORLDS.</p></div><div class="footer-links"><a href="#discover">Discover</a><a href="#faq">FAQs</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="download.html">Sign in</a><a href="download.html">Create account</a></div></div><div class="public-footer-contact"><span class="footer-contact-heading">CONNECT WITH Manifest Cinema</span><a class="public-contact-button email-contact" href="mailto:oaflixofficial@gmail.com" aria-label="Email Manifest Cinema support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Email Support</b><small>oaflixofficial@gmail.com</small></span></a><a class="public-contact-button x-contact" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Follow Manifest Cinema on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" fill="currentColor"/></svg><span><b>Follow us on X</b><small>@watchManifest Cinema</small></span></a></div><div class="public-footer-bottom"><small>© <span id="year"></span> Manifest Cinema. A new world of cinema.</small><small class="devlyon-credit">Developed by <a href="https://devlyon.pages.dev" target="_blank" rel="noopener noreferrer">DEVLYON</a></small></div></footer>
-  <script src="app.js?v=20261213-discovery"></script>
-  <script type="module" src="/viewer-entry.mjs?v=20261219-installed"></script>
-</body>
-</html>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
+<meta name="description" content="Manifest Cinema — discover movies, series, shorts and original worlds.">
+<title>MANIFEST Cinema — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/brand/manifest-m.svg"><link rel="stylesheet" href="/public-cinema.css?v=manifest-home-20261230">
+<style>
+:root{--red:#f20d22;--ink:#050505;--muted:#aaa}
+*{box-sizing:border-box}html{background:#050505;scroll-behavior:smooth}body.manifest-stream{margin:0;background:#050505;color:#fff;font-family:"DM Sans",sans-serif;overflow-x:hidden}.manifest-stream a{color:inherit;text-decoration:none}.stream-header{height:78px;padding:0 3.1%;display:flex;align-items:center;gap:clamp(22px,4vw,65px);position:sticky;top:0;z-index:20;background:rgba(0,0,0,.96);border-bottom:1px solid #ffffff12}.stream-brand{width:260px;flex:0 0 auto;display:flex;align-items:center}.stream-brand img{width:100%;max-width:265px;height:auto}.stream-nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,34px);flex:1;white-space:nowrap}.stream-nav a{font-size:14px;font-weight:700;color:#ddd;display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:24px;transition:.2s}.stream-nav a:hover,.stream-nav a.active{background:var(--red);color:#fff}.stream-actions{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}.stream-icon{background:none;border:0;color:#eee;font-size:27px;line-height:1;padding:5px;cursor:pointer;position:relative}.stream-icon .notify-dot{position:absolute;width:9px;height:9px;background:var(--red);border-radius:50%;top:3px;right:3px}.stream-avatar{width:43px;height:43px;border-radius:50%;border:1px solid var(--red);display:grid;place-items:center;color:var(--red);font:700 25px "Space Grotesk";box-shadow:0 0 18px #f20d2222}
+.stream-main{padding:0 2% 24px}.stream-hero{min-height:440px;height:min(34vw,540px);position:relative;display:flex;align-items:center;overflow:hidden;background:#09090b}.stream-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000 24%,#000c 43%,transparent 75%),linear-gradient(0deg,#050505 0%,transparent 26%),url('/assets/brand/04_warrior.jpg') center 36%/cover no-repeat;opacity:.95}.stream-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,transparent 68%),linear-gradient(0deg,#050505 0%,transparent 18%);pointer-events:none}.stream-hero-copy{position:relative;z-index:2;width:min(47%,690px);padding:25px 0 36px 1.1%}.original-pill{display:inline-flex;background:#bd0015;border-radius:18px;padding:5px 13px;font-size:12px;line-height:1;font-weight:800;letter-spacing:.05em;margin-bottom:12px}.stream-title{font:italic 800 clamp(48px,7vw,100px)/.82 "Space Grotesk",sans-serif;letter-spacing:-.075em;text-transform:uppercase;text-shadow:0 5px 22px #000}.stream-title span{display:block;font-size:1.02em;margin-left:10%}.stream-season{font:italic 800 29px "Space Grotesk";margin:12px 0 15px 20%;letter-spacing:.08em}.stream-desc{max-width:510px;font-size:clamp(13px,1.1vw,16px);line-height:1.45;color:#eee}.stream-buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:22px}.stream-btn{min-height:46px;border-radius:28px;padding:0 25px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:800;border:1px solid #ffffff65;background:#090909a8;color:#fff;cursor:pointer}.stream-btn.primary{background:var(--red);border-color:var(--red);box-shadow:0 5px 18px #f20d2240}.stream-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.hero-dots{position:absolute;z-index:3;bottom:24px;left:48%;display:flex;gap:9px}.hero-dots i{width:9px;height:9px;border-radius:50%;background:#ddd8}.hero-dots i:first-child{width:20px;border-radius:8px;background:var(--red)}
+.stream-section{margin-top:0;padding:0 0 18px}.stream-section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}.stream-section h2{font:700 clamp(17px,1.55vw,22px)/1.2 "Space Grotesk";margin:0;letter-spacing:-.035em}.stream-section h2:before{content:"";display:inline-block;width:6px;height:24px;background:var(--red);vertical-align:-5px;margin-right:10px}.see-all{font-size:13px;font-weight:700;color:#ddd}.top10-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.top-card{height:clamp(105px,9.1vw,145px);position:relative;overflow:hidden;border-radius:9px;background:#171717;border:1px solid #ffffff0f;cursor:pointer}.top-card img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.top-card:hover img{transform:scale(1.06)}.top-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009,transparent 70%),linear-gradient(0deg,#0009,transparent 55%)}.rank{position:absolute;z-index:2;bottom:4px;left:8px;font:800 clamp(40px,4vw,64px)/.9 "Space Grotesk";color:var(--red);text-shadow:0 2px 10px #000}.top-card strong{position:absolute;z-index:2;bottom:12px;left:22%;right:5px;text-align:center;font:800 clamp(10px,1.2vw,16px)/1.1 "Space Grotesk";text-shadow:0 2px 6px #000}.lower-stream-grid{display:grid;grid-template-columns:minmax(250px,.82fr) 2.18fr;gap:24px;margin-top:0}.continue-card{height:clamp(100px,9vw,140px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#111,#222)}.continue-card img{width:100%;height:100%;object-fit:cover;opacity:.82}.continue-play{position:absolute;left:38%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border:1px solid #fff;border-radius:50%;background:#000a;color:white;font-size:20px}.continue-label{position:absolute;left:48%;top:40%;font-size:12px;font-weight:800;text-shadow:0 2px 6px #000}.progress-track{position:absolute;left:48%;right:12%;bottom:18px;height:5px;background:#333;border-radius:9px}.progress-track b{display:block;width:68%;height:100%;background:var(--red);border-radius:9px}.progress-percent{position:absolute;right:12px;bottom:8px;font-size:11px;font-weight:700}.category-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.category-tile{min-height:clamp(100px,8.8vw,138px);border-radius:11px;background:linear-gradient(145deg,#17171b,#0d0d10);border:1px solid #ffffff09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:.22s}.category-tile:hover{background:#211217;border-color:#f20d2255;transform:translateY(-3px)}.category-icon{font-size:30px;line-height:1}.category-tile span:last-child{font-size:14px;font-weight:600}.stream-footer{margin:14px 0 0;border-top:1px solid #777;padding:17px 0 0;text-align:center;font-size:13px;color:#ddd}.stream-footer b{color:var(--red)}
+@media(max-width:1100px){.stream-header{gap:18px;padding-inline:2%}.stream-brand{width:205px}.stream-nav{gap:4px}.stream-nav a{font-size:12px;padding:9px 10px}.stream-hero-copy{width:55%}.lower-stream-grid{grid-template-columns:1fr}.continue-card{max-width:450px}.category-row{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:760px){.stream-header{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 14px;gap:8px}.stream-brand{width:170px}.stream-actions{margin-left:auto}.stream-nav{order:3;width:100%;overflow-x:auto;gap:4px;padding-bottom:2px}.stream-nav a{font-size:11px;padding:7px 10px}.stream-main{padding-inline:12px}.stream-hero{height:510px;min-height:0;align-items:flex-end}.stream-hero:before{background-position:58% center;background-size:auto 100%;background-repeat:no-repeat}.stream-hero:after{background:linear-gradient(0deg,#050505 0%,#050505 15%,#050505bb 48%,transparent 85%)}.stream-hero-copy{width:100%;padding:0 8px 48px}.stream-title{font-size:clamp(48px,13vw,74px)}.stream-season{font-size:22px;margin:10px 0}.stream-desc{font-size:13px;max-width:390px}.stream-buttons{gap:9px}.stream-btn{min-height:42px;padding:0 17px;font-size:12px}.hero-dots{left:auto;right:22px;bottom:20px}.top10-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.top-card{height:105px}.top-card:nth-child(n+5){display:none}.lower-stream-grid{gap:18px}.category-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-tile{min-height:95px}.category-icon{font-size:25px}.category-tile span:last-child{font-size:12px}.stream-section{padding-bottom:17px}.stream-section h2{font-size:17px}.continue-card{height:112px}.stream-footer{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="manifest-stream">
+<header class="stream-header">
+<a class="stream-brand" href="/" aria-label="MANIFEST Cinema home"><img src="/assets/brand/manifest-wordmark.svg" alt="MANIFEST Cinema"></a>
+<nav class="stream-nav" aria-label="Main navigation">
+<a class="active" href="#home">⌂ <span>Home</span></a><a href="#movies">▣ <span>Movies</span></a><a href="#series">♟ <span>Series</span></a><a href="#shorts">◈ <span>Shorts</span></a><a href="#coming-soon">✦ <span>Coming Soon</span></a><a href="#my-list">♧ <span>My List</span></a>
+</nav>
+<div class="stream-actions"><button class="stream-icon" aria-label="Search" onclick="document.querySelector('#movies').scrollIntoView({behavior:'smooth'})">⌕</button><button class="stream-icon" aria-label="Notifications">♧<i class="notify-dot"></i></button><a class="stream-avatar" href="download.html" aria-label="Manifest Cinema account">M</a></div>
+</header>
+<main class="stream-main" id="home">
+<section class="stream-hero" aria-label="Featured Manifest Original">
+<div class="stream-hero-copy"><span class="original-pill">MANIFEST ORIGINAL</span><h1 class="stream-title">MYSTIQUE<span>BOY</span></h1><div class="stream-season">S1</div><p class="stream-desc">An extraordinary journey of a young boy with mystical powers in a world that fears what he can do.</p><div class="stream-buttons"><a class="stream-btn primary" href="download.html">▶ &nbsp; Play Now</a><button class="stream-btn" id="my-list-toggle" type="button">＋ &nbsp; My List</button><a class="stream-btn" href="#top10">ⓘ &nbsp; More Info</a></div></div><div class="hero-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="stream-section" id="top10"><div class="stream-section-head"><h2>Top 10 Worldwide</h2><a class="see-all" href="#movies">See All →</a></div><div class="top10-row">
+<a class="top-card" href="#featured"><img src="/assets/brand/03_girl.jpg" alt="Mystique Boy artwork"><span class="rank">1</span><strong>MYSTIQUE BOY<br>S1</strong></a>
+<a class="top-card" href="#movies"><img src="/assets/brand/04_warrior.jpg" alt="The Last Kingdom artwork"><span class="rank">2</span><strong>THE LAST<br>KINGDOM</strong></a>
+<a class="top-card" href="#movies"><img src="/assets/brand/02_lion.jpg" alt="Infinity War artwork"><span class="rank">3</span><strong>INFINITY<br>WAR</strong></a>
+<a class="top-card" href="#movies"><img src="/assets/brand/05_futuristic_city.jpg" alt="Dark Legacy artwork"><span class="rank">4</span><strong>DARK<br>LEGACY</strong></a>
+<a class="top-card" href="#movies"><img src="/assets/brand/06_hooded_figure.jpg" alt="The Guardian artwork"><span class="rank">5</span><strong>THE<br>GUARDIAN</strong></a>
+</div></section>
+<div class="lower-stream-grid">
+<section class="stream-section" id="continue-watching"><div class="stream-section-head"><h2>Continue Watching</h2></div><a class="continue-card" href="download.html" aria-label="Continue watching Mystique Boy season 1 episode 1"><img src="/assets/brand/03_girl.jpg" alt=""><span class="continue-play">▶</span><span class="continue-label">MYSTIQUE BOY S1 E1</span><span class="progress-track"><b></b></span><span class="progress-percent">68%</span></a></section>
+<section class="stream-section" id="categories"><div class="stream-section-head"><h2>Browse by Category</h2><a class="see-all" href="#movies">See All →</a></div><div class="category-row">
+<a class="category-tile" href="#movies"><span class="category-icon">◉</span><span>Movies</span></a><a class="category-tile" href="#series"><span class="category-icon">▣</span><span>Series</span></a><a class="category-tile" href="#animation"><span class="category-icon">★</span><span>Animation</span></a><a class="category-tile" href="#courses"><span class="category-icon">◆</span><span>Courses</span></a><a class="category-tile" href="#sermons"><span class="category-icon">♜</span><span>Sermons</span></a><a class="category-tile" href="#shorts"><span class="category-icon">ϟ</span><span>Shorts</span></a>
+</div></section></div>
+<footer class="stream-footer">Designed &amp; Developed by <b>DEVLYON</b></footer>
+</main>
+<script>
+const listButton=document.querySelector('#my-list-toggle');
+listButton?.addEventListener('click',()=>{const saved=listButton.dataset.saved==='1';listButton.dataset.saved=saved?'0':'1';listButton.textContent=saved?'＋  My List':'✓  Added to My List';listButton.setAttribute('aria-pressed',String(!saved));});
+</script>
+</body></html>
