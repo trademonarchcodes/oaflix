@@ -15,6 +15,48 @@
 @media(max-width:720px){.header{height:auto;min-height:64px;flex-wrap:wrap;padding:6px 10px;gap:5px}.brand img{width:42px;height:42px}.brand-copy{font-size:17px}.brand-copy small{font-size:11px}.header-right{margin-left:auto}.header-right .download{padding:9px 12px;font-size:10px}.nav{order:3;width:calc(100vw - 20px);overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;scrollbar-width:none;flex:0 0 100%;gap:3px}.nav::-webkit-scrollbar{display:none}.nav a{font-size:11px;padding:7px 10px;flex:0 0 auto}.hero{height:clamp(490px,135vw,590px);min-height:0;align-items:flex-end;padding:20px 15px 48px}.hero:before{background-position:center top;background-size:100% auto;background-repeat:no-repeat}.hero:after{background:linear-gradient(0deg,#030303 0%,#030303 12%,#030303dc 45%,#03030320 100%)}.hero-copy{width:100%;max-width:560px}.hero h1{font-size:clamp(48px,13vw,75px)}.season{font-size:21px;margin:9px 0 9px 23%}.desc{font-size:13px;line-height:1.45;max-width:440px}.buttons{gap:8px;margin-top:16px}.btn{min-height:42px;padding:0 13px;font-size:11px}.dots{left:auto;right:17px;bottom:17px}.content{padding:0 12px 16px}.top-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.poster{height:clamp(105px,29vw,145px)}.poster:nth-child(n+5){display:none}.lower{grid-template-columns:minmax(0,1fr);gap:15px}.preview{height:clamp(120px,34vw,170px);max-width:none}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category{min-height:92px}.category i{font-size:25px}.category b{font-size:12px}.section h2{font-size:17px}.app-cta{margin:18px 0;padding:20px 15px;display:block;text-align:center}.app-cta .btn{margin-top:14px}.footer{font-size:11px}}
 @media(max-width:390px){.brand img{width:36px;height:36px}.brand-copy{font-size:15px}.brand-copy small{font-size:10px}.header-right .download{padding:8px 10px;font-size:9px}.hero{height:500px;padding-left:12px;padding-right:12px}.hero h1{font-size:46px}.season{font-size:19px}.buttons .btn{padding:0 10px;font-size:10px}.top-row{gap:7px}.poster{height:105px}.rank{font-size:39px}.poster strong{font-size:10px}.categories{gap:6px}.category{min-height:85px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* MANIFEST mobile refinement */
+@media(max-width:720px){
+  .header{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 14px;gap:6px;background:#050505}
+  .brand{gap:8px}.brand img{width:39px;height:39px}.brand-copy{font-size:17px}.brand-copy small{font-size:10px;letter-spacing:.18em}
+  .header-right{grid-column:2;grid-row:1}.header-right .download{font-size:11px;padding:10px 14px}
+  .nav{grid-column:1/-1;grid-row:2;width:100%;padding:5px 0 2px;gap:6px}
+  .nav a{font-size:11px;padding:7px 10px;background:#111;border:1px solid #ffffff12}
+  .nav a.active{background:#f20d22;border-color:#f20d22}
+  .hero{height:min(690px,155vw);min-height:530px;padding:22px 18px 54px;align-items:flex-end}
+  .hero:before{background-position:center 18%;background-size:cover;opacity:1;filter:none}
+  .hero:after{background:linear-gradient(0deg,#030303 0%,#030303 8%,#030303e8 32%,#03030360 58%,transparent 100%)}
+  .hero-copy{width:100%;max-width:540px}
+  .pill{font-size:10px;margin-bottom:12px;padding:5px 10px}
+  .hero h1{font-size:clamp(48px,12.5vw,72px);line-height:.88;letter-spacing:-.075em}
+  .hero h1 span{margin:3px 0 0 0;font-size:1em}
+  .season{margin:8px 0 10px;font-size:19px;letter-spacing:.12em}
+  .desc{font-size:13px;line-height:1.5;max-width:410px}
+  .buttons{gap:8px;margin-top:16px}
+  .btn{min-height:42px;padding:0 13px;font-size:11px}
+  .dots{display:none}
+  .content{padding:0 15px 20px}
+  .section{margin-bottom:22px}
+  .section-head{margin-bottom:12px}
+  .section h2{font-size:18px}
+  .top-row{gap:10px}
+  .poster{height:clamp(120px,34vw,160px);border-radius:8px}
+  .poster:nth-child(n+5){display:block}
+  .lower{gap:20px}
+  .preview{height:clamp(150px,42vw,200px)}
+  .categories{gap:9px}
+  .category{min-height:100px}
+  .app-cta{margin:20px 0;padding:22px 16px}
+}
+@media(max-width:390px){
+  .hero{min-height:510px;height:145vw;padding-left:14px;padding-right:14px}
+  .hero h1{font-size:47px}
+  .season{font-size:18px}
+  .buttons .btn{font-size:10px;padding:0 10px}
+  .poster{height:115px}
+}
+
 </style></head>
 <body>
 <header class="header">
@@ -40,5 +82,5 @@
 </div>
 <section class="app-cta" id="coming"><div><h2>Your next story starts in the app.</h2><p>Download MANIFEST Cinema for the complete viewing experience.</p></div><a class="btn primary" href="/download.html">Download MANIFEST Cinema ↗</a></section>
 </div></main>
-<footer class="footer">Designed &amp; Developed by <b>DEVLYON</b></footer>
+<footer class="footer">Designed &amp; Developed by <a href="https://devlyon.pages.dev/" target="_blank" rel="noopener"><b>DEVLYON</b></a></footer>
 </body></html>
